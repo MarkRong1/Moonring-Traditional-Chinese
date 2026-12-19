@@ -1485,7 +1485,7 @@ function G_stateGame:removeThisDungeonsKeysIfNecessary()
   playerStats.dungeonKeysCollected[dungeon_name] = {}
 
   if removed then
-    self:showDelayedAlertBox("You feel a shift in your pack as ancient keys turn to dust in the outside air.", 350)
+    self:showDelayedAlertBox("你感覺背包裡有所異動，古老的鑰匙在外界空氣中化作了塵土.", 350)
   end
 end
 
@@ -1741,9 +1741,9 @@ function G_stateGame:changeWorld(name, x, y, entry_type, do_not_save)
   if new_world_data.canReturn == false and old_world_name == gOverworldName then
     local dungeon = self:getDungeonRootNameFromFilename(name)
     if dungeon == "dungeon6" or dungeon == "dungeon7" then
-      self:showDelayedAlertBox("The vast doors lock behind you.\nThere is no way back, now.", 350)
+      self:showDelayedAlertBox("厚重的大門在你身後緊鎖。\n現在已經沒有回頭路了", 350)
     else
-      self:showDelayedAlertBox("The vast doors lock behind you as you enter.\nYou will have to find the {col1}Master Key{white} somewhere in this dungeon.", 580)
+      self:showDelayedAlertBox("當你踏入時，巨大的門扉在你身後鎖上了。\n你必須在這座地城某處找到{col1}萬能鑰匙{white}.", 580)
     end
   end
 
@@ -3554,13 +3554,13 @@ function G_stateGame:getPlayerInput()
 
       if self:isWorldOutside() then
         if died_in_location == "dungeon" then
-          self:openAlertBox("Time rewinds. Once again, you find yourself contemplating the entrance to this foul place.", nil, nil, 450)
+          self:openAlertBox("時光倒流.你發現自己再次佇立在這座邪惡之地的入口前沉思", nil, nil, 450)
         elseif died_in_location == "town" then
-          self:openAlertBox("You were found outside the gates by a passing trader and nursed back to health!", nil, nil, 450)
+          self:openAlertBox("路過的商人在城門外發現了你，並細心照料你直到康復!", nil, nil, 450)
         elseif died_in_location == "sea" then
-          self:openAlertBox("You were found on the shores by a passing trader and nursed back to health!", nil, nil, 450)
+          self:openAlertBox("路過的商人在岸邊發現了你，並細心照料你直到康復!", nil, nil, 450)
         else
-          self:openAlertBox("You were found in the wilds by a passing trader and nursed back to health!", nil, nil, 450)
+          self:openAlertBox("路過的商人在荒野中發現了你，並細心照料你直到康復!", nil, nil, 450)
         end
       end
     end
@@ -4023,10 +4023,10 @@ function G_stateGame:getPlayerInput()
       G_playSound("change_target")
     else
       if self:isWorldOutside() then
-        self:addRisingTextToActorWithID(player.ID, "No targeting in the Overworld", { 1, 1, 1, 1 })
+        self:addRisingTextToActorWithID(player.ID, "大地圖無法鎖定目標", { 1, 1, 1, 1 })
         G_playSFXRSound("error")
       else
-        self:addRisingTextToActorWithID(player.ID, "Targets cleared", { 1, 1, 1, 1 })
+        self:addRisingTextToActorWithID(player.ID, "已清除目標", { 1, 1, 1, 1 })
         G_playSound("change_target_to_none")
       end
     end
@@ -4066,11 +4066,11 @@ function G_stateGame:getPlayerInput()
       if self:isSkillUsableByPlayer(skill) then
         self:playerInitiatingAction(skill)
       else
-        self:addRisingTextToActorWithID(player.ID, "Cooling down.", colourList[WHITE])
+        self:addRisingTextToActorWithID(player.ID, "冷卻中.", colourList[WHITE])
       end
       return
     else
-      self:addRisingTextToActorWithID(player.ID, "Cannot use this ability in the Overworld view.", colourList[WHITE])
+      self:addRisingTextToActorWithID(player.ID, "無法在大地圖視圖中使用此能力.", colourList[WHITE])
       G_playSFXRSound("error")
     end
   elseif not self.isRunning then
@@ -4732,7 +4732,7 @@ function G_stateGame:processActionKeys()
 
   if do_error then
     --    self:openAlertBox("Can't do that in the overworld!")
-    self:addRisingTextToActorWithID(player.ID, "Cannot use this ability in the Overworld view.", colourList[WHITE])
+    self:addRisingTextToActorWithID(player.ID, "無法在大地圖視角中使用此能力.", colourList[WHITE])
     G_playSFXRSound("error")
   end
 end
@@ -4753,7 +4753,7 @@ function G_stateGame:playerInitiatingAction(id, range_override, item_data)
 
   if data.god ~= nil then
     if playerStats.cursedByGods[data.god] then
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "You are cursed by this God!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "你被這位神明詛咒了!", colourList[WHITE])
       G_playSFXRSound("error")
       return false
     end
@@ -4778,8 +4778,8 @@ function G_stateGame:playerInitiatingAction(id, range_override, item_data)
     end
   else
     G_playSFXRSound("error")
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Not enough energy!", colourList[WHITE])
-    self:addText("Not enough energy to use: {col1}" .. data.name .. "{white}!")
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "能量不足!", colourList[WHITE])
+    self:addText("能量不足,無法使用: {col1}" .. data.name .. "{white}!")
   end
 end
 
@@ -4907,7 +4907,7 @@ function G_stateGame:processUICategoryKeys()
     if G_stateGame.UICategories[self.UICategoryIndex] == "Inventory" and self.isAnimationBlocking then
       if self.isAnimationBlocking then
         G_playSFXRSound("error")
-        self:openAlertBox("You cannot look in your pack while you are attacking or being attacked.")
+        self:openAlertBox("你不能在戰鬥中查看背包.")
         return true
       end
     else
@@ -5039,7 +5039,7 @@ function G_stateGame:draw()
       local col = tools.cloneRGBA(G_getStrobeColour(STROBE_RED_XY, G_FixedFrame / 10))
 
       love.graphics.setColor(col)
-      love.graphics.printf("Aggrieved! Pay " .. self.actorManager.player.target.grievance .. " Guineas to make amends!", wx, G_WorldDisplayY + 30, G_WorldDisplayWidth, "center")
+      love.graphics.printf("心懷不滿! 支付 " .. self.actorManager.player.target.grievance .. " 枚金幣以示賠償!", wx, G_WorldDisplayY + 30, G_WorldDisplayWidth, "center")
     elseif fine > 0 then
       love.graphics.setColor(0, 0, 0, 0.7)
       love.graphics.rectangle("fill", wx, grievance_box_y, G_WorldDisplayWidth, 24)
@@ -5047,9 +5047,9 @@ function G_stateGame:draw()
       love.graphics.setColor(col)
 
       if fine < G_Globals.fineConsideredCapitalCrime then
-        love.graphics.printf("Fined! Pay a guard " .. fine .. " Guineas to clear your name!", wx, grievance_box_y + 2, G_WorldDisplayWidth, "center")
+        love.graphics.printf("罰款! 支付守衛 " .. fine .. " 枚金幣以清除你的名聲!", wx, grievance_box_y + 2, G_WorldDisplayWidth, "center")
       else
-        love.graphics.printf("Wanted! Pay a guard " .. fine .. " Guineas to clear your bounty!", wx, grievance_box_y + 2, G_WorldDisplayWidth, "center")
+        love.graphics.printf("通緝! 支付守衛 " .. fine .. " 枚金幣以清除你的懸賞!", wx, grievance_box_y + 2, G_WorldDisplayWidth, "center")
       end
     end
 
@@ -9336,8 +9336,8 @@ end
 ----------------------------
 function G_stateGame:startShatteringTear(id)
   if self.speechArea.properties["killed_tether"] then
-    G_playSFXRSound("error")
-    self:openAlertBox("You attempt to crush the tear, but nothing happens.", nil, nil, 600)
+    G_playSFXRSound("錯誤")
+    self:openAlertBox("你試圖捏碎這顆淚滴，但什麼事也沒有發生", nil, nil, 600)
     return false
   end
 
@@ -9345,7 +9345,7 @@ function G_stateGame:startShatteringTear(id)
   for _, v in ipairs(G_Globals.skillFactions) do
     list[#list + 1] = G_Globals.godData[v].name .. " (" .. G_Globals.godData[v].shortStat .. ")"
   end
-  self.multiChoiceBox:setActive("Offering", "Choose a god to offer this the tear to:", list, G_stateGame.finishShattering, self, true, id)
+  self.multiChoiceBox:setActive("奉獻", "選擇要將這顆淚滴獻給哪位神明:", list, G_stateGame.finishShattering, self, true, id)
 end
 
 ----------------------------
@@ -9366,9 +9366,9 @@ end
 
 ----------------------------
 local gPotOptions          = {}
-gPotOptions["fill_lamp"]   = "Refill ward"
-gPotOptions["fill_bottle"] = "Fill empty bottle with oil"
-gPotOptions["break"]       = "Break pot"
+gPotOptions["fill_lamp"]   = "補充結界能量"
+gPotOptions["fill_bottle"] = "將油裝入空瓶"
+gPotOptions["break"]       = "打破陶罐"
 function G_stateGame:interactWithPot(x, y)
   local flask = self.inventoryPanel:getObjectFromObjectType("empty_flask")
 
@@ -9378,13 +9378,13 @@ function G_stateGame:interactWithPot(x, y)
   else
     list = { gPotOptions["fill_lamp"], gPotOptions["break"] }
   end
-  self.multiChoiceBox:setActive("Pot", "What do you want to do with the pot?", list, G_stateGame.finishWithPot, self, true, { x, y })
+  self.multiChoiceBox:setActive("Pot", "你想對這個陶罐做什麼?", list, G_stateGame.finishWithPot, self, true, { x, y })
 end
 
 -----------------------------------------------------------------------------------------
 local gWaterOptions          = {}
-gWaterOptions["fill_bottle"]   = "Fill empty bottle with water"
-gWaterOptions["splash"]        = "Splash water on yourself"
+gWaterOptions["fill_bottle"]   = "將水裝入空瓶"
+gWaterOptions["splash"]        = "把水潑在身上"
 function G_stateGame:interactWithWater(x, y)
   local flask = self.inventoryPanel:getObjectFromObjectType("empty_flask")
 
@@ -9394,7 +9394,7 @@ function G_stateGame:interactWithWater(x, y)
   else
     list = { gWaterOptions["splash"] }
   end
-  self.multiChoiceBox:setActive("Water", "What do you want to do?", list, G_stateGame.finishWithWater, self, true, { x, y })
+  self.multiChoiceBox:setActive("Water", "你想做什麼?", list, G_stateGame.finishWithWater, self, true, { x, y })
 end
 
 ----------------------------
@@ -20491,7 +20491,7 @@ end
 function G_stateGame:removeCurse(v)
   if v == "balance" then return false end
   if self:getPlayerStats().currentSin[v] == 0 then
-    self:openAlertBox("Though you have not sinned against this God, your offering is appreciated.", nil, nil, 550)
+    self:openAlertBox("儘管你並未觸犯這位神明，但你的獻祭仍備受讚許.", nil, nil, 550)
     return true
   end
 
