@@ -33,18 +33,18 @@ C:\Users\<你的使用者名稱>\AppData\Roaming\moonring\
 2. 刪除你先前複製進去的 .lua 檔案與 assets 資料夾（請勿刪除原本就存在的存檔檔案，如 save 或 options 相關檔案）。
 3. 重新啟動遊戲即會自動載入內建的原始英文檔案。
 
-
 ## 版權與授權聲明 (Copyright & License)
-遊戲本體版權 (Original Game Copyright)
-• 《Moonring》之遊戲程式碼、美術、音樂與世界觀設定均歸原作者 Fluttermind / Dene Carter 所有。本儲存庫僅收錄在地化修改之腳本差異與字型，不包含任何原版商業素材與執行檔。
-• The original game code, artwork, music, and world-building of Moonring are the sole property of Fluttermind / Dene Carter. This repository only contains modified localization scripts and fonts, and does not include any original commercial assets or executable files.
 
-字型授權宣告 (Font License)
-• 本補丁內含之繁體中文點陣字型為 俐方體11號 (Cubic 11)，由 ACh-K 基於 M+ BITMAP FONTS 衍生製作。
-	• The Traditional Chinese pixel font included in this patch is Cubic 11 (俐方體11號), created by ACh-K based on M+ BITMAP FONTS.
-• 該字型採用 SIL Open Font License 1.1 (OFL-1.1) 開源授權釋出，允許自由使用、修改與隨專案再散布。
-	• This font is licensed under the SIL Open Font License 1.1 (OFL-1.1), permitting free use, modification, and redistribution with this project.
+### 遊戲本體版權 (Original Game Copyright)
+- 《Moonring》之遊戲程式碼、美術、音樂與世界觀設定均歸原作者 Fluttermind / Dene Carter 所有。本儲存庫僅收錄在地化修改之腳本差異與字型，不包含任何原版商業素材與執行檔。
+- The original game code, artwork, music, and world-building of Moonring are the sole property of Fluttermind / Dene Carter. This repository only contains modified localization scripts and fonts, and does not include any original commercial assets or executable files.
 
-補丁腳本授權 (Patch Script License)
-• 本專案新增之翻譯與 UI 排版調整程式碼採用 MIT License 授權分享，歡迎社群共同協作完善翻譯。
-• The newly added translation strings and UI layout adjustment scripts in this project are shared under the MIT License. Community contributions to improve the translation are welcome.
+### 字型授權宣告 (Font License)
+- 本補丁內含之繁體中文點陣字型為 俐方體11號 (Cubic 11)，由 ACh-K 基於 M+ BITMAP FONTS 衍生製作。
+- The Traditional Chinese pixel font included in this patch is Cubic 11 (俐方體11號), created by ACh-K based on M+ BITMAP FONTS.
+- 該字型採用 SIL Open Font License 1.1 (OFL-1.1) 開源授權釋出，允許自由使用、修改與隨專案再散布。
+- This font is licensed under the SIL Open Font License 1.1 (OFL-1.1), permitting free use, modification, and redistribution with this project.
+
+### 補丁腳本授權 (Patch Script License)
+- 本專案新增之翻譯與 UI 排版調整程式碼採用 MIT License 授權分享，歡迎社群共同協作完善翻譯。
+- The newly added translation strings and UI layout adjustment scripts in this project are shared under the MIT License. Community contributions to improve the translation are welcome.
