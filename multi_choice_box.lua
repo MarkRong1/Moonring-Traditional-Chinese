@@ -246,7 +246,7 @@ function CMultiChoiceBox:draw(only_mask_part)
           if cv == false then
             love.graphics.printf(">", x, y2 + 5, self.textWidth - G_Globals.scrollBarWidth, "right")
           else
-            love.graphics.printf("<", x + G_Globals.scrollBarWidth, y2, self.textWidth, "left")
+            love.graphics.printf("<", x + G_Globals.scrollBarWidth, y2 + 5, self.textWidth, "left")
           end
         else
           local cv = sc.currentValue
@@ -265,7 +265,7 @@ function CMultiChoiceBox:draw(only_mask_part)
           v = v .. " " .. print_cv
 
           if cv > sc.minValue then
-            love.graphics.printf("<", x + G_Globals.scrollBarWidth, y2, self.textWidth, "left")
+            love.graphics.printf("<", x + G_Globals.scrollBarWidth, y2 + 5, self.textWidth, "left")
           end
           if cv < sc.maxValue then
             love.graphics.printf(">", x, y2 + 5, self.textWidth - G_Globals.scrollBarWidth, "right")
