@@ -12,8 +12,8 @@
 
 ## 安裝方式 (Windows)
 本補丁採用安全無侵入的覆蓋方式，不會更動 Steam 資料夾內的原始遊戲檔案：
-1. 前往本專案的 [Releases](../../releases) 頁面下載最新版本的補丁壓縮檔並解壓縮（或直接下載本儲存庫中的 `patch/` 資料夾內容）。
-2. 按下鍵盤 `Win + R` 開啟「執行」視窗，輸入以下路徑並按 Enter：(實際路徑通常為 C:\Users\<你的使用者名稱>\AppData\Roaming\moonring)
+1. 前往本專案的 [Releases](../../releases) 頁面下載最新版本的補丁壓縮檔並解壓縮。
+2. 按下鍵盤 `Win + R` 開啟「執行」視窗，輸入%AppData%\moonring並按 Enter：(實際路徑通常為 C:\Users\<你的使用者名稱>\AppData\Roaming\moonring)
 3. 將 patch/ 資料夾裡面的所有檔案與子資料夾（例如 main.lua、multi_choice_box.lua、assets/ 等）直接複製貼上到上述開啟的 moonring 資料夾中。
 4. 確認檔案結構如下（注意不要多包一層 patch 資料夾）：
 ```text
