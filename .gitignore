@@ -1,0 +1,44 @@
+# ==========================================
+# Moonring 中文化專案 .gitignore
+# ==========================================
+
+# 排除個人遊戲存檔與本機設定檔（避免誤將個人進度上傳至 GitHub）
+*.sav
+save*
+options*
+keylog*
+*.log
+
+# 排除完整解壓縮出來的原版遊戲商業素材（避免版權問題）
+*.exe
+*.dll
+*.ogg
+*.wav
+*.mp3
+*.png
+*.jpg
+*.glsl
+*.shader
+
+# 排除開發過程中的暫存檔、備份檔與 AI 翻譯中間產物
+*.bak
+*.tmp
+*.orig
+*_backup.lua
+temp/
+work/
+raw_extract/
+
+# 排除 Python 虛擬環境與快取（若使用 Python 腳本進行 AI 批次翻譯）
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# 排除作業系統與編輯器設定檔
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
