@@ -3,6 +3,12 @@
 本專案為獨立復古角色扮演遊戲 **《Moonring》**（Steam 版）的非官方繁體中文化補丁。
 透過 LÖVE (Love2D) 引擎內建的存檔目錄優先讀取（Override）機制，無需修改或重新打包遊戲主程式 `Moonring.exe` 即可載入繁體中文介面與文本。
 
+> [!WARNING]
+> **翻譯品質聲明 / Translation Disclaimer**
+> - 本補丁目前處於早期開發階段，**絕大部分文本皆透過 Google 翻譯與 AI 工具輔助生成，僅供參考**，可能存在語意不通、專有名詞未完全統一或語氣偏差之情況。
+> - 若在遊玩過程中遇到嚴重影響理解的錯譯或顯示異常，歡迎透過 GitHub Issues 回報或協助修正。
+> - *This patch is currently in early development. Most translated texts are machine-translated (via Google Translate / AI) for reference only and may contain inaccuracies.*
+
 **適用遊戲版本**：`v0.0.958`（其他版本若更新了核心 `.lua` 腳本，可能導致部分選單或對話出現相容性問題）
 **目前進度**：
   - [ ] 繁體中文字型替換與 UI 垂直置中微調
