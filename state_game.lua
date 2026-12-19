@@ -4674,9 +4674,9 @@ function G_stateGame:setSafetyMode(b, silent)
   self.safetyModeOn = b
   if not silent then
     if self.safetyModeOn then
-      self:addText("{col1}Friendly: {white}Bumping allies is {col1}safe.")
+      self:addText("{col1}友善模式：{white}碰撞友軍{col1}不會造成傷害。")
     else
-      self:addText("{col1}Unfriendly: {white}Bumping allies {col1}harms{white} them.")
+      self:addText("{col1}敵對模式：{white}碰撞友軍{col1}會造成傷害{white}。")
     end
   end
 end
@@ -5049,10 +5049,10 @@ function G_stateGame:draw()
       if fine < G_Globals.fineConsideredCapitalCrime then
         love.graphics.printf("罰款! 支付守衛 " .. fine .. " 枚金幣以清除你的名聲!", wx, grievance_box_y + 2, G_WorldDisplayWidth, "center")
       else
-        love.graphics.printf("通緝! 支付守衛 " .. fine .. " 枚金幣以清除你的懸賞!", wx, grievance_box_y + 2, G_WorldDisplayWidth, "center")
+        love.graphics.printf("Wanted! Pay a guard " .. fine .. " Guineas to clear your bounty!", wx, grievance_box_y + 2, G_WorldDisplayWidth, "center")
       end
     end
-
+ 
     if not self.safetyModeOn then
       love.graphics.setColor(0, 0, 0, 0.7)
       love.graphics.rectangle("fill", wx, 0, G_WorldDisplayWidth, 24)
@@ -8264,7 +8264,7 @@ function G_stateGame:fixedUpdate()
 
     self:breakPotions(self.actorManager.player)
 
-    player:reportDeathIfNecessary("Killed by falling!")
+    player:reportDeathIfNecessary("跌入洞中!")
 
     G_playSFXRSound("hit")
     gFixedUpdateCycle = false
@@ -10184,22 +10184,21 @@ end
 
 --------------------------------------------------------
 function G_stateGame:openOptionsScreen()
-  local music_vol             = {text = "Music Volume",               leftRightFunction = self.setMusicVolume, minValue = 0, maxValue = 1, step = 0.2 }
-  local sound_vol             = {text = "Sound Volume",               leftRightFunction = self.setSoundVolume, minValue = 0, maxValue = 1, step = 0.2 }
-  local jukebox               = {text = "Jukebox Track:",             leftRightFunction = self.setJukeboxTrack, minValue = 0, maxValue = #G_Globals.musicFiles, step = 1 }
-  local scanlines             = {text = "CRT Effect (F6)",            leftRightFunction = self.setScanlines }
-  local scanlines_no_f6       = {text = "CRT Effect",                 leftRightFunction = self.setScanlines }
-
-  local fullscreen            = {text = "Fullscreen",                 leftRightFunction = self.setFullscreen }
-  local no_ui                 = {text = "Old School UI",              leftRightFunction = self.setIsLeftHandUIOpen}
-  local tuts                  = {text = "Tutorials",                  leftRightFunction = self.setTutorials }
-  local invert_scroll         = {text = "Invert Scroll",              leftRightFunction = self.setInvertScroll}
-  local show_keyboard         = {text = "Always Show Keyboard",       leftRightFunction = self.setAlwaysShowKeyboard}
-  local no_strobe             = {text = "Photosensitivity Reduction", leftRightFunction = self.setPhotosensitivity}
-  local no_fade_shortcuts     = {text = "Opaque Shortcut Icons",      leftRightFunction = self.setDoNotFadeShortcuts}
-  local no_edge_icons         = {text = "No Shortcut Icons",          leftRightFunction = self.setNoEdgeIcons}
-  local show_help             = "Show Help"
-  local show_stats            = "Show Statistics"
+  local music_vol             = {text = "音樂音量",               leftRightFunction = self.setMusicVolume, minValue = 0, maxValue = 1, step = 0.2 }
+  local sound_vol             = {text = "音效音量",               leftRightFunction = self.setSoundVolume, minValue = 0, maxValue = 1, step = 0.2 }
+  local jukebox               = {text = "曲目:",             leftRightFunction = self.setJukeboxTrack, minValue = 0, maxValue = #G_Globals.musicFiles, step = 1 }
+  local scanlines             = {text = "CRT掃描線特效 (F6)",            leftRightFunction = self.setScanlines }
+  local scanlines_no_f6       = {text = "CRT掃描線特效",                 leftRightFunction = self.setScanlines }
+  local fullscreen            = {text = "全螢幕",                 leftRightFunction = self.setFullscreen }
+  local no_ui                 = {text = "舊式介面",              leftRightFunction = self.setIsLeftHandUIOpen}
+  local tuts                  = {text = "教學",                  leftRightFunction = self.setTutorials }
+  local invert_scroll         = {text = "反向捲動",              leftRightFunction = self.setInvertScroll}
+  local show_keyboard         = {text = "永遠顯示鍵盤",       leftRightFunction = self.setAlwaysShowKeyboard}
+  local no_strobe             = {text = "光敏感減緩", leftRightFunction = self.setPhotosensitivity}
+  local no_fade_shortcuts     = {text = "圖示不透明",      leftRightFunction = self.setDoNotFadeShortcuts}
+  local no_edge_icons         = {text = "沒有圖示",          leftRightFunction = self.setNoEdgeIcons}
+  local show_help             = "顯示說明"
+  local show_stats            = "顯示統計資料"
 
   local list = nil
 
@@ -11474,21 +11473,21 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
       local wd = worldData.getWorldDataWithName(trigger.data)
       if wd and wd.canReturn == false then
         if wd.isFinalBoss then
-          self.confirmBox:setActive(G_Globals.tetherBossText, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 450)
+          self.confirmBox:setActive(G_Globals.tetherBossText, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 450)
         elseif trigger.data == "dungeon6-01" then
           if self:getSuccessfulRunCountForDungeonWithRootName("dungeon6") > 0 then
             self:openAlertBox(G_Globals.tetherDungeonDone, nil, nil, 300)
           else
-            self.confirmBox:setActive(G_Globals.tetherDungeonText, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 450)
+            self.confirmBox:setActive(G_Globals.tetherDungeonText, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 450)
           end
         elseif self:isArenaLevel(trigger.data) then
-          self.confirmBox:setActive(G_Globals.arenaText, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 480)
+          self.confirmBox:setActive(G_Globals.arenaText, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 480)
         elseif self:isRelicDungeon(wd) then
-          self.confirmBox:setActive(G_Globals.relicDungeonText, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 450)
+          self.confirmBox:setActive(G_Globals.relicDungeonText, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 450)
         else self:isRoguelikeDungeon(wd)
           local text = G_Globals.miniDungeonText
           if wd.is100LevelDungeon then text = G_Globals.endlessDungeonText end
-          self.confirmBox:setActive(text, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 450)
+          self.confirmBox:setActive(text, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, trigger.data, 450)
         end
         return true
       end
@@ -11513,13 +11512,13 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
         if G_MustVisitHengeToWarpThere and not playerStats.seenLocations[next_level_name] then
           G_playSFXRSound("error")
           self:addRisingTextToActorWithID(self.actorManager.player.ID, "?", colourList[WHITE], nil, nil, nil, nil)
-          self:addText("A glow rises and fades. You see an image of another location, but you do not recognise it.")
+          self:addText("光芒升起又消逝。你看見了另一處地點的影像，但你並不認得那裡。")
           return true
         end
 
         local x2, y2 = self.triggerData:findTriggerXYOnLevelWithAction(gOverworldName, next_level_name)
         assert("No teleport trigger found for: " .. next_level_name)
-        self:addText("You feel a wrenching sensation as the Wyrd takes you.")
+        self:addText("當詭秘之力將你帶走時，你感到一陣強烈的撕扯感。")
         self:zoomOut()
         self.actorManager.player:forceToXY(x2, y2)
         self:startWhiteFlash()
@@ -11529,7 +11528,7 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
         return true
       else
         self:addRisingTextToActorWithID(self.actorManager.player.ID, "?", colourList[WHITE])
-        self:addText("You see nothing but darkness. Perhaps you are using the henge incorrectly?")
+        self:addText("你只看見一片黑暗。或許你使用巨石陣的方式不對？")
         G_playSFXRSound("error")
         return true
       end
@@ -11551,7 +11550,7 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
       self:startBadEndingSequence()
       return true
     else
-      self:openAlertBox("Something about sitting here makes you deeply uncomfortable", nil, nil, 420)
+      self:openAlertBox("坐在這裡的某種感覺讓你非常不自在", nil, nil, 420)
       return true
     end
   end
@@ -11573,15 +11572,15 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
     local is_inn_bed    = self.triggerData:getFirstTriggerOnLevelWithActionNameAtXYZeroIndexed(self.currentWorldName, player.position.x, player.position.y, "inn_bed")
 
     if self.actorManager:getTotalGrievances() > 0 then
-      self:openAlertBox("You cannot sleep while \nsomeone has a {col1}grievance{white} with you!\nPay them off or leave via the exit!", nil, nil, 420)
+      self:openAlertBox("有人對你心懷{col1}怨恨{white}時，\n你無法入睡！\n請向對方賠償，或從出口離開！", nil, nil, 420)
       return true
     elseif self:isPlayerCriminal() then
-      self:openAlertBox("You cannot sleep while \n{col1}wanted by the guards{white}!\nPay your fine or leave via the exit!", nil, nil, 420)
+      self:openAlertBox("正被{col1}衛兵通緝{white}時，\n你無法入睡！\n請繳清罰金，或從出口離開！", nil, nil, 420)
       return true
     else
       local enemies = self.actorManager.player:getAllAggressors()
       if enemies and #enemies > 0 then
-        self:openAlertBox("You cannot sleep while \n{col1}enemies are nearby{white}!", nil, nil, 420)
+        self:openAlertBox("{col1}附近有敵人{white}時，\n你無法入睡！", nil, nil, 420)
         return true
       end
     end
@@ -11591,21 +11590,21 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
       return true
     elseif is_inn_bed then
       local price    = self.economy:getNonObjectActualPrice(G_Globals.innCost)
-      local currency = "Guineas"
-      if price <= 1 then currency = "Guinea" end
+      local currency = "幾尼"
+      if price <= 1 then currency = "幾尼" end
 
       if self:canAfford(price) then
-        self.multiChoiceBox:setActive("Rest", "A bed and a meal will cost you " .. price .. " " .. currency .. ".", { "Pay", "Sleep sneakily (no food)" }, G_stateGame.startSleepingInBed, self, true)
+        self.multiChoiceBox:setActive("休息", "一張床位與餐點需要花費 " .. price .. " " .. currency .. "。", { "付錢", "偷偷睡覺（無餐點）" }, G_stateGame.startSleepingInBed, self, true)
         return true
       else
-        self.multiChoiceBox:setActive("Eat and Rest", "You cannot afford " .. price .. " " .. currency .. "\nfor a bed and a meal.", { "Sleep sneakily (no food)" }, G_stateGame.startSleepingInBed, self, true)
+        self.multiChoiceBox:setActive("用餐與休息", "你負擔不起 " .. price .. " " .. currency .. "\n的床位與餐點費用。", { "偷偷睡覺（無餐點）" }, G_stateGame.startSleepingInBed, self, true)
         return true
       end
     else
       if not self.currentWorldData.isTown then
-        self.multiChoiceBox:setActive("Rest", "This is someone's bed!\nIt's very risky here!", { "Sleep sneakily" }, G_stateGame.startSleepingInBed, self, true)
+        self.multiChoiceBox:setActive("休息", "這是別人的床！\n在這裡睡覺非常危險！", { "偷偷睡覺" }, G_stateGame.startSleepingInBed, self, true)
       else
-        self.multiChoiceBox:setActive("Rest", "This is someone's bed!\nYou risk commiting a crime!", { "Sleep sneakily (no food)" }, G_stateGame.startSleepingInBed, self, true)
+        self.multiChoiceBox:setActive("休息", "這是別人的床！\n這麼做可能會觸犯法律！", { "偷偷睡覺（無餐點）" }, G_stateGame.startSleepingInBed, self, true)
       end
       return true
     end
@@ -11614,14 +11613,14 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
   -- Attempt to leave a zoomed in location
   if self:canForceZoomOut() and (not t or t.faction ~= "player") then
     if self:isPlayerCriminal() then
-      self:openAlertBox("You cannot use this ability while \n{col1}wanted by the guards{white}!\nPay your fine or leave via the exit!", nil, nil, 420)
+      self:openAlertBox("正被{col1}衛兵通緝{white}時，\n你無法使用此能力！\n請繳清罰金，或從出口離開！", nil, nil, 420)
       return true
     elseif self.actorManager:getTotalGrievances() > 0 then
-      self:openAlertBox("You cannot use this ability while \nsomeone has a {col1}grievance{white} with you!\nPay them off or leave via the exit!", nil, nil, 420)
+      self:openAlertBox("有人對你心懷{col1}怨恨{white}時，\n你無法使用此能力！\n請向對方賠償，或從出口離開！", nil, nil, 420)
       return true
     end
 
-    self.confirmBox:setActive("Leave this area?", "Leave", "Cancel", self.zoomOut, G_stateGame, nil, 250)
+    self.confirmBox:setActive("離開這區域?", "離開", "取消", self.zoomOut, G_stateGame, nil, 250)
     return true
   end
 
@@ -11657,35 +11656,35 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
     used_click = true
     if self.currentWorldData.canReturn == false and not unlocked then
       -- Text describing the direction of flow
-      local exit = "top"
-      local direction = "up"
+      local exit = "上方"
+      local direction = "往上"
 
       -- Fudge the exit text for towers
       if self.currentWorldData.isTower then
-        exit = "bottom";
-        direction = "down"
+        exit = "底部";
+        direction = "往下"
       end
 
       local key = self.actorManager.player:findInventoryObjectWithName("key_master")
       if not key then
         local dungeon_root_name = self:getDungeonRootNameFromFilename(self.currentWorldName)
         if dungeon_root_name == "dungeon6" then
-          self:openAlertBox("There is no way back.", nil, nil, 300)
+          self:openAlertBox("已經沒有回頭路了。", nil, nil, 300)
         else
-          self:openAlertBox("The door at the " .. exit .. " of the staircase is locked.\nYou will have to find the {col1}Master Key{white}.", nil, nil, 450)
+          self:openAlertBox("階梯" .. exit .. "的門鎖住了。\n你必須找到{col1}萬能鑰匙{white}。", nil, nil, 450)
         end
         return true
       else
         local next_world = worldData.getWorldDataWithName(shallower_trigger.data)
         if next_world and not next_world.dungeonType then
-          self:openAlertBox("You insert the {col1}Master Key{white} into the door at the " .. exit .. " of the stairs. The key turns to dust as the door opens to the outside world.", nil, nil, 450)
+          self:openAlertBox("你將{col1}萬能鑰匙{white}插入階梯" .. exit .. "的門鎖中。當通往外界的大門敞開時，鑰匙化作了塵土。", nil, nil, 450)
           self.inventoryPanel:removeInventoryItemWithID(key.ID)
           G_playSound("old-castle-door-open")
           self:leaveRelicDungeon()
           return true
         else
           self.triggerData:addToLevel(self.currentWorldName, player.position.x, player.position.y, 1, "unlocked")
-          self:openAlertBox("You insert the {col1}Master Key{white} into the door at the " .. exit .. " of the stairs. It turns, allowing you to continue " .. direction .. ".", nil, nil, 450)
+          self:openAlertBox("你將{col1}萬能鑰匙{white}插入階梯" .. exit .. "的門鎖中。鑰匙轉動了，讓你能繼續" .. direction .. "前進。", nil, nil, 450)
           G_playSound("old-castle-door-open")
           self:changeDungeonLevelShallower(shallower_trigger.data)
           return true
@@ -11710,27 +11709,27 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
       if next_world then
         local have_key = self.actorManager.player:findInventoryObjectWithName("key_master")
         if next_world.isFinalBoss then
-          self.confirmBox:setActive(G_Globals.tetherBossText, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 450)
+          self.confirmBox:setActive(G_Globals.tetherBossText, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 450)
           return true
         elseif next_world.dungeonType and have_key then
           self:changeDungeonLevelDeeper(deeper_trigger.data)
         elseif self:isArenaLevel(deeper_trigger.data) then
-          self.confirmBox:setActive(G_Globals.arenaText, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 450)
+          self.confirmBox:setActive(G_Globals.arenaText, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 450)
           return true
         elseif next_world.dungeonType == "fixed" and next_world.isBossLevel and not have_key then
           local text = G_Globals.bossText
           if self.currentWorldData.is100LevelDungeon then text = G_Globals.endlessBossText end
           if next_world.isFinalBoss then text = G_Globals.tetherBossText end
-          self.confirmBox:setActive(text, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 400)
+          self.confirmBox:setActive(text, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 400)
           return true
         else
           if next_world.canReturn == false then
             if self.currentWorldData.dungeonType == nil then
               if self:isRelicDungeon(next_world) then
-                self.confirmBox:setActive(G_Globals.relicDungeonText, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 450)
+                self.confirmBox:setActive(G_Globals.relicDungeonText, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 450)
                 return true
               elseif self.currentWorldData.dungeonType == nil and self:isRoguelikeDungeon(next_world) then
-                self.confirmBox:setActive(G_Globals.miniDungeonText, "Yes!", "Maybe later", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 450)
+                self.confirmBox:setActive(G_Globals.miniDungeonText, "確定！", "稍後再說", self.changeDungeonLevelDeeper, G_stateGame, deeper_trigger.data, 450)
                 return true
               end
             end
@@ -11747,13 +11746,13 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
   -- Warp out of a dungeon
   if warp then
     if warp and root_under_player == "warpOff" then
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Not active!", colourList[WHITE])
-      self:addText("The warp seems to be inactive.")
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "未啟動！", colourList[WHITE])
+      self:addText("傳送陣似乎尚未啟動。")
       return true
     end
     used_click = true
     if playerStats.isTestingBoss then
-      self:openAlertBox("Thanks for testing this boss! Please use the Top Menu to quit this dungeon, delete your save and try another!", G_stateGame.resetGame, self, 450)
+      self:openAlertBox("感謝測試此首領！請使用頂部選單退出此地城、刪除存檔並嘗試其他關卡！", G_stateGame.resetGame, self, 450)
       return true
     end
     self:showLeaveRelicDungeonOption()
@@ -11771,6 +11770,7 @@ function G_stateGame:performDefaultEnterAction(ignore_actors)
 
   return false
 end
+
 -------------------------------------------------------------------------------
 function G_stateGame:pickLockAtWorldXY(actor, x, y, weapon_data)
   local map = self.map
@@ -11779,12 +11779,12 @@ function G_stateGame:pickLockAtWorldXY(actor, x, y, weapon_data)
   local cell = map:getRootAtMapXYZeroIndexed(dmx, dmy)
   local unlock_mechanism = self:getObjectDataWithObjectType(weapon_data.objectType).shortName
   if weapon_data.category == "wand" then
-    unlock_mechanism = "Orb of " .. unlock_mechanism
+    unlock_mechanism = unlock_mechanism .. "寶珠"
   end
   unlock_mechanism = "{col1}" .. unlock_mechanism .. "{white}"
 
   if cell == "doorLocked2" or self.triggerData:getFirstTriggerOnLevelWithActionNameAtXYZeroIndexed(self.currentWorldName, x, y, "unpickable") then
-    return false, "This door requires a special key and cannot be unlocked with the " .. unlock_mechanism .. ".", "Cannot unlock!"
+    return false, "這扇門需要特殊鑰匙，無法使用" .. unlock_mechanism .. "解鎖。", "無法解鎖！"
   end
 
   if actor.isPlayer then
@@ -11796,20 +11796,20 @@ function G_stateGame:pickLockAtWorldXY(actor, x, y, weapon_data)
         local cell2 = map:getCellXYZeroIndexed(dmx, dmy)
         cell2.doorAndGateOpenTime = 0
         self:recordUnlockedData({location = self.currentWorldName, x = dmx, y = dmy})
-        return true, "The " .. unlock_mechanism .. " unlocks the door!", "Unlocked!"
+        return true, unlock_mechanism .. "解鎖了這扇門！", "已解鎖！"
       else
-        return false, "Your {col1}Lockpick{white} breaks!", "Lockpick breaks!"
+        return false, "你的{col1}開鎖器{white}斷掉了！", "開鎖器斷裂！"
       end
     elseif map:getRootAtMapXYZeroIndexed(dmx, dmy) == "chestLocked" then
       if weapon_data.category == "wand" or self:isLockpickAttemptSuccessful() then
         map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(dmx, dmy, "chestClosed") -- Unlock the door
         self:recordUnlockedData({location = self.currentWorldName, x = dmx, y = dmy})
-        return true, "The " .. unlock_mechanism .. " unlocks the chest!", "Unlocked!"
+        return true, unlock_mechanism .. "解鎖了寶箱！", "已解鎖！"
       else
-        return false, "The {col1}Lockpick{white} breaks!", "Lockpick breaks!"
+        return false, "{col1}開鎖器{white}斷掉了！", "開鎖器斷裂！"
       end
     else
-      return nil, "You cannot use " .. unlock_mechanism .. " to unlock this!", "Unpickable!"
+      return nil, "你無法使用" .. unlock_mechanism .. "來解鎖這個！", "無法撬鎖！"
     end
   end
 end
@@ -11829,27 +11829,27 @@ function G_stateGame:interactWithActor(t)
       self:openFollowerScreen(t)
     elseif t:isEnemyOrNeutral(player) then
       if t.isMad then
-        self:openAlertBox("This person is too {col2}insane{white} to interact!", nil, nil, 200)
+        self:openAlertBox("這個人已經{col2}發瘋{white}了，無法互動！", nil, nil, 200)
       else
         self:openCalmFollower(t)
-        t:say("You hurt me!")
+        t:say("你傷害了我！")
         self:animalCrossingSpeech("You hurt me!", t.gender == "male", t.ID)
       end
     else
       self:openNonFollowerScreen(t)
     end
   elseif t.isPrisoner then
-    t:say("Please release me!")
+    t:say("請放了我！")
     self:animalCrossingSpeech("Please release me!", t.gender == "male", t.ID)
   elseif t.actorType == "mercenary" then
     if t.isFollowingPlayer then
       self:openMercenaryScreen(t)
     elseif t:isEnemyOrNeutral(player) then
       if t.isMad then
-        self:openAlertBox("This person is too {col2}insane{white} to interact!", nil, nil, 200)
+        self:openAlertBox("這個人已經{col2}發瘋{white}了，無法互動！", nil, nil, 200)
       else
         self:openCalmMercenary(t)
-        t:say("You hurt me!")
+        t:say("你傷害了我！")
         self:animalCrossingSpeech("You hurt me!", t.gender == "male", t.ID)
       end
     else
@@ -11859,12 +11859,12 @@ function G_stateGame:interactWithActor(t)
     if t.isFollowingPlayer then
       local f = tools.fractionToPercentage(t.health / t.actorData.health)
       if f >= 100 or not self:isDedicatedToGod("lordsOfDust") then
-        self:openAlertBox("The construct is at " ..  f .. "% health", nil, nil, 320)
+        self:openAlertBox("這具構裝體的生命值為 " ..  f .. "%", nil, nil, 320)
       else
         self:openConstructScreen(t)
       end
     else
-      self:addText("(No response)")
+      self:addText("（沒有回應）")
     end
   elseif t.faction == "player" and t:isOtherActorAThreat(player) then
     if t:isLivestock() then
@@ -11882,25 +11882,25 @@ function G_stateGame:interactWithActor(t)
         t:giveLivestockFleeResponse()
         return
       elseif t.isMad and t.villageSim then
-        t:sayWithoutQuotes("(Gibber gibber)")
+        t:sayWithoutQuotes("（胡言亂語）")
         return
       else
         t:say(tools.getRandomMemberUsingNormalRandom(G_Globals.traderHateTextArray), nil, colourList[RED])
-        self:addText("This person views you as a {col1}threat{white}.")
+        self:addText("這個人將你視為{col1}威脅{white}。")
         return
       end
       self:addRisingTextToActorWithID(t.ID, "?", colourList[RED])
       G_playSFXRSound("error")
-      self:addText("(No response)")
+      self:addText("（沒有回應）")
     end
   -- If a FRIEND faction
   else
     if t and not t:canSeeActor(self.actorManager.player) then
-      self:addRisingTextToActorWithID(t.ID, "Cannot see you!", colourList[WHITE])
+      self:addRisingTextToActorWithID(t.ID, "看不見你！", colourList[WHITE])
       G_playSFXRSound("error")
     elseif self.currentWorldData.isOverworld then
       if t.groupAttackingMe then
-        self:addRisingTextToActorWithID(t.ID, "(Busy!)", colourList[WHITE])
+        self:addRisingTextToActorWithID(t.ID, "（忙碌中！）", colourList[WHITE])
       end
       -- If NOT overworld
     elseif t.actorType == "mercenary" then
@@ -11912,14 +11912,14 @@ function G_stateGame:interactWithActor(t)
         self:animalCrossingSpeech("What's up?", t.gender == "male", t.ID)
       end
     elseif t.actorType == "guard" and not self.currentWorldData.isTown then
-      self:addRisingTextToActorWithID(t.ID, "(On Duty!)", colourList[WHITE])
+      self:addRisingTextToActorWithID(t.ID, "（執勤中！）", colourList[WHITE])
     elseif t:threatExistsInDictionary() or (t.target and t:isEnemy(t.target))then
       if t.villageSim then
         if t.isPrisoner then -- Just ignore anything with prisoner status
-          t:say("Help!")
+          t:say("救命！")
           return
         end
-        self:addRisingTextToActorWithID(t.ID, "(Busy!)", colourList[WHITE])
+        self:addRisingTextToActorWithID(t.ID, "（忙碌中！）", colourList[WHITE])
       end
     elseif t.role ~= nil and t.role ~= "archon" then
  --     local name = t:getCapitalisedDisplayName()
@@ -11935,7 +11935,7 @@ function G_stateGame:interactWithActor(t)
         if self.currentWorldData.isTown then
           self:openGuardScreen(t)
         else
-          self:addRisingTextToActorWithID(t.ID, "(On Duty!)", colourList[WHITE])
+          self:addRisingTextToActorWithID(t.ID, "（執勤中！）", colourList[WHITE])
         end
       elseif t.actorType == "mercenary" then
         if t.isFollowingPlayer then
@@ -11954,10 +11954,10 @@ function G_stateGame:interactWithActor(t)
       elseif t then
         local chats = {}
 
-        chats["spectral_wolf_summon"] = {near = {you = '<Pat pat>',   them = '"Wuf!"'},             far = {you = '"Hey pup!"',    them = '"Arooo!"'}}
-        chats["reaper"]               = {near = {you = '',            them = '"Heeee!"'},           far = {you = '',              them = '"Heeee!"'}}
-        chats["angel"]                = {near = {you = '<bows head>', them = '<touches head>'},     far = {you = '<bows head>',   them = '"Child..."'}}
-        chats["moonglow"]             = {near = {you = '<prod prod>', them = '<fizzes>'},           far = {you = '<stares>',      them = '<fizzes>'}}
+        chats["spectral_wolf_summon"] = {near = {you = '<摸摸頭>',   them = '"汪！"' },             far = {you = '"嘿，小傢伙！"', them = '"嗷嗚——！"'}}
+        chats["reaper"]               = {near = {you = '',           them = '"嘻嘻嘻！"' },         far = {you = '',               them = '"嘻嘻嘻！"'}}
+        chats["angel"]                = {near = {you = '<低頭致意>', them = '<輕撫頭頂>' },         far = {you = '<低頭致意>',     them = '"孩子……"'}}
+        chats["moonglow"]             = {near = {you = '<戳了戳>',   them = '<發出嘶嘶微光>' },     far = {you = '<凝視>',         them = '<發出嘶嘶微光>'}}
 
         local response = nil
         local chat = chats[t.actorType]
@@ -11988,7 +11988,7 @@ function G_stateGame:warpToMainCity()
   local player = self.actorManager.player
   local next_level_name = "Moon-upon-Thoss"
   local x2, y2 = self.triggerData:findTriggerXYOnLevelWithAction(gOverworldName, next_level_name)
-  self:addText("You feel a wrenching sensation as the Wyrd takes you.")
+  self:addText("當詭秘之力將你帶走時，你感到一陣強烈的撕扯感。")
   player:forceToXY(x2, y2)
   self.actorManager:forceBoundsCheck()
   self:startWhiteFlash()
@@ -12005,19 +12005,19 @@ function G_stateGame:checkLockedEntrances()
     if trigger.data then
       local object = player:getInventoryItemWithObjectType(trigger.data)
       if object then
-        self:openAlertBox("The door unlocks in the presence of the {col1}" .. object.name .. "{white}!", nil, nil, 320)
+        self:openAlertBox("在 {col1}" .. object.name .. "{white} 的感應下，門解鎖了！", nil, nil, 320)
         G_playSFXRSound("unlock")
         self.triggerData:deleteTriggerOnLevelWithID(self.currentWorldName, trigger.ID)
         self:recordUnlockedData({ location = self.currentWorldName, key = trigger.data })
         return true
       elseif self.speechArea.properties[trigger.data] then
-        self:openAlertBox("The door unlocks!", nil, nil, 320)
+        self:openAlertBox("門解鎖了！", nil, nil, 320)
         G_playSFXRSound("unlock")
         self.triggerData:deleteTriggerOnLevelWithID(self.currentWorldName, trigger.ID)
         self:recordUnlockedData({ location = self.currentWorldName, key = trigger.data })
         return true
       else
-        self:openAlertBox("The door remains unpassable.\nYou have no means to open it.", nil, nil, 320)
+        self:openAlertBox("這扇門依然無法通行。\n你沒有方法可以打開它。", nil, nil, 320)
         return true
       end
     end
@@ -12039,7 +12039,7 @@ function G_stateGame:useItemWithInventoryIndex(id)
   local item_data = self.actorManager.player.inventory[id]
 
   if item_data.reqID and not self:isObjectDataIdentified(item_data) then
-    self:openAlertBox("You need to use a {col1}Rosetta{white} to divine this item's use!", nil, nil, 300)
+    self:openAlertBox("你需要使用{col1}羅塞塔石{white}來鑑定這件物品的用途！", nil, nil, 300)
     G_playSFXRSound("error")
     return
   end
@@ -12051,24 +12051,24 @@ function G_stateGame:useItemWithInventoryIndex(id)
       local needed, raw = self:getScrapsNeededToRepairItems()
       local reduction = raw - needed
       if scrap_count >= needed then
-        self.confirmBox:setActive("The " .. item_data.name .. " is out of charges.\nRepair it with {col1}" .. needed .. " Scraps of Ancient Metal{white}?\n(Cost reduced by {col1}" .. reduction .. " {white} due to {col1}Dust Devotion{white})", "Yes", "No", self.repairObjectWithID, self, item_data.ID, 440)
+        self.confirmBox:setActive(item_data.name .. " 已耗盡充能。\n要花費 {col1}" .. needed .. " 個遠古金屬碎片{white}修復嗎？\n（因{col1}塵埃虔誠{white}減少了 {col1}" .. reduction .. "{white} 個消耗）", "是", "否", self.repairObjectWithID, self, item_data.ID, 440)
       else
-        self.confirmBox:setActive("You need {col1}" .. needed .. " Scraps of Ancient Metal{white} to repair the {col1}" .. item_data.name .. "{white}.\n(Cost reduced by {col1}" .. reduction .. " {white} due to {col1}Dust Devotion{white})\nYou have {col1}" .. scrap_count .. "{white}.\nDiscard the item?", "Yes", "No", self.discardObjectWithID, self, item_data.ID, 440)
+        self.confirmBox:setActive("修復 {col1}" .. item_data.name .. "{white} 需要 {col1}" .. needed .. " 個遠古金屬碎片{white}。\n（因{col1}塵埃虔誠{white}減少了 {col1}" .. reduction .. "{white} 個消耗）\n你目前擁有 {col1}" .. scrap_count .. "{white} 個。\n要丟棄這件物品嗎？", "是", "否", self.discardObjectWithID, self, item_data.ID, 440)
         G_playSFXRSound("error")
       end
 
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Empty!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "已耗盡！", colourList[WHITE])
       return
     end
 
     if item_data.category == "tool" or item_data.category == "wand" then
-      self.confirmBox:setActive("The {col1}" .. item_data.name .. "{white} is out of charges, and as you do not follow the {col1}Lords of Dust{white}, you cannot repair it.\nDiscard it?", "Yes", "No",
+      self.confirmBox:setActive("{col1}" .. item_data.name .. "{white} 已耗盡充能，由於你並未信奉{col1}塵埃之主{white}，無法修復它。\n要丟棄嗎？", "是", "否",
           self.discardObjectWithID, self, item_data.ID, 450)
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Empty!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "已耗盡！", colourList[WHITE])
     else
-      self.confirmBox:setActive("The {col1}" .. item_data.name .. "{white} is broken.\nDiscard it?", "Yes", "No",
+      self.confirmBox:setActive("{col1}" .. item_data.name .. "{white} 已損壞。\n要丟棄嗎？", "是", "否",
           self.discardObjectWithID, self, item_data.ID, 440)
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Broken!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "已損壞！", colourList[WHITE])
     end
     G_playSFXRSound("error")
     return
@@ -20874,109 +20874,109 @@ end
 ----------------------------------------------------------------------------------------------------------------------------
 local madDeaths =
 {
-  "Killed by ambivalence!",
-  "Squawked to death by cheese!",
-  "You fell off your high-chair!",
-  "Qwertyed by a Uiop!",
-  "Oh Gods, make it stop!",
-  "Your front fell off!",
-  "You gibbled the niblets!",
-  "You irked a goose-shaman!",
-  "You decide to have a little lie down!",
-  "Ouch!",
-  "You were pied in the face. To death.",
-  "You undid your bellybutton and your butt fell off!",
-  "You are bread.",
-  "An invisible rat bit you. The bite was infected. To death",
-  "Suffered from Wombat Syndrome",
-  "You spontaneously explode into bunnies. Dead bunnies",
-  "Have you tried using the cheat code? Its 'SpamPants'. Honest",
-  "Fatality!!!",
-  "Nooooooooooo... do not want!",
-  "Got wrecked",
-  "Naaailll....Gather the Dragonbaaaalls. We got to make a wiiish!",
-  "Baa!",
-  "You got some red on you!",
-  "Die or die not. There is no try",
-  "Splat!",
-  "Criminy!",
-  "Insert a sad face emoji",
-  "Help! I'm trapped in the 'death messages' factory!",
-  "Whoopsie-doodle!",
-  "You tripped on a banana peel!",
-  "Your session expired!",
-  "Woah",
-  "Snake? Snake!? Snaaaaaake!",
-  "Insert coin to continue",
-  "You have been derezzed. End of line",
-  "Monsters invited you to play Twister. It went badly",
-  "Your free trial to living has expired",
-  "Have you tried turning it off and back on again?",
-  "Do you have a thing for death? Never mind, wrong franchise",
-  "Oh look confetti! Oh wait.. that's you",
-  "NO! Not the BEEEEES!",
+  "你死於優柔寡斷！",
+  "你被起司嘎嘎叫死了！",
+  "你從兒童高腳椅上摔了下來！",
+  "你被一隻 Uiop 用 Qwerty 幹掉了！",
+  "噢，諸神啊，快讓這一切停下來！",
+  "你的正面整片掉下來了！",
+  "你把那些小碎塊搞得亂七八糟！",
+  "你惹毛了一位鵝薩滿！",
+  "你決定躺下來小睡一下……永遠地！",
+  "好痛！",
+  "你被派砸中了臉。然後死了。",
+  "你解開了肚臍，結果屁股掉了下來！",
+  "你變成了麵包。",
+  "一隻隱形老鼠咬了你。傷口感染了。感染到死。",
+  "你罹患了袋熊症候群。",
+  "你突然炸成一堆兔子。死掉的兔子。",
+  "你試過作弊碼了嗎？密碼是「SpamPants」。真的啦！",
+  "終結技！！！",
+  "不不不不不不不……我不要啊！",
+  "你被徹底打爆了。",
+  "納～～～爾！快去收集七龍珠～～～我們要許願啊！",
+  "咩！",
+  "你身上沾了點紅色的東西！",
+  "死，或是不死。沒有試試看這回事。",
+  "啪嘰！",
+  "我的老天鵝啊！",
+  "請在此插入一個悲傷表情符號。",
+  "救命啊！我被困在「死亡訊息」工廠裡了！",
+  "哎呀呀呀！",
+  "你被香蕉皮絆倒了！",
+  "你的生命使用期限已到！",
+  "哇喔。",
+  "史奈克？史奈克！？史奈～～～～克！",
+  "請投入硬幣以繼續遊戲。",
+  "你已被解除數位化。程式終止。",
+  "怪物邀請你玩扭扭樂。結果慘不忍睹。",
+  "你的生命免費試用期已結束。",
+  "你試過關掉再重新開機嗎？",
+  "你是不是對死亡情有獨鍾？算了，搞錯作品了。",
+  "哇！好多五彩紙屑！等等……那是你耶。",
+  "不！不要蜜蜂啊啊啊啊啊！",
 }
 
 local stupidDeaths =
 {
-    "You done a die!",
-    "You pooped it!",
-    "Your terrible horoscope turned out to be true!",
-    "Ooh, globbits!",
-    "The worms are celebrating!",
-    "Your blood fell out!",
-    "You joined the choir invisible!",
-    "You were kicked from existence!",
-    "You da ded!",
-    "You and Life are taking a break",
-    "Death says Hi!",
-    "You took a long walk off a short plank",
-    "There is no life after death. Sorry",
-    "You fail to find a witty last word",
-    "Symptoms of a beating include death. This one, to be precise",
-    "You see a tunnel of light. You are hit by a train. Figuratively",
-    "Ow! Your skeleton!",
-    "Life gave you lemons and you made... death",
-    "That'll leave a mark. To death",
-    "A loser is you",
-    "Deadness",
-    "You had an adverse reaction to blood loss",
-    "That was a big boo-boo",
-    "You hope they feel bad for what they did",
-    "Overconfidence wins!",
-    "You was killed, innit?",
-    "You leave a nasty mark on the ground",
-    "Your ass is dead. As is the rest of you",
-    "Welcome to die!",
-    "You can haz deathburger",
-    "All your Death are belong to us!",
-    "You did not live long enough to see yourself become the villain",
-    "You skipped to the part where you died",
-    "You were deathly allergic to whatever just happened",
-    "Your health is zero. Did you have any food or potions? Too late",
-    "Well, that could have gone better",
-    "You shuffled off this mortal coil!",
-    "You're just having a rest, right? Right?!",
-    "And the wave returns to the ocean... or something",
-    "Ding dong, the you is dead",
-    "You weren't hoarding potions. Right?",
-    "Well, that wasn't ideal",
-    "Sigh. Here we go again",
-    "Maybe you shouldn't have laughed in the face of death",
-    "Awww. You missed staying alive by THAT much",
-    "If at first you don't succeed, die, die again",
-    "Tip: When your HP reaches 0, you die",
-    "Life was soup, but you were a fork",
-    "See, this is what we mean when we say 'Roguelikes'",
-    "It's not that you failed, it's just that others were more successful",
-    "As Sun Tzu said, 'Ack! I'm dying!'",
-    "Sometimes death is only the beginning, but for you... not so much",
-    "All good things must come to an end. Rubbish things too, apparently",
-    "You will be remembered. At least until the monsters' next meal arrives",
-    "The worms have to eat SOMETHING",
-    "The foot bone's connected to the leg bone and it's... waaay over there",
-    "You have been diagnosed with death. It's terminal",
-    "Oh no, you're dead. How terrible. Not like you can... respawn or anything",
+    "你死掉惹！",
+    "你挫賽了！",
+    "你那糟糕透頂的星座運勢竟然成真了！",
+    "噢，真是見鬼了！",
+    "蛆蟲們正在開慶祝派對！",
+    "你的血全都掉出來了！",
+    "你加入了看不見的天使合唱團！",
+    "你已被踢出存在的世界！",
+    "你鼠掉惹！",
+    "你和人生決定暫時分開一陣子。",
+    "死神向你打招呼！",
+    "你從短短的跳板上走了好長一段路。",
+    "死後沒有來生。抱歉啦。",
+    "你沒能想出一句機智的遺言。",
+    "挨揍的症狀包括死亡。沒錯，就是你現在這種。",
+    "你看見了一條光之隧道。然後被火車撞了。比喻上啦。",
+    "噢！你的骨頭啊！",
+    "人生給了你檸檬，而你卻做出了……死亡。",
+    "這肯定會留下疤痕。致命的那種。",
+    "你就是個輸家。",
+    "死得不能再死。",
+    "你對大量失血產生了不良反應。",
+    "哎呀，這下傷得可不輕。",
+    "你希望那些傢伙會為自己的所作所為感到愧疚。",
+    "過度自信獲得了勝利！",
+    "你被殺掉啦，懂不懂？",
+    "你在地上留下了一灘難看的痕跡。",
+    "你的屁股死了。其他部分也一樣。",
+    "歡迎來死！",
+    "你可以吃死亡漢堡惹！",
+    "你的死亡全都屬於我們！",
+    "你沒能活到看見自己成為反派的那一天。",
+    "你直接跳到了自己死掉的那一幕。",
+    "你對剛才發生的事情產生了致命過敏反應。",
+    "你的生命值歸零了。有食物或藥水嗎？太遲啦！",
+    "嗯……這件事本來可以有更好的結果。",
+    "你已告別這凡塵俗世！",
+    "你只是在休息，對吧？對吧！？",
+    "然後浪花回歸大海……之類的吧。",
+    "叮咚叮咚，你死翹翹囉！",
+    "你該不會一直捨不得用藥水吧？不會吧？",
+    "嗯，這結果實在不太理想。",
+    "唉，又來了。",
+    "也許你不該當面嘲笑死神。",
+    "哎呀！你就差那～～麼一點點就能活下來了！",
+    "第一次沒成功？那就死吧，再死一次！",
+    "小提示：當你的生命值降到 0，你就會死。",
+    "人生就像一碗湯，而你卻是一支叉子。",
+    "看吧，這就是我們所說的「Roguelike」遊戲。",
+    "不是你失敗了，只是其他人比較成功而已。",
+    "正如孫子所說：「啊啊啊！我要死了！」",
+    "有時死亡只是另一個開始。但對你來說……恐怕不是。",
+    "天下無不散的筵席。看來爛東西也一樣。",
+    "大家會記得你的。至少在怪物的下一餐送來之前。",
+    "蛆蟲也是要吃飯的嘛！",
+    "腳骨連著腿骨，而你的腿骨……飛到老遠去了。",
+    "你被診斷出患有死亡症。已經是末期了。",
+    "喔不，你死了。真是太慘了。又不是說你還能……重新復活什麼的。",
 }
 ----------------------------------------------------------------------------------------------------------------------------
 function G_stateGame:setDeathCauseString(cause)

@@ -485,18 +485,18 @@ function G_stateTitleScreen:keypressed(key, scancode, is_repeat)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function G_stateTitleScreen:openOptionsScreen()
-  local music_vol           = {text = "音樂大小",               leftRightFunction = self.setMusicVolume, minValue = 0, maxValue = 1, step = 0.2}
-  local sound_vol           = {text = "音效大小",               leftRightFunction = self.setSoundVolume, minValue = 0, maxValue = 1, step = 0.2}
-  local scanlines           = {text = "CRT Effect",                 leftRightFunction = self.setScanlines}
-  local scanlines_no_f6       = {text = "CRT Effect",                 leftRightFunction = self.setScanlines }
+  local music_vol           = {text = "音樂音量",               leftRightFunction = self.setMusicVolume, minValue = 0, maxValue = 1, step = 0.2}
+  local sound_vol           = {text = "音效音量",               leftRightFunction = self.setSoundVolume, minValue = 0, maxValue = 1, step = 0.2}
+  local scanlines           = {text = "CRT掃描線特效",                 leftRightFunction = self.setScanlines}
+  local scanlines_no_f6       = {text = "CRT掃描線特效",                 leftRightFunction = self.setScanlines }
 
   local fullscreen          = {text = "全瑩幕",                 leftRightFunction = self.setFullscreen}
   local tuts                = {text = "教學",                  leftRightFunction = self.setTutorials}
   local invert_scroll       = {text = "反向捲動",              leftRightFunction = self.setInvertScroll}
   local show_keyboard       = {text = "永遠顯示鍵盤",       leftRightFunction = self.setAlwaysShowKeyboard}
-  local no_strobe           = {text = "Photosensitivity Reduction", leftRightFunction = self.setPhotosensitivity}
-  local no_fade_shortcuts   = {text = "Opaque Shortcut Icons",      leftRightFunction = self.setDoNotFadeShortcuts}
-  local no_edge_icons       = {text = "沒有捷徑圖示",          leftRightFunction = self.setNoEdgeIcons}
+  local no_strobe           = {text = "光敏感減緩", leftRightFunction = self.setPhotosensitivity}
+  local no_fade_shortcuts   = {text = "圖示不透明",      leftRightFunction = self.setDoNotFadeShortcuts}
+  local no_edge_icons       = {text = "沒有圖示",          leftRightFunction = self.setNoEdgeIcons}
 
   local list = nil
 
