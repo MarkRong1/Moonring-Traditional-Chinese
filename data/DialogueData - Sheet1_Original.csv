@@ -418,46 +418,46 @@ I'm sure ,location,speaker,conditions,removeWhenSeen,keyword,dialogueSet,summary
 417,The_Red_Grove,gossip,NA,N,NA,I so look forward to seeing the Lady's moon.||It is so beautiful.||Everything bathed in crimson.,May the Lady keep us all.,NA,NA,NA,NA,NA,NA,NA,NA,NA
 418,The_Red_Grove,gossip,NA,N,NA,"Are you Dedicated to the Lady?||Me? I don't miss coarse foods at all.||And I think my pallour suits my style, no?",If I keep talking aesthetics people will think I'm from Harrowdus!,NA,NA,NA,NA,NA,NA,NA,NA,NA
 419,The_Red_Grove,gossip,NA,N,Litany,"You do not know it?||I wonder if is my place to tell you, then?||Perhaps I should remain silent.","It is not my place to teach you our ways, though others may feel differently.",NA,NA,NA,NA,NA,NA,NA,NA,NA
-420,Yarrow,villager2,NA,N,NA,我想我應該要說「呱」。||呱。,呱。,NA,NA,NA,NA,NA,NA,NA,NA,NA
-421,Yarrow,villager1,black_eye_stone,N,NA,"你從哪裡拿到那塊石頭的？||一定是 卡倫 留給你的！||上面還有銘文！||""…… 蛇眼 守護者……""||真不知道這代表什麼意思？",我好像對 蛇眼 有點印象。,蛇眼,"你的監護人 卡倫 藏了一塊刻有{col1} 蛇眼 {white}銘文的石頭。",SerpentsEyeStone,NA,NA,NA,NA,NA,NA
-422,Yarrow,villager1,NA,N,NA,"孩子，還是沒有 作夢 嗎？",也許今晚你的 夢境 就會降臨了？,NA,NA,NA,NA,NA,NA,NA,NA,NA
-423,Yarrow,villager1,black_eye_stone,N,蛇眼,或許 索斯之月 的祭司們知道這是什麼意思。||他們比我有智慧多了。,你應該去 索斯之月 拜訪祭司們！,蛇眼,"你的監護人 卡倫 藏了一塊刻有銘文的石頭。 索斯之月 的祭司們也許知道一些關於{col1} 蛇眼 {white}的事。",SerpentsEyeStone,NA,NA,NA,NA,NA,NA
-424,Yarrow,villager1,black_eye_stone,N,蛇眼銘文,或許 索斯之月 的祭司們知道這是什麼意思。||他們比我有智慧多了。,你應該去 索斯之月 拜訪祭司們！,蛇眼,"你的監護人 卡倫 藏了一塊刻有銘文的石頭。 索斯之月 的祭司們也許知道一些關於{col1} 蛇眼 {white}的事。",SerpentsEyeStone,NA,NA,NA,NA,NA,NA
-425,Yarrow,villager1,NA,N,作夢,我敢說你只是睡得太沉，才不記得 夢境 罷了。||我相信總有一天你會迎來 夢境 的！||別太強求了。,是的，我相信你一定會 作夢 的。,NA,NA,NA,NA,NA,NA,NA,NA,NA
-426,Yarrow,villager1,NA,N,夢境,到時候你 終於 會知道是哪位 神明 選中了你。,NA,夢境,"除了極少數例外，每位卡爾德拉公民在剛成年時都會獲得一場 夢境 。",NA,NA,NA,NA,NA,NA,NA
-427,Yarrow,villager1,NA,N,終於,你的年紀比大多數 無夢者 都要大上一些了。||真不知道親愛的 卡倫 會怎麼看待這件事……,NA,夢境,無夢者 非常罕見。,NA,NA,NA,NA,NA,NA,NA
-428,Yarrow,villager1,NA,N,無夢者,"大多數人在二十歲前都會迎來 夢境 ！||當然， 執政官 除外！",NA,夢境,"無夢者 非常罕見，但歷代卡爾德拉的 執政官 全都是 無夢者 。",NA,NA,NA,NA,NA,NA,NA
-429,Yarrow,villager1,NA,N,神明,"真好奇會是 五神 中的哪一位呢？",NA,諸神,世上共有五位 神明 。,NA,NA,NA,NA,NA,NA,NA
-430,Yarrow,villager1,NA,N,卡倫,可憐的 卡倫 。||他打從心底是個善良的人。||我們必須讓農場保持 中立 。||這對我們倆來說…… 曾經 非常重要。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-431,Yarrow,villager1,NA,N,曾經,我相信你跟我一樣想念 卡倫 。||務必要小心 琥珀迷霧 ！,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-432,Yarrow,villager1,NA,N,琥珀迷霧,那陣迷霧會把人逼瘋的。||還有潛伏在其中的 野獸 ……||不，我們還是別提那些可怕的東西了。,NA,琥珀迷霧,琥珀迷霧 是籠罩在卡爾德拉部分鄉間的濃霧，會令人發瘋，裡面還潛伏著可怕的生物。,NA,NA,NA,NA,NA,NA,NA
-433,Yarrow,villager1,NA,N,野獸,見過那些恐怖怪物的人很少能活下來。可憐的 卡倫 。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-434,Yarrow,villager1,NA,N,中立,"唉， 卡倫 和我都夢見過 天使 。||但那跟我們在這裡的 農活 一點關係也沒有！",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-435,Yarrow,villager1,NA,N,天使,"盲眼天使賜予了我們無窮的智慧。||孩子，真希望你也能用我的雙眼看看這個世界。|| 生命 是如此……充滿活力！",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-436,Yarrow,villager1,NA,N,生命,我能看見它在每一個活物身上閃爍。||真是太美了。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-437,Yarrow,villager1,NA,N,農活,"沒有我們，大家都會餓死的！||而且 索斯之月 可是座胃口很大的城市。",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-438,Yarrow,villager1,NA,N,索斯之月,首都是我們最好的主顧！||我很慶幸他們離我們 很近 ！||這確實省下了不少 商隊費用 。,NA,索斯之月,索斯之月 是卡爾德拉的首都。也許那裡的祭司們知道一些關於蛇眼石的事。,NA,NA,NA,NA,NA,NA,NA
-439,Yarrow,villager1,NA,N,商隊費用,別誤會，我很感激他們幫我們把農產品運進城裡。||我只是希望收費能便宜一點！,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-440,Yarrow,villager1,NA,N,很近,"你站在那邊幾乎就能看見城裡的燈火了，就在西南方閃爍著。||看見了嗎？",NA,索斯之月,NA,NA,NA,NA,revealLocation,Moon-upon-Thoss,NA,NA
-441,Yarrow,villager1,NA,N,諸神," 五神 充滿智慧，不過現在的 執政官 可就難說了。||今非昔比啊。",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-442,Yarrow,villager1,NA,N,五神,"你應該知道祂們吧？||血月聖母……||死亡丑角……||塵埃領主……||巨林之狼……||盲眼天使……||祂們就是 五神 ……不過，我們當然只信仰 其中一位 。",NA,諸神," 諸神 分別是血月聖母、死亡丑角、塵埃領主、巨林之狼以及盲眼天使。",NA,NA,NA,NA,NA,NA,NA
-443,Yarrow,villager1,NA,N,執政官," 執政官 本意是好的，但……年紀實在太大了！||真高興他們正在尋找其他 合適 的候選人。||哈！或許你該去 請願 看看！",NA,執政官,"卡爾德拉的領袖「 執政官 」已年邁不堪， 索斯之月 正在尋找新的候選人。",NA,NA,NA,NA,NA,NA,NA
-444,Yarrow,villager1,NA,N,其中一位,"當然是 天使 了！||祂們的公正與智慧遠勝過 其他神明 。",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-445,Yarrow,villager1,NA,N,其他神明,我不想再多談論祂們了。||那樣……很不得體。讓其他人去信奉他們想信的吧。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-446,Yarrow,villager1,NA,N,請願,畢竟你是個 無夢者 嘛！||世事難料，說不定你會成為新任 執政官 呢！||平衡守護者！||哈哈哈！",NA,執政官,預計很快就會從 無夢者 之中選出 執政官 的繼任者。,NA,NA,NA,NA,NA,NA,NA
-447,Yarrow,villager1,NA,N,合適,"嗯，嚴格來說歷代 執政官 全都是 無夢者 。||據說這樣能讓他們保持 中立性 。||不過……你真的能信任一個…… 無神論者 嗎？",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-448,Yarrow,villager1,NA,N,無神論者,"哦！||對不起！||我不是有意影射你……||（嘆氣）||你很快就會迎來 夢境 的，到時我就不用擔心了，所以別介意。",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-449,Yarrow,villager1,NA,N,中立性, 執政官 保持 中立性 確實很重要……||但說實話，我還是希望他們能偏袒 天使 ……||……哪怕只有一點點也好。",NA,執政官," 執政官 必須保持 中立性 ，不與任何一位 神明 結盟。",NA,NA,NA,NA,NA,NA,NA
-450,Yarrow,villager1,NA,N,中立,我相信 天使 永遠是對的，但我知道其他人不這麼想。||要是沒有 執政官 這樣的 仲裁者 ，天下肯定會大亂。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-451,Yarrow,villager1,NA,N,仲裁者,我想這就是 執政官 如此重要的原因。||嗯……艾爾韋德已經 好幾週 沒有公開露面發言了。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-452,Yarrow,villager1,NA,N,好幾週,這很不尋常。||真不知道這意味著什麼？,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-453,Yarrow,villager1,NA,N,紙條, 卡倫 留下的 紙條 ？我想像不出這代表什麼意思。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-454,Yarrow,villager1,NA,N,假牆,我沒聽說過這種東西……||……不過 卡倫 確實花了很多時間在北邊的牆壁上。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-455,Yarrow,villager1,NA,N,墓地,你是指穿過北邊樹林、水井附近的那座嗎？||我覺得那裡太傷感了，一直沒去過。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-456,Yarrow,gossip,NA,N,NA,我用超便宜的價格買下這塊地。||前任屋主被自己的親生孩子殺害了。||真可怕。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-457,Yarrow,gossip,NA,N,NA,希望殺死前任屋主的東西別找上我！||外面到處都是各種怪物。,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-458,Yarrow,gossip,NA,N,NA,真慶幸我買下了這座農場。||我肯定不會落得跟上一批人一樣的下場！,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
-459,Yarrow,gossip,NA,N,NA,"你怎麼在這裡？||你知道這裡是私人土地吧。||這裡不歡迎你。",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+420,Yarrow,villager2,NA,N,NA,I guess I'm supposed to say 'Honk'.||Honk.,Honk.,NA,NA,NA,NA,NA,NA,NA,NA,NA
+421,Yarrow,villager1,black_eye_stone,N,NA,"Where did you get that stone?||Carem must have left it for you!||There is an engraving!||""... keeper of the Serpent's Eye...""||I wonder what that could mean?",I think I recall something about the Serpent's Eye.,The Serpent's Eye,"Your guardian, Carem, hid a stone with an engraving mentioning The {col1}Serpent's Eye{white}.",SerpentsEyeStone,NA,NA,NA,NA,NA,NA
+422,Yarrow,villager1,NA,N,NA,"Still no Dreams, child?",Maybe your Dream will come tonight?,NA,NA,NA,NA,NA,NA,NA,NA,NA
+423,Yarrow,villager1,black_eye_stone,N,Serpent's Eye,Perhaps the priests of Moon-upon-Thoss know what it means.||They are wiser than I.,You should visit the priests in Moon-upon-Thoss!,The Serpent's Eye,"Your guardian, Carem, hid a stone with an engraving. The priests of Moon-upon-Thoss may know something about the the {col1}Serpent's Eye{white}.",SerpentsEyeStone,NA,NA,NA,NA,NA,NA
+424,Yarrow,villager1,black_eye_stone,N,Serpents Eye,Perhaps the priests of Moon-upon-Thoss know what it means.||They are wiser than I.,You should visit the priests in Moon-upon-Thoss!,The Serpent's Eye,"Your guardian, Carem, hid a stone with an engraving. The priests of Moon-upon-Thoss may know something about the the {col1}Serpent's Eye{white}.",SerpentsEyeStone,NA,NA,NA,NA,NA,NA
+425,Yarrow,villager1,NA,N,Dreams,I swear you just sleep too deeply to recall them.||I'm sure you'll Dream one of these days!||Don't try to force it.,Yes. I am sure you will Dream.,NA,NA,NA,NA,NA,NA,NA,NA,NA
+426,Yarrow,villager1,NA,N,Dream,You will finally know which god has chosen you.,NA,Dreams,"With few exceptions, each Calderan citizen receives a dream in early adulthood.",NA,NA,NA,NA,NA,NA,NA
+427,Yarrow,villager1,NA,N,finally,You are a little older than most Dreamless.||I wonder what dear Carem would have made of it...,NA,Dreams,The Dreamless are rare. ,NA,NA,NA,NA,NA,NA,NA
+428,Yarrow,villager1,NA,N,Dreamless,"Most Dream by their twentieth year!||Apart from the Archon, of course!",NA,Dreams,"The Dreamless are rare, but all Calderan Archons are dreamless.",NA,NA,NA,NA,NA,NA,NA
+429,Yarrow,villager1,NA,N,god,"Which of the Five will it be, I wonder?",NA,Gods,There are five gods.,NA,NA,NA,NA,NA,NA,NA
+430,Yarrow,villager1,NA,N,Carem,Poor Carem.||A kind soul through and through.||We must keep the farm neutral.||It was important... to both of us.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+431,Yarrow,villager1,NA,N,was,I'm sure you miss Carem as much as I do.||Always be wary of Amber!,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+432,Yarrow,villager1,NA,N,Amber,That mist will drive you mad.||And the beasts it hides...||No. Let us not speak of such terrible things.,NA,Amber,Amber is a thick mist which covers parts of the Calderan countryside and causes madness. It also hides terrible creatures.,NA,NA,NA,NA,NA,NA,NA
+433,Yarrow,villager1,NA,N,beasts,Few survive seeing those horrors. Poor Carem.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+434,Yarrow,villager1,NA,N,neutral,"Well, Carem and I both Dreamed of the Angels.||But that has nothing to do with our work here!",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+435,Yarrow,villager1,NA,N,Angels,"The Blind Angels offer so much wisdom.||I wish you could see the world as I do, child.||Life is so... vibrant!",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+436,Yarrow,villager1,NA,N,Life,I can see it flickering in every living thing.||It is so beautiful.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+437,Yarrow,villager1,NA,N,work,"Without us, people would starve!||And Moon-upon-Thoss is a hungry city.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+438,Yarrow,villager1,NA,N,Moon-upon-Thoss,The capital is our best customer!||I'm grateful they are so close!||It certainly cuts down on trader fees.,NA,Moon-upon-Thoss,Moon-upon-Thoss is the capital of Caldera. Perhaps the priests there know something about the Serpent's Eye Stone,NA,NA,NA,NA,NA,NA,NA
+439,Yarrow,villager1,NA,N,trader fees,Don't misunderstand. I'm grateful they lug our produce to town.||I just wish they were less expensive!,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+440,Yarrow,villager1,NA,N,close,"You can practically see its lights over there, glimmering to the southwest.||See?",NA,Moon-upon-Thoss,NA,NA,NA,NA,revealLocation,Moon-upon-Thoss,NA,NA
+441,Yarrow,villager1,NA,N,gods,"The Five are wise, though I do not think that can be said of the Archon.||Not any more.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+442,Yarrow,villager1,NA,N,Five,"Surely you know them?||Our Lady of the Sanguine Moon...||Death's Harlequin...||The Lords of Dust...||The Great Forest Wolf...||The Blind Angels...||They are The Five... although, of course we only follow one.",NA,Gods,"The gods are Our Lady of the Sanguine Moon, Death's Harlequin, the Lords of Dust, the Great Forest Wolf, and the Blind Angels.",NA,NA,NA,NA,NA,NA,NA
+443,Yarrow,villager1,NA,N,Archon,"The Archon means well, but... they're far too old!||I'm glad they're looking for another viable candidate.||Ha! Perhaps you should petition!",NA,Archon,"Caldera's leader, the Archon, is very old, and Moon-upon-Thoss is looking for new candidates.",NA,NA,NA,NA,NA,NA,NA
+444,Yarrow,villager1,NA,N,follow one,"The Angels, of course!||They are just and wise beyond all other gods.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+445,Yarrow,villager1,NA,N,other,I would rather not speak of them further.||It is... unseemly. Let others follow who they must. ,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+446,Yarrow,villager1,NA,N,petition,You are dreamless after all!||You never know. You could be the new Archon!||Keeper of Balance!||Hahaha!,NA,Archon,The Archon's successor is expected to be chosen from among the Dreamless soon.,NA,NA,NA,NA,NA,NA,NA
+447,Yarrow,villager1,NA,N,viable ,"Well, technically all Archons are Dreamless.||Supposedly, it allows them neutrality.||But... can you truly trust anyone... godless?",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+448,Yarrow,villager1,NA,N,godless,"Oh!||I'm sorry!||I did not mean to suggest...||(sigh)||You'll have a Dream, and then I won't have to worry, so.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+449,Yarrow,villager1,NA,N,neutrality,It is important for an Archon to be neutral...||But in truth I'd prefer they favoured Angels...||...at least a little.,NA,Archon,"Archons are expected to retain their neutrality, remaining unallied to any one god.",NA,NA,NA,NA,NA,NA,NA
+450,Yarrow,villager1,NA,N,neutral,"I believe the Angels are always right, but I know others feel differently.||It would be chaos without an arbitrator like the Archon.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+451,Yarrow,villager1,NA,N,arbitrator,I suppose that is why the Archon is so important.||Hmm... Elwed has not spoken in public for weeks.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+452,Yarrow,villager1,NA,N,weeks,That is unusual.||I wonder what it means?,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+453,Yarrow,villager1,NA,N,note,A note from Carem? I cannot imagine what it means.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+454,Yarrow,villager1,NA,N,false wall,I do not know of such a thing... ||...but Carem did spend a long time on the northern walls.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+455,Yarrow,villager1,NA,N,graveyard,You mean the one near the well through the woods to the north?||I find it too sad to visit.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+456,Yarrow,gossip,NA,N,NA,Got this place for a song.||Previous owner was killed off by their own children.||How horrible.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+457,Yarrow,gossip,NA,N,NA,Hope whatever killed the previous owner doesn't come for me!||All sorts of monsters out there.,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+458,Yarrow,gossip,NA,N,NA,I'm glad I bought this farm.||I'm sure I won't suffer the same fate as the last lot!,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+459,Yarrow,gossip,NA,N,NA,"Why are you here?||This is private property, you know.||You are not welcome here.",NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 460,Roche,villager1,god_finder;!killedGods,N,NA,Go!||Find the Serpents' spirits and put them to rest.||There is no time to waste!,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
 461,Roche,villager1,NA,Y,NA,Who are you?||How did you get in here?||Hmm. You do not appear to be Amber-touched.,Hmm.,NA,NA,NA,NA,NA,NA,NA,NA,NA
 462,Roche,villager1,NA,N,Amber-touched,No... you seem sane.||Nevertheless... this is no place for you.||Whoever or whatever you seek is not here.,Hmm.,NA,NA,NA,NA,NA,NA,NA,NA,NA
