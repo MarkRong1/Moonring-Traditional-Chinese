@@ -16,12 +16,14 @@
 2. 按下鍵盤 `Win + R` 開啟「執行」視窗，輸入以下路徑並按 Enter：(實際路徑通常為 C:\Users\<你的使用者名稱>\AppData\Roaming\moonring)
 3. 將 patch/ 資料夾裡面的所有檔案與子資料夾（例如 main.lua、multi_choice_box.lua、assets/ 等）直接複製貼上到上述開啟的 moonring 資料夾中。
 4. 確認檔案結構如下（注意不要多包一層 patch 資料夾）：
+```text
 C:\Users\<你的使用者名稱>\AppData\Roaming\moonring\
 ├── main.lua
 ├── multi_choice_box.lua
 ├── assets\
 │   └── Cubic_11.ttf
 └── (原有的遊戲存檔與設定檔)
+```
 5. 透過 Steam 正常啟動《Moonring》即可套用繁體中文。
 
 
