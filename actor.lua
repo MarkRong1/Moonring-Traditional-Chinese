@@ -2118,8 +2118,8 @@ function CActor:alterPoise(r)
   end
 
   if old_poise ~= 0 and self.poise == 0 then
-    self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "架勢崩解！", colourList[WHITE])
-    self.game:addText("{col1}架勢{white}已崩解。現在所有傷害都會永久削減{col1}生命值{white}！")
+    self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "防禦崩解！", colourList[WHITE])
+    self.game:addText("{col1}防禦{white}已崩解。現在所有傷害都會永久削減{col1}生命值{white}！")
     if self.isPlayer then
       G_playSFXRSound("poise_broken")
       self.game:startWhiteFlash()
@@ -3462,7 +3462,7 @@ function CActor:updateStatusEffects(tick)
       if self[v] == 0 then
         self[status_change_name] = false
         if self.isPlayer then
-          self:addText("You are no longer {col1}" .. G_Globals.statusNameToDescription[v].noun  .. "{white}.")
+          self:addText("你不再處於{col1}" .. G_Globals.statusNameToDescription[v].noun  .. "{white}狀態。")
         else
           if status_change_name == "isMad" then
             if self.actorType == "mercenary" then
@@ -3472,7 +3472,7 @@ function CActor:updateStatusEffects(tick)
           end
 
           if is_visible and self.isAway ~= true and not self.isCorpse then
-            self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white} is no longer {col1}" .. G_Globals.statusNameToDescription[v].noun .. "{white}.")
+            self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}不再處於{col1}" .. G_Globals.statusNameToDescription[v].noun .. "{white}狀態。")
           end
         end
       end
