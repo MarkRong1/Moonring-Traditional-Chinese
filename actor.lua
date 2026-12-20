@@ -2118,8 +2118,8 @@ function CActor:alterPoise(r)
   end
 
   if old_poise ~= 0 and self.poise == 0 then
-    self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Poise broken!", colourList[WHITE])
-    self.game:addText("{col1}Poise{white} broken. All damage now permanently reduces {col1}health{white}!")
+    self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "架勢崩解！", colourList[WHITE])
+    self.game:addText("{col1}架勢{white}已崩解。現在所有傷害都會永久削減{col1}生命值{white}！")
     if self.isPlayer then
       G_playSFXRSound("poise_broken")
       self.game:startWhiteFlash()
@@ -2222,9 +2222,9 @@ function CActor:alterHealthAndDieIfAppropriate(r, causal_actor, cap, bypass_pois
   --------------------------------------------------------------------------------------
   -- Magic shields
   if self.magicShieldType or self.uniqueName == "archon1" then
-    self.game:addRisingTextToActorWithID(self.ID, "Invulnerable!", colourList[WHITE], nil, nil, nil, "magicShield")
+    self.game:addRisingTextToActorWithID(self.ID, "無敵！", colourList[WHITE], nil, nil, nil, "magicShield")
     if causal_actor and causal_actor.isPlayer and self:getIsVisibleToPlayer() then
-      self.game:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white} is {col2}Invulnerable{white}!")
+      self.game:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}處於{col2}無敵{white}狀態！")
     end
 
     self:noteAggressor(causal_actor)
@@ -2627,9 +2627,9 @@ function CActor:alterHealthAndDieIfAppropriate(r, causal_actor, cap, bypass_pois
           or (self.puppetTime > 0)
           or self.fallingTime > 0) then
           if self:isThingTargetableByPlayer(self) then -- If you can target it, it is a valid XP cause
-            local verb = " dies!"
+            local verb = " 陣亡了！"
             if self.isShip then
-              verb = " sinks!"
+              verb = " 沉沒了！"
             end
 
             self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}" .. verb)
@@ -2645,11 +2645,11 @@ function CActor:alterHealthAndDieIfAppropriate(r, causal_actor, cap, bypass_pois
           self:setFollowPlayer(false)
         else
           if self:getIsVisibleToPlayer() and self.inBounds then
-            local death = "dies"
+            local death = "陣亡了"
             if self.actorData.isUndead then
-              death = "dissipates"
+              death = "消散了"
             end
-            self:addText("{col1}" .. self:getCapitalisedDisplayName() .. " {white}" .. death .. "!")
+            self:addText("{col1}" .. self:getCapitalisedDisplayName() .. " {white}" .. death .. "！")
           end
           self:setFollowPlayer(false)
         end
@@ -2706,7 +2706,7 @@ function CActor:checkAndReportIfAreaClear()
   if not game:isWorldOutside() and game.currentWorldData.dungeonType == nil and not game.isTown then
     local enemies = self.actorManager.player:getAllAggressors()
     if enemies and #enemies == 0 then
-      game:addRisingTextToActorWithID(self.actorManager.player.ID, "Area clear!", colourList[WHITE], 20)
+      game:addRisingTextToActorWithID(self.actorManager.player.ID, "區域肅清！", colourList[WHITE], 20)
       if game.currentWorldName == "Zoom" then
         game:showLeavePrompt()
 
@@ -2721,7 +2721,7 @@ function CActor:checkAndReportIfAreaClear()
 
         if done and game:getPlayerStats().isOverworldLocationAGeneratedRuin then
           game:increasePlayerFunStat("ruinsPlundered", 1)
-          game:addText("You hear a hiss as a magical barrier dissipates.")
+          game:addText("你聽見一聲嘶鳴，一道魔法屏障隨之消散。")
         end
 
         local str = ""
@@ -2732,18 +2732,18 @@ function CActor:checkAndReportIfAreaClear()
             trader.isMad = false
             trader.mad = 0
             trader:clearAllThreats() -- Force removal of threats
-            trader:say("Thank you!")
+            trader:say("多謝相助！")
 
             local  prize = "money_medium"
             local  f = tools.random()
             local lookup = G_Globals.moneyToMinMax[prize]
             local min, max = lookup[1], lookup[2]
             local amount = math.floor(f * (max-min) + min) --+ tools.random(100)
-            game:addRisingTextToActorWithID(self.actorManager.player.ID, amount .. " Guineas", colourList[WHITE])
+            game:addRisingTextToActorWithID(self.actorManager.player.ID, amount .. " 幾尼", colourList[WHITE])
             game:alterMoney(amount)
-            str = "With the battle over, the trader hands you \n{col1}" .. amount .. " {white}Guineas for your help. "
+            str = "戰鬥結束後，商人遞給你 \n{col1}" .. amount .. " {white}幾尼作為答謝。"
           else
-            str = "With the battle over, the trader\nfinally notices your presence."
+            str = "戰鬥結束後，商人\n終於注意到了你的存在。"
           end
 
           if str ~= "" then
@@ -2762,7 +2762,7 @@ function CActor:checkAndReportIfAreaClear()
 --          self.actorManager.game:addToZoomOutUniqueNameAwayList(trader.zoomedOutParentUniqueName)
         end
       else
-        self.game:addText("All clear: no enemies remain.")
+        self.game:addText("全數肅清：已無敵人殘存。")
       end
       self.game:startWhiteFlash()
       G_playSFXRSound("enemies_dead")
@@ -2844,7 +2844,7 @@ function CActor:findUnoccupiedNearbySafeTileXY()
     end
   end
 
-  self.actorManager.game:addText("Something rolls under your feet!")
+  self.actorManager.game:addText("有東西從你腳下滾過！")
   return self.actorManager.player.position.x, self.actorManager.player.position.y
 end
 
@@ -5918,9 +5918,9 @@ function CActor:reportSlowCellsUnderfoot()
   end
 
   if slow then
-    local text = "Slow!"
+    local text = "緩速！"
     if cell_underfoot == "web" then
-      text = "Very slow!"
+      text = "大幅緩速！"
       if self.isPlayer then
         G_playSFXRSound("web")
       end
@@ -5935,9 +5935,9 @@ function CActor:reportSlowSailing()
 
   local ang = self:findAngleIntoWind()
   if ang == 0 then
-    self.game:addRisingTextToActorWithID(self.ID, "Sails slack", colourList[WHITE])
+    self.game:addRisingTextToActorWithID(self.ID, "船帆無風", colourList[WHITE])
   elseif ang == 90 or ang == -90 then
-    self.game:addRisingTextToActorWithID(self.ID, "Tacking!", colourList[WHITE])
+    self.game:addRisingTextToActorWithID(self.ID, "搶風轉向！", colourList[WHITE])
   else
   end
 end
@@ -5978,11 +5978,11 @@ function CActor:alterCellsUnderfoot()
       end
     end
 
-    if not self.isDead and self.health > 0 and self.actorData.gainHealthFromWalkingOnTileType and self.actorData.gainHealthFromWalkingOnTileType == cell_data.name then
+if not self.isDead and self.health > 0 and self.actorData.gainHealthFromWalkingOnTileType and self.actorData.gainHealthFromWalkingOnTileType == cell_data.name then
       local gain = math.ceil(0.3 * self.actorData.health)
       self:alterHealthAndDieIfAppropriate(gain)
       self.game.particleManager:addParticleEffect("healing", self.position, 0, self)
-      self.game:addText(self:getCapitalisedDisplayName() .. " absorbs energy from the ground for " .. gain .. "!")
+      self.game:addText(self:getCapitalisedDisplayName() .. " 從大地汲取能量，恢復了 " .. gain .. " 點生命！")
     end
 
     if self.isPlayer or not game:isWorldOutside() then
@@ -6055,7 +6055,7 @@ function CActor:removeShipWhenMovedOn()
   end
 
   if other and other.isShip and not other.isCorpse then
-    if self.isPlayer and other.isUnclaimed then
+if self.isPlayer and other.isUnclaimed then
       other.isUnclaimed = false
       self.game.speechArea:setProperty("ownsShip", 1)
       local item = self:getInventoryItemWithObjectType("fake_ship_title")
@@ -6063,7 +6063,7 @@ function CActor:removeShipWhenMovedOn()
         item = self:getInventoryItemWithObjectType("ship_title")
       end
       assert("No ship deed to remove!")
-      self.game:openAlertBox("You show the {col2}" .. item.name .. "{white} to the burly guards and board your new vessel.", nil, nil, 350)
+      self.game:openAlertBox("你向魁梧的守衛出示了{col2}" .. item.name .. "{white}，並登上了你的新船。", nil, nil, 350)
       self.game:tutorial("ship_handling")
     end
 
@@ -6212,7 +6212,7 @@ function CActor:processCellsActorJustSteppedOn()
 
             if a then
               a:chooseEnemyTargetAndReturnIfVisible()
-              self.game:addText("A {col1}" .. a:getCapitalisedDisplayName() .. "{white} bursts from the floor nearby!")
+              self.game:addText("一隻{col1}" .. a:getCapitalisedDisplayName() .. "{white}從附近的地面破土而出！")
               local volume = self.actorManager:getVolumeOfSoundFromActor(self)
               G_playSFXRSound("surprise", volume)
               self.game.particleManager:addParticleEffect("wood_chips", CVector(x2, y2))

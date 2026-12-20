@@ -1859,7 +1859,7 @@ function G_stateGame:changeWorld(name, x, y, entry_type, do_not_save)
     self:updatePlayerAreaName(true)
   elseif self.currentWorldName ~= "Zoom" then
     if self.currentWorldData.displayName then
-      self:addText("Entering {col2}" .. self.currentWorldData.displayName .. "{white}.")
+      self:addText("正在進入{col2}" .. self.currentWorldData.displayName .. "{white}。")
     end
   end
 
@@ -4550,7 +4550,7 @@ function G_stateGame:performOverworldFeatureCheck()
     end
 
     if self:isHerbAtWorldXY(pos.x, pos.y) then
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Herb here!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "這裡有藥草！", colourList[WHITE])
     elseif found_herb then
       self:tutorial("herbs")
       --      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Herb nearby!", colourList[WHITE])
@@ -4573,7 +4573,7 @@ function G_stateGame:performOverworldFeatureCheck()
     end
 
     if self:isBerryAtWorldXY(pos.x, pos.y) then
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Berry here!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "這兒有漿果！", colourList[WHITE])
     elseif found_berry then
       self:tutorial("berries")
       --      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Herb nearby!", colourList[WHITE])
@@ -4598,7 +4598,7 @@ function G_stateGame:performOverworldFeatureCheck()
 
     if found_tear then
       if found_tear_here then
-        self:addRisingTextToActorWithID(self.actorManager.player.ID, "Something is here!", colourList[WHITE], nil, nil, nil, nil)
+        self:addRisingTextToActorWithID(self.actorManager.player.ID, "這兒有東西！", colourList[WHITE], nil, nil, nil, nil)
       else
         --        self:addRisingTextToActorWithID(self.actorManager.player.ID, "Something odd is nearby!", colourList[WHITE])
       end
@@ -12833,7 +12833,7 @@ function G_stateGame:openBuySell(role)
   local w = 300
 
   if self:doesRoleHaveStock(role) then
-    self.multiChoiceBox:setActive("BuySell", str, { "Buy", "Sell" }, G_stateGame.startBuyingAndSelling, self, true,   nil, nil, w)
+    self.multiChoiceBox:setActive("BuySell", str, { "購買", "出售" }, G_stateGame.startBuyingAndSelling, self, true,   nil, nil, w)
   else
     if role == "ship_seller" then
       local deed_name = ""
@@ -12849,7 +12849,7 @@ function G_stateGame:openBuySell(role)
       end
     end
   --                              id,     text, choice_array,     choice_function,                choice_function_object, include_default_close,  data, max_lines, width)
-    self.multiChoiceBox:setActive("Sell", str, { "Sell" },        G_stateGame.startSelling,       self,                   true,                   nil,  nil,       w)
+    self.multiChoiceBox:setActive("Sell", str, { "出售" },        G_stateGame.startSelling,       self,                   true,                   nil,  nil,       w)
   end
 end
 
@@ -19179,10 +19179,10 @@ end
 
 --------------------------------------------------------
 function G_stateGame:console_moveto(id, x, y)
-  if id == nil or x == nil or y == nil then return "Needs a creature ID, plus x and y movement" end
+  if id == nil or x == nil or y == nil then return "需要提供生物 ID，以及 x 與 y 移動座標" end
 
   id = tonumber(id)
-  if id == nil or x == nil or y == nil then return "Needs a creature ID, plus x and y movement" end
+  if id == nil or x == nil or y == nil then return "需要提供生物 ID，以及 x 與 y 移動座標" end
 
   x = tonumber(x)
   y = tonumber(y)
@@ -19191,12 +19191,12 @@ function G_stateGame:console_moveto(id, x, y)
   if actor == nil then
     self.actorManager:getActorWithUniqueName(id)
     if actor == nil then
-      return "No actor with ID or Unique Name: " .. id
+      return "找不到此 ID 或獨特名稱的角色：" .. id
     end
   end
 
   actor:teleportTo(x, y)
-  return "Moved creature"
+  return "已移動生物"
 end
 
 
@@ -20137,20 +20137,20 @@ end
 function G_stateGame:console_teleport(x, y)
   if x == nil and y == nil then
     self:fnTeleport()
-    return "Teleported to random Teleport marker."
+    return "已傳送至隨機傳送標記。"
   end
 
   x = tonumber(x)
   y = tonumber(y)
 
-  if not x then return "Input two numbers!" end
-  if not y then return "Input two numbers!" end
+  if not x then return "請輸入兩個數字！" end
+  if not y then return "請輸入兩個數字！" end
 
   x = math.floor(x) or 0
   y = math.floor(y) or 0
 
   self.actorManager.player:forceToXY(x, y)
-  return "Teleported to: " .. x .. ", " .. y
+  return "已傳送至：" .. x .. ", " .. y
 end
 
 --------------------------------------------------------
@@ -20171,13 +20171,13 @@ end
 --------------------------------------------------------
 
 function G_stateGame:console_shop(location, shop)
-  if location == nil then return "Give a location" end
-  if shop == nil then return "Give a shop type" end
+  if location == nil then return "請輸入地點" end
+  if shop == nil then return "請輸入商店類型" end
 
   local location_stock = self.economy.shopStockLevels[location]
-  if location_stock == nil then return "There is no stock in location: " .. location end
+  if location_stock == nil then return "此地點沒有庫存：" .. location end
   local list = location_stock[shop]
-  if list == nil then return "There is no shop stock for this shop: " .. shop end
+  if list == nil then return "此商店沒有商品庫存：" .. shop end
 
   local str = ""
   for _, v in ipairs(list) do
@@ -20288,15 +20288,15 @@ end
 --------------------------------------------------------
 function G_stateGame:console_meet(u_id)
   local x, y = -1, -1
-  if u_id == nil then return "Requires a uniqueName." end
-  for _, v in ipairs(self.actorManager.actorArray) do -- Console command checks ALL actors
+  if u_id == nil then return "需要指定一個獨特名稱（uniqueName）。" end
+  for _, v in ipairs(self.actorManager.actorArray) do -- 控制台指令會檢查所有角色
     if v.uniqueName == u_id then
       x = v.position.x
       y = v.position.y
     end
   end
 
-  if x == -1 then return "Cannot find position for actor with unique name " .. u_id end
+  if x == -1 then return "找不到獨特名稱為 " .. u_id .. " 的角色座標" end
 
   x = math.floor(x) or 0
   y = math.floor(y) or 0
@@ -20304,10 +20304,10 @@ function G_stateGame:console_meet(u_id)
   local exclude_centre_from_spiral = true
   x, y = self.actorManager:findNearbyWorldXYForActor(self.actorManager.player, x, y, exclude_centre_from_spiral)
 
-  if x == nil then return "After spiral search, cannot find position for actor with unique name " .. u_id end
+  if x == nil then return "經過螺旋搜索後，仍找不到獨特名稱為 " .. u_id .. " 的角色座標" end
 
   self.actorManager.player:forceToXY(x, y)
-  return "Teleported to: " .. x .. ", " .. y
+  return "已傳送至：" .. x .. ", " .. y
 end
 
 --------------------------------------------------------
@@ -20357,10 +20357,10 @@ function G_stateGame:reportUseOfMedicine()
   LogInfo(">>>>>>>>>>>>>>> Reporting Use of Medicines")
   local god = "lordsOfDust"
   if self:getPlayerStats().currentlyFollowingGods[god] then
-    self:addText("The {col1}Lords of Dust{white} are offended by your {col1}use of medicines{white}.")
-    self:addText("Sin increased.")
+    self:addText("{col1}塵埃之主{white}對你{col1}使用藥物{white}之舉感到冒犯。")
+    self:addText("罪孽增加了。")
     self:alterSin(god, .25)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Taboo!", colourList[WHITE])
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "觸犯禁忌！", colourList[WHITE])
     G_playSFXRSound("sin")
     G_startScreenShakeTimeAndPower(0.5, 5)
   end
@@ -20374,10 +20374,10 @@ function G_stateGame:reportUseOfFood()
 
   local god = "ladyOfTheSanguineMoon"
   if self:getPlayerStats().currentlyFollowingGods[god] then
-    self:addText("The {col1}Lady of the Sanguine Moon{white} is offended by your {col1}consumption of food{white}.")
-    self:addText("Sin increased.")
+    self:addText("{col1}血月女士{white}對你{col1}進食{white}之舉感到冒犯。")
+    self:addText("罪孽增加了。")
     self:alterSin(god, .25)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Taboo!", colourList[WHITE])
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "觸犯禁忌！", colourList[WHITE])
     G_playSFXRSound("sin")
     G_startScreenShakeTimeAndPower(0.5, 5)
   end
@@ -22627,13 +22627,13 @@ function G_stateGame:updatePlayerAreaName(force)
     end
   end
 
-  if not nearest_locale then
+if not nearest_locale then
     if  G_nearestMajorLocationForMusic ~= "Overworld" then
       G_nearestMajorLocationForMusic = "Overworld"
       if self.actorManager.player.isSailing then
-        self:addText("Sailing {col2}The Great Calderan Sea{white}.")
+        self:addText("航行於{col2}大卡爾德拉海{white}。")
       else
-        self:addText("Wandering {col2}The Calderan Wilderness{white}.")
+        self:addText("漫步於{col2}卡爾德拉荒野{white}。")
       end
       self:playMusicIfPossible()
     end
@@ -22643,7 +22643,7 @@ function G_stateGame:updatePlayerAreaName(force)
   if force or (nearest_locale and nearest_locale.name ~= G_nearestMajorLocationForMusic) then
     G_nearestMajorLocationForMusic = nearest_locale.name
     if nearest_locale.overworldRegionName then
-      self:addText("Entering {col2}" .. nearest_locale.overworldRegionName .. "{white}.")
+      self:addText("進入{col2}" .. nearest_locale.overworldRegionName .. "{white}。")
       self:playMusicIfPossible()
     end
   end
@@ -23256,13 +23256,13 @@ function G_stateGame:createAllRandomisedSpellsUsingSeed(seed)
         if item ~= "nothing" then
           local object_data = self:getObjectDataWithObjectType(item)
           assert(object_data, "No object data for item: " .. item)
-          G_Strings.spell["spell" .. note_number] = {"The cost is 1x " .. object_data.name, "Spell", spell.name}
+          G_Strings.spell["spell" .. note_number] = {"代價為 1個 " .. object_data.name, "法術", spell.name}
           note_number = note_number + 1
           gSpells[spell.index].itemCost = item
         end
       elseif part == SPELL_PART_SYLLABLE_1 or part == SPELL_PART_SYLLABLE_2 then -- Go through both syllables of the spell
         yell_parts[part] = yell_pairs[1 + (spell.index % #yell_pairs)][part] -- 'part' at this point is 1 or 2
-        G_Strings.spell["spell" .. note_number] = {"The " .. syllable[part] .. " syllable is '" .. yell_parts[part] .. "'.", "Spell", spell.name}
+        G_Strings.spell["spell" .. note_number] = {"第" .. syllable[part] .. "個音節為「" .. yell_parts[part] .. "」。", "法術", spell.name}
         note_number = note_number + 1
       end
     end
@@ -23341,8 +23341,8 @@ function G_stateGame:processPropertySpells()
           if v.itemCost then
             local item = self.actorManager.player:getInventoryItemWithObjectType(v.itemCost)
             if item then
-              self:addRisingTextToActorWithID(self.actorManager.player.ID, "1x " .. item.name .. " vanishes!", colourList[YELLOW])
-              self:addText("1x {col1}" .. item.name .. "{white} vanishes from your pack!")
+              self:addRisingTextToActorWithID(self.actorManager.player.ID, "1個 " .. item.name .. " 消失了！", colourList[YELLOW])
+              self:addText("1個 {col1}" .. item.name .. "{white} 從你的行囊中消失了！")
               self.inventoryPanel:reduceInventoryItemWithID(item.ID)
               self:increasePlayerFunStat("spellsCast", 1)
             end
@@ -23359,16 +23359,16 @@ end
 
 -------------------------------------------------------------------------
 function G_stateGame:showLeavePrompt()
-  self:addText("All clear: no enemies remain.")
+  self:addText("區域清空：已無任何敵人。")
 
-  local str = "Press {col1}Enter/E"
+  local str = "按下{col1}Enter/E"
   if G_JoystickOn then
-    str = "Press {col1}" .. G_JoystickToGlyph("Enter/E")
+    str = "按下{col1}" .. G_JoystickToGlyph("Enter/E")
   elseif G_MouseHandler.mouseOn then
-    str = "Click yourself with {col1}" .. G_JoystickToGlyph("LMB")
+    str = "用{col1}" .. G_JoystickToGlyph("LMB") .. "{white}點擊你自己"
   end
 
-  self:addText(str .. "{white} to leave.")
+  self:addText(str .. "{white}以離開。")
 end
 
 ------------------------------------------------------------------------------------------------

@@ -827,21 +827,21 @@ function CActions.meleeWeapon(act, actor, targets, override_weapon, always_hit)
     if dodged then
       if target:getIsVisibleToPlayer() then
         if target.isPlayer then
-          actor:addText("{col1}" .. actor:getCapitalisedDisplayName()  .. "{white}'s attack {col2}misses{white}.")
+          actor:addText("{col1}" .. actor:getCapitalisedDisplayName()  .. "{white}的攻擊{col2}落空了{white}。")
         elseif actor.isPlayer then
-          actor:addText("Your attack {col2}misses{white}.")
+          actor:addText("你的攻擊{col2}落空了{white}。")
         else
-          actor:addText("{col1}" .. target:getCapitalisedDisplayName() .. " {col2}misses{col1} " .. actor:getDisplayName() .. "!")
+          actor:addText("{col1}" .. target:getCapitalisedDisplayName() .. "{col2}閃過了{col1}" .. actor:getDisplayName() .. "的攻擊！")
         end
-        actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Dodged!", G_Globals.missColour)
+        actor.actorManager.game:addRisingTextToActorWithID(target.ID, "閃避！", G_Globals.missColour)
       else -- Can't see it
         if actor:getManhattanDistanceToActor(target) == 1 then
           if target.isPlayer then
-            actor:addText("You {col2}dodge{white} a nearby attack!")
+            actor:addText("你{col2}閃過了{white}來自近處的攻擊！")
           elseif actor.isPlayer then
-            actor:addText("Your attack {col2}misses{white}.")
+            actor:addText("你的攻擊{col2}落空了{white}。")
           end
-          actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Dodged!", G_Globals.missColour)
+          actor.actorManager.game:addRisingTextToActorWithID(target.ID, "閃避！", G_Globals.missColour)
         end
       end
 
@@ -853,7 +853,7 @@ function CActions.meleeWeapon(act, actor, targets, override_weapon, always_hit)
 
       if actor:isFrenzyActive() then
         frac = frac * G_Globals.frenzyBuffMultiplier
-        actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "Frenzy! " ..  G_Globals.frenzyBuffMultiplier .. "x Damage", {1, 0, 1, 1}, 20)
+        actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "狂熱！" .. G_Globals.frenzyBuffMultiplier .. "倍傷害", {1, 0, 1, 1}, 20)
       end
 
       CActions.meleeDamage(act, actor, target, nil, frac)
@@ -876,7 +876,7 @@ function CActions.meleeWeapon(act, actor, targets, override_weapon, always_hit)
       if weapon_data.rotInto and weapon_data.durability <= 0 then
         local id = actor:addObjectToInventory(weapon_data.rotInto)
         local new_data = actor:getInventoryItemWithID(id)
-        CActions.game:openAlertBox("Your {col2}" .. weapon_data.name ..  "{white} deteriorates, becoming {col2}" .. new_data.name .. "{white}!")
+        CActions.game:openAlertBox("你的{col2}" .. weapon_data.name ..  "{white}損毀了，變成了{col2}" .. new_data.name .. "{white}！")
         CActions.actorManager.player:equip(id) -- Arm the new item
         G_playSound("pot_smash", 1, 0.5)
         CActions.game.inventoryPanel:removeInventoryItemWithID(weapon_data.ID)
@@ -1040,7 +1040,7 @@ function CActions.rangedWeapon(act, actor, target)
   if weapon_data == nil then return end
 
   local time, cooldown = CActions.performGenericRangedShot(act, actor, target, nil, actor:getRangedAngleVariance(), weapon_data, "rangedDamage", "ranged", "fire")
-  if time == nil and actor.isPlayer then CActions.game:addRisingTextToActorWithID(actor.ID, "Illegal target position!", colourList[WHITE]); G_playSFXRSound("error"); return nil end
+  if time == nil and actor.isPlayer then CActions.game:addRisingTextToActorWithID(actor.ID, "無效的目標位置！", colourList[WHITE]); G_playSFXRSound("error"); return nil end
 
   if actor.isPlayer then
     actor:reduceAmmoForCurrentRangedWeapon()
@@ -1168,7 +1168,7 @@ function CActions.bloodyTwinsDeathCheck(act, actor, target)
     local o = "key_master"
     local object_data = CActions.game:getObjectDataWithObjectType(o)
     CActions.actorManager.player:addObjectToInventory(o, 1, true)
-    late_messages[#late_messages + 1] = "You found {col1}1x " .. CActions.game:getModifiedObjectName(object_data) .. "{white}!"
+    late_messages[#late_messages + 1] = "你找到了{col1}1個" .. CActions.game:getModifiedObjectName(object_data) .. "{white}！"
     G_playSFXRSound("pickup")
     CActions.game:openAlertBox(late_messages[#late_messages], nil, nil, 400)
     CActions.game.alertBox:delay(1)
@@ -1356,7 +1356,7 @@ function CActions.sackGoblinHealAllAround(act, actor)
 
   local r = tools.random()
 
-  if r < G_Globals.chanceOfSackGoblinDroppingHealPotion then
+if r < G_Globals.chanceOfSackGoblinDroppingHealPotion then
     local item = "potion_heal"
     if r < G_Globals.chanceOfSackGoblinDroppingLargeHealPotion then
       item = "potion_heal_major"
@@ -1364,8 +1364,8 @@ function CActions.sackGoblinHealAllAround(act, actor)
     local x, y = actor:findUnoccupiedNearbySafeTileXY()
     local _ = CActions.game.triggerData:addToLevel(CActions.game.currentWorldName, x, y, 0, "object", item)
     CActions.drawParticleTrail(actor.position, CVector(x, y), "line")
-    CActions.game:addText("The imp drops a potion. It does not break!")
-    actor:say("Oops! Dropped one!")
+    CActions.game:addText("小惡魔掉出了一瓶藥水。藥水沒有摔破！")
+    actor:say("哎呀！掉了一瓶！")
   else
     for _, d_xy in ipairs(tools.aroundNESW) do
       local x = actor.position.x + d_xy[1]
@@ -1381,7 +1381,7 @@ function CActions.sackGoblinHealAllAround(act, actor)
 
     -- Flee if blocked
     if walkable == 0 then -- or tools.random() < G_Globals.sackGoblinFleeWhenHitProbability then
-      CActions.game:addText("The imp becomes annoyed and vanishes!")
+      CActions.game:addText("小惡魔變得不耐煩並消失了！")
       return CActions.vanish(act, actor)
     end
 
@@ -1401,7 +1401,7 @@ function CActions.sackGoblinHealAllAround(act, actor)
       G_playSFXRSound("healing", volume)
       G_playSound("glass_break", 1, volume)
       if actor:getIsVisibleToPlayer() then
-        CActions.game:addText("A potion breaks in the creature's pack!")
+        CActions.game:addText("這生物背包裡的一瓶藥水摔破了！")
       end
     end
   end
@@ -6620,7 +6620,7 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
     CActions.game:addRisingTextToActorWithID(target.ID, "Invulnerable!", colourList[WHITE], nil, nil, nil, "magicShield")
 
     if actor and actor.isPlayer and target:getIsVisibleToPlayer() then
-      CActions.game:addText("{col1}" .. target:getCapitalisedDisplayName() .. "{white} is {col2}Invulnerable{white}!")
+      CActions.game:addText("{col1}" .. target:getCapitalisedDisplayName() .. "{white}處於{col2}無敵{white}狀態！")
     end
 
     return false
@@ -6643,9 +6643,9 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
     CActions.game:addRisingTextToActorWithID(target.ID, "Invulnerable!", colourList[WHITE], nil, nil, nil, "consecrate")
 
     if target and target.isPlayer then
-      CActions.game:addText("No damage! {col1}You{white} are on {col2}Consecrated{white} ground!")
+      CActions.game:addText("無效傷害！{col1}你{white}正處於{col2}祝聖{white}之地上！")
     elseif actor and actor.isPlayer and target:getIsVisibleToPlayer() then
-      CActions.game:addText("No damage! {col1}" .. target:getCapitalisedDisplayName() .. "{white} is on {col2}Consecrated{white} ground!")
+      CActions.game:addText("無效傷害！{col1}" .. target:getCapitalisedDisplayName() .. "{white}正處於{col2}祝聖{white}之地上！")
     end
 
     -- If we want consecration to disappear after violence has been done
@@ -6775,12 +6775,12 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
         retribution_damage = retribution_damage * G_Globals.critDamageMultiplier
       end
 
-      if target.isSailing and CActions.game:isWorldOutside() then
-        if actor then actor:addText(actor_name_capital .. "{white} hits {col2}your vessel{white} with {col1}" .. name .. "{white} for {col1}" .. damage .. "{white} damage!")
-        else target:addText("{col2}Your vessel{white} is hit by {col1}" .. name .. "{white} for {col1}" .. damage .. "{white} damage!") end
+if target.isSailing and CActions.game:isWorldOutside() then
+        if actor then actor:addText(actor_name_capital .. "{white}以{col1}" .. name .. "{white}擊中了{col2}你的船隻{white}，造成 {col1}" .. damage .. "{white} 點傷害！")
+        else target:addText("{col2}你的船隻{white}遭到{col1}" .. name .. "{white}擊中，承受了 {col1}" .. damage .. "{white} 點傷害！") end
       else
-        if actor then actor:addText(actor_name_capital .. "{white} hits {col2}you{white} with {col1}" .. name .. "{white} for {col1}" .. damage .. "{white} damage!")
-        else target:addText("You are hit by {col1}" .. name .. "{white} for {col1}" .. damage .. "{white} damage!") end
+        if actor then actor:addText(actor_name_capital .. "{white}以{col1}" .. name .. "{white}擊中了{col2}你{white}，造成 {col1}" .. damage .. "{white} 點傷害！")
+        else target:addText("你遭到{col1}" .. name .. "{white}擊中，承受了 {col1}" .. damage .. "{white} 點傷害！") end
       end
 
       if CActions.game:getPlayerStats().isSneaking then
@@ -6801,7 +6801,7 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
       if damage > 0 then
         local result = tools.random()
         if result < crit_chance then
-          CActions.game:addRisingTextToActorWithID(target.ID, "CRITICAL HIT!", G_Globals.hitDamageColour)
+          CActions.game:addRisingTextToActorWithID(target.ID, "暴擊！", G_Globals.hitDamageColour)
           damage = damage * G_Globals.critDamageMultiplier
           retribution_damage = retribution_damage * G_Globals.critDamageMultiplier
         end
@@ -6809,31 +6809,31 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
 
       if is_visible_to_player then
         if target.villageName then
-          target:addText("{col1}" .. target:getCapitalisedDisplayName() .. " {white}is struck with{col1} " .. name .. " {white}for{white} " .. damage .. " {white}damage!")
+          target:addText("{col1}" .. target:getCapitalisedDisplayName() .. " {white}遭到{col1} " .. name .. " {white}擊中，承受了{white} " .. damage .. " {white}點傷害！")
         elseif actor.villageName then
-          actor:addText("{col1}" .. actor:getCapitalisedDisplayName() .. " {white}hit {col2}" .. target:getDisplayName() .. "{white} with{col1} " .. name .. " {white}for{white} " .. damage .. " {white}damage!")
+          actor:addText("{col1}" .. actor:getCapitalisedDisplayName() .. " {white}以{col1} " .. name .. " {white}擊中了 {col2}" .. target:getDisplayName() .. "{white}，造成{white} " .. damage .. " {white}點傷害！")
         else
           if actor and target and actor == target then
             if damage > 0 then
-              target:addText(message .. "The{col1} " .. target:getDisplayName() .. " {white}strikes itself with{col1} " .. name .. " {white}for " .. damage .. " {white}damage!")
+              target:addText(message .. "{col1}" .. target:getDisplayName() .. " {white}以{col1} " .. name .. " {white}擊中了自己，造成 " .. damage .. " 點傷害！")
             end
           else
-            actor:addText("The{col1} " .. actor:getDisplayName() .. " {white}hit {col2}" .. target:getDisplayName() .. "{white} with{col1} " .. name .. " {white}for{white} " .. damage .. " {white}damage!")
+            actor:addText("{col1}" .. actor:getDisplayName() .. " {white}以{col1} " .. name .. " {white}擊中了 {col2}" .. target:getDisplayName() .. "{white}，造成{white} " .. damage .. " {white}點傷害！")
           end
         end
 
         if actor.isRotting then
-          actor:addText("{col1}Rot{white} makes the attack weaker.")
+          actor:addText("{col1}腐朽{white}削弱了這次攻擊。")
         end
 
         if actor.actorData.isMachine and actor.isWet then
-          actor:addText("{col1}Water damage{white} makes the attack weaker.")
+          actor:addText("{col1}浸水受損{white}削弱了這次攻擊。")
         end
       end
     else
       if is_visible_to_player then
         if damage > 0 then
-          target:addText("The{col1} " .. target:getDisplayName() .. " {white}is struck with{col1} " .. name .. " {white}for " .. damage .. " {white}damage!")
+          target:addText("{col1}" .. target:getDisplayName() .. " {white}遭到{col1} " .. name .. " {white}擊中，承受了 " .. damage .. " 點傷害！")
         end
       end
     end
@@ -6865,7 +6865,7 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
   local hallowed = actor and CActions.game.particleManager:getParticleOfTypeNearXYWithRange("hallowed", actor.position.x, actor.position.y, 0.5)
   if hallowed then
     if actor_is_player then
-      actor:addText("Bonus {col2}" .. (math.ceil(G_Globals.hallowedBonus * 100) - 100) .. "%{white} damage for standing on hallowed ground.")
+      actor:addText("因身處聖化之地，獲得額外 {col2}" .. (math.ceil(G_Globals.hallowedBonus * 100) - 100) .. "%{white} 傷害加成。")
     end
     damage = damage * G_Globals.hallowedBonus
     retribution_damage = retribution_damage * G_Globals.hallowedBonus
@@ -6896,7 +6896,7 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
 
     if target.isPlayer then
       if mult == 0 then
-        CActions.game:addText("{col2}***********{white} Retribution {col1}fails{white}! {col2}***********")
+          CActions.game:addText("{col2}***********{white} 反噬{col1}失效{white}！ {col2}***********")
       else
 --        CActions.game:addText("{col2}*************{white} Retribution! {col2}*************")
       end
@@ -6907,9 +6907,9 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
     G_playSFXRSound("immune", CActions.actorManager:getVolumeOfSoundFromActor(target))
 
     if mult == 0 then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Retribution fails!", colourList[RED])
+      CActions.game:addRisingTextToActorWithID(target.ID, "反噬失效！", colourList[RED])
     else
-      CActions.game:addRisingTextToActorWithID(target.ID, "Retribution!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(target.ID, "反噬！", colourList[WHITE])
     end
   end
   ------------------------------------------------------------
@@ -6933,9 +6933,9 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
   if actor and (not target.isPlayer or actor.faction == "enemy") then
     if target.health <= 0 then
       fine = fine + G_Globals.murderFine
-      CActions.addComplexReactionsToAction(actor, target, fine, true, "Murder is a crime!")
+      CActions.addComplexReactionsToAction(actor, target, fine, true, "謀殺乃重罪！")
     else
-      CActions.addComplexReactionsToAction(actor, target, fine, true, "Hurting villagers is a crime!")
+      CActions.addComplexReactionsToAction(actor, target, fine, true, "傷害村民乃犯罪行為！")
     end
   end
 
@@ -6977,11 +6977,11 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
 
   if target ~= nil then
     if actual_damage == 0 and old_stat == new_stat and immunity then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Unharmed!\n", {1,1,1,1})
-      if target.isPlayer then CActions.game:addText("You are unharmed by " .. immunity) else CActions.game:addText(target:getCapitalisedDisplayName() .. " is unharmed by " .. immunity .. "!") end
+      CActions.game:addRisingTextToActorWithID(target.ID, "毫髮無傷！\n", {1,1,1,1})
+      if target.isPlayer then CActions.game:addText("你未受傷害，因為 " .. immunity) else CActions.game:addText(target:getCapitalisedDisplayName() .. " 未受傷害，因為 " .. immunity .. "！") end
     elseif original_damage ~= 0 and actual_damage == 0 then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Unharmed!\n", {1,1,1,1})
-      if target.isPlayer then CActions.game:addText("You are unharmed!") else CActions.game:addText(target:getCapitalisedDisplayName() .. " deflects the blow!") end
+      CActions.game:addRisingTextToActorWithID(target.ID, "毫髮無傷！\n", {1,1,1,1})
+      if target.isPlayer then CActions.game:addText("你未受傷害！") else CActions.game:addText(target:getCapitalisedDisplayName() .. " 躲避了攻擊！") end
     elseif not (poison and actual_damage > 0) and immunity and stat_changed then
 
     end
@@ -7010,9 +7010,9 @@ function CActions.processShield(actor, target, weapon_data, damage)
         if tools.random() < target:getDeterioratedShieldValueOfObject(shield_data) then
           if target.isPlayer then
             if actor then
-              CActions.game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white}'s attack is deflected by your shield.")
+              CActions.game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white}的攻擊被你的盾牌格擋了。")
             else
-              CActions.game:addText("The{col1} " .. weapon_data.name .. " {white}is deflected by your shield.")
+              CActions.game:addText("{col1}" .. weapon_data.name .. "{white}被你的盾牌格擋了。")
             end
           end
           G_playSFXRSound("shield_deflect", CActions.actorManager:getVolumeOfSoundFromActor(target))
@@ -7026,7 +7026,7 @@ function CActions.processShield(actor, target, weapon_data, damage)
             target.isShielding = false
             target.shieldCooldownTime = G_Globals.timeToHideShieldAfterBeingStruckAway
             if target.isPlayer then
-              CActions.game:addText("{col1}Your shield is knocked away!")
+              CActions.game:addText("{col1}你的盾牌被擊飛了！")
             end
             G_playSFXRSound("shield_down", CActions.actorManager:getVolumeOfSoundFromActor(target))
           end
@@ -7052,15 +7052,15 @@ function CActions.processBlindFaithParry(actor, target, weapon_data, damage)
       if tools.random() < parry_percentage then
         if actor then
           if player_weapon.name == "Fists" then
-            CActions.game:addText("Blind Faith! {col1}" .. actor:getCapitalisedDisplayName() .. "{white}'s attack is parried by your empty hands.")
+            CActions.game:addText("盲信！你徒手格擋了{col1}" .. actor:getCapitalisedDisplayName() .. "{white}的攻擊。")
           else
-            CActions.game:addText("Blind Faith! {col1}" .. actor:getCapitalisedDisplayName() .. "{white}'s attack is parried by your weapon.")
+            CActions.game:addText("盲信！你用武器格擋了{col1}" .. actor:getCapitalisedDisplayName() .. "{white}的攻擊。")
           end
         else
           if player_weapon.name == "Fist" then
-            CActions.game:addText("Blind Faith! The{col1} " .. weapon_data.name .. " {white}is parried by your empty hands.")
+            CActions.game:addText("盲信！你徒手格擋了{col1}" .. weapon_data.name .. "{white}的攻擊。")
           else
-            CActions.game:addText("Blind Faith! The{col1} " .. weapon_data.name .. " {white}is parried by your weapon.")
+            CActions.game:addText("盲信！你用武器格擋了{col1}" .. weapon_data.name .. "{white}的攻擊。")
           end
         end
         G_playSFXRSound("shield_deflect", CActions.actorManager:getVolumeOfSoundFromActor(target))
@@ -7143,14 +7143,14 @@ function CActions.weaponDamage(act, actor, target, weapon_data, ang)
     if (weapon_data.magicalRangedDam > 0   and target.actorData.magicalDef  >= 100)  then no_mag_dam = true end
 
     if no_phy_dam and no_mag_dam then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Totally Invulnerable!", colourList[RED])
+      CActions.game:addRisingTextToActorWithID(target.ID, "完全無敵！", colourList[RED])
       G_playSFXRSound("shield_deflect", CActions.actorManager:getVolumeOfSoundFromActor(target))
     elseif no_phy_dam then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Immune to Physical damage!", colourList[RED])
+      CActions.game:addRisingTextToActorWithID(target.ID, "免疫物理傷害！", colourList[RED])
       G_playSFXRSound("shield_deflect", CActions.actorManager:getVolumeOfSoundFromActor(target))
       CActions.game:tutorial("physical_immunity")
     elseif no_mag_dam then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Immune to Magical damage!", colourList[RED])
+      CActions.game:addRisingTextToActorWithID(target.ID, "免疫魔法傷害！", colourList[RED])
       G_playSFXRSound("shield_deflect", CActions.actorManager:getVolumeOfSoundFromActor(target))
       CActions.game:tutorial("magical_immunity")
     end
@@ -7164,11 +7164,11 @@ function CActions.weaponDamage(act, actor, target, weapon_data, ang)
     if (weapon_data.magicalRangedDam > 0  and target.actorData.magicalDef >= 50)  then tiny_mag_dam = true end
 
     if tiny_phy_dam and tiny_mag_dam then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Resists All Weapons!", colourList[RED])
+      CActions.game:addRisingTextToActorWithID(target.ID, "抵抗所有武器！", colourList[RED])
     elseif tiny_phy_dam then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Resists Physical Weapons!", colourList[RED])
+      CActions.game:addRisingTextToActorWithID(target.ID, "抵抗物理武器！", colourList[RED])
     elseif tiny_mag_dam then
-      CActions.game:addRisingTextToActorWithID(target.ID, "Resists Magical Weapons!", colourList[RED])
+      CActions.game:addRisingTextToActorWithID(target.ID, "抵抗魔法武器！", colourList[RED])
     end
   end
 
@@ -7206,7 +7206,7 @@ function CActions.weaponDamage(act, actor, target, weapon_data, ang)
   if not target:canBeAffectedByWeaponWithObjectName(weapon_data.objectType) then
     damage = 0
     rot = 0; madness = 0; stun = 0; torpor = 0; blindness = 0; bleeding = 0; flame = 0; poison = 0
-    CActions.game:addRisingTextToActorWithID(target.ID, "Invulnerable!", colourList[RED])
+    CActions.game:addRisingTextToActorWithID(target.ID, "完全無敵！", colourList[RED])
   end
 
   damage = math.ceil(damage)
@@ -7218,7 +7218,7 @@ function CActions.weaponDamage(act, actor, target, weapon_data, ang)
   if target.isPlayer and attempted_damage > 0 and not shield_blocked and not parried and not (target.isSailing and CActions.game:isWorldOutside()) then
     local armour_protection = attempted_damage - damage
     if armour_protection > 0 then
-      CActions.game:addText("{col2}({col1}Armour blocked: {white}" .. armour_protection .. "{col2})")
+      CActions.game:addText("{col2}({col1}護甲格擋：{white}" .. armour_protection .. "{col2})")
     end
   end
 
@@ -7675,7 +7675,7 @@ function CActions.addComplexReactionsToAction(actor, target, fine, is_violent, s
       if player_visible then
         target:addGrievanceOrFine(fine) -- G_Globals.fineConsideredCapitalCrime)
         if actor.isPlayer and str then
-          CActions.game:addText(str .. " You are fined " .. fine .. " Guineas!")
+          CActions.game:addText(str .. " 你被罰款 " .. fine .. " 基尼！")
         end
       else
         target:addAlertString()
@@ -7690,7 +7690,7 @@ function CActions.addComplexReactionsToAction(actor, target, fine, is_violent, s
       if player_visible then
         target:addGrievanceOrFine(fine)
         if actor.isPlayer and str then
-          CActions.game:addText("{col1}" .. str .. "{white}\nIt will cost {col2}" .. fine .. " {white}Guineas to make amends.")
+          CActions.game:addText("{col1}" .. str .. "{white}\n你需要支付 {col2}" .. fine .. " {white}基尼以示賠償。")
         end
       else
         target:addAlertString()
@@ -7730,7 +7730,7 @@ function CActions.offer(act, target, item)
 
   calendar.forceMoonFromFaction(faction)
   G_playSFXRSound("firework")
-  CActions.game:addText("The moon resets to the " .. calendar.getMoonAsText().. " phase.")
+  CActions.game:addText("月相重置為" .. calendar.getMoonAsText() .. "。")
 
   return CActions.game:removeCurse(faction)
 end
@@ -7743,7 +7743,7 @@ end
 ----------------------------------------------------------------------------------------------------------------------------
 function CActions.resetStone()
   if CActions.game.currentWorldData.dungeonType ~= "fixed" or CActions.actorManager:getRelicBoss() == nil then
-    CActions.game:openAlertBox("The {col2}strange stone{white} remains cold and inert in your hand. This is obviously not the time or place to use it.", nil, nil, 500)
+    CActions.game:openAlertBox("{col2}奇異之石{white}在你手中依然冰冷且毫無反應。這顯然不是使用它的時機或地點。", nil, nil, 500)
     G_playSFXRSound("error")
     return false
   end
@@ -7756,14 +7756,14 @@ end
 -- Special effects
 function CActions.lifedrain(actor, target, damage, crit, rot, madness, stun, torpor, blindness, bleeding, flame, poison, ang, name)
   if target.actorData.isMachine or target.actorData.isUndead or target.actorData.onlyAffectedBySpecificWeapon then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Can't drain!", colourList[RED])
+    CActions.game:addRisingTextToActorWithID(target.ID, "無法吸取！", colourList[RED])
     return
   end
 
-  CActions.game:addRisingTextToActorWithID(target.ID, "drained!", colourList[RED])
+  CActions.game:addRisingTextToActorWithID(target.ID, "被吸取！", colourList[RED])
 
   -- alterHealthAndDieIfAppropriate(r, causal_actor, cap, bypass_poise, no_death, no_energy_gain)
-  actor:addText("You drain {col2}" .. damage .. "{white} health.")
+  actor:addText("你吸取了 {col2}" .. damage .. "{white} 點生命值。")
   actor:alterHealthAndDieIfAppropriate(damage, nil, nil, true, false, true)
 end
 ----------------------------------------------------------------------------------------------------------------------------
