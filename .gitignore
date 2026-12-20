@@ -44,4 +44,4 @@ desktop.ini
 .idea/
 
 # 排除本機開發測試用批次檔
-*.bat
+#*.bat
