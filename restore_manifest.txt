@@ -1,0 +1,32 @@
+# Paths relative to %AppData%\moonring
+
+# Project root Lua/CSV files copied by sync_to_game.bat
+FILE:achievements.lua
+FILE:actions.lua
+FILE:actor.lua
+FILE:actor_manager.lua
+FILE:cell_data.lua
+FILE:character_panel.lua
+FILE:globals.lua
+FILE:inventory_panel.lua
+FILE:main.lua
+FILE:multi_choice_box.lua
+FILE:skill_tree.lua
+FILE:speech_area.lua
+FILE:state_game.lua
+FILE:state_game_gui.lua
+FILE:state_title_screen.lua
+FILE:tutorials.lua
+
+# Data files copied by sync_to_game.bat
+FILE:data\strings.lua
+FILE:data\ActorData - Sheet1.csv
+FILE:data\ActorData - Sheet1_Original.csv
+FILE:data\DialogueData - Sheet1.csv
+FILE:data\DialogueData - Sheet1_Original.csv
+FILE:data\DialogueData - Sheet1_part.csv
+FILE:data\ObjectData - Sheet1.csv
+FILE:data\ObjectData - Sheet1_Original.csv
+
+# Asset files copied by sync_to_game.bat
+FILE:assets\Cubic_11.ttf
