@@ -45,3 +45,6 @@ desktop.ini
 
 # 排除本機開發測試用批次檔
 #*.bat
+
+# 排除release zip檔
+*.zip
