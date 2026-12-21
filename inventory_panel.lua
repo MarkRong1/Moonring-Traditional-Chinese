@@ -233,13 +233,13 @@ function CInventoryPanel:removeAllItemsNoLongerWieldableOrWearable()
 
   for _, v in ipairs(list) do
     local lack = ""
-    if playerStats.currentAttributes.strength < v.strReq then lack = "Strength" end
-    if playerStats.currentAttributes.finesse < v.finReq then lack = "Finesse" end
-    if playerStats.currentAttributes.intellect < v.intReq then lack = "Intellect" end
-    if playerStats.currentAttributes.endurance < v.endReq then lack = "Endurance" end
-    if playerStats.currentAttributes.perception < v.perReq then lack = "Perception" end
+    if playerStats.currentAttributes.strength < v.strReq then lack = "力量" end
+    if playerStats.currentAttributes.finesse < v.finReq then lack = "靈巧" end
+    if playerStats.currentAttributes.intellect < v.intReq then lack = "智力" end
+    if playerStats.currentAttributes.endurance < v.endReq then lack = "耐力" end
+    if playerStats.currentAttributes.perception < v.perReq then lack = "感知" end
 
-    self.game.alertBox:setActive("Warning: unequipping {col1}" .. v.name .. "{white}.\nYou lack the {col1}" .. lack .. "{white} to use it.", nil, nil, 420)
+    self.game.alertBox:setActive("警告：將卸下{col1}" .. v.name .. "{white}。\n你的{col1}" .. lack .. "{white}不足，無法繼續使用。", nil, nil, 420)
     self:useInventoryObject(v) -- This will unequip it
     self.game:updateAttributesAfterEquipmentAndStatusAlteration()
     self.hasChangedInventory = true
@@ -402,7 +402,7 @@ end
 --------------------------------------------------------
 function CInventoryPanel:equipObject(c)
   if c.reqID and not self.game:isObjectDataIdentified(c) then
-    self.game:openAlertBox("You need to use a {col1}Rosetta{white} to divine this item's use!", nil, nil, 300)
+    self.game:openAlertBox("你需要使用{col1}羅塞塔譯石{white}辨識此物品的用途！", nil, nil, 300)
     G_playSFXRSound("error")
   end
 
@@ -419,7 +419,7 @@ function CInventoryPanel:equipObject(c)
 
       -- Check if you've sufficient stats
       if self.game:isPlayerStatSufficientToUse(c) == false then
-        self.game.alertBox:setActive("Cannot equip {col1}" .. c.name .. "{white}.\nTo use this you must earn and spend {col1}Devotion{white} to improve your attributes!\n{col1}Devotion{white} is earned by performing {col1}Tasks{white} for the {col1}Gods{white}, or using any {col1}Devotional Tears{white} you find.", nil, nil, 430)
+        self.game.alertBox:setActive("無法裝備{col1}" .. c.name .. "{white}。\n要使用它，你必須獲得並消耗{col1}虔誠度{white}以提升屬性！\n完成神祇的{col1}任務{white}，或使用找到的{col1}虔誠之淚{white}，都能獲得虔誠度。", nil, nil, 430)
         self.game:tutorial("stats")
         return false
       end
@@ -652,7 +652,7 @@ function CInventoryPanel:drawInventoryArea(x, y)
         else
           col = G_TertiaryColour
         end
-        dead_string = " (broken)"
+        dead_string = "（損毀）"
       else
         if i == self.cursorPosition then
           col = {1,1,1,1}
@@ -831,19 +831,19 @@ if self.oldSelectedID ~= v.ID then
 
 
 --     printed_one = true;  y = y + mini_step
-  if v.rotMelee ~= 0     then tools.printTwoThings("基礎腐蝕效果：",          v.rotMelee,    x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.rotMelee ~= 0     then tools.printTwoThings("基礎腐敗效果：",          v.rotMelee,    x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.stunMelee ~= 0    then tools.printTwoThings("基礎暈眩效果：",         v.stunMelee,   x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
-  if v.torporMelee ~= 0  then tools.printTwoThings("基礎昏睡效果：",       v.torporMelee, x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.torporMelee ~= 0  then tools.printTwoThings("基礎遲緩效果：",       v.torporMelee, x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.blindMelee ~= 0   then tools.printTwoThings("基礎致盲效果：",    v.blindMelee,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.bleedMelee ~= 0   then tools.printTwoThings("基礎流血效果：",        v.bleedMelee,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
-  if v.flameMelee ~= 0   then tools.printTwoThings("基礎火焰效果：",        v.flameMelee,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.flameMelee ~= 0   then tools.printTwoThings("基礎燃燒效果：",        v.flameMelee,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
 
-  if v.rotRanged ~= 0     then tools.printTwoThings("基礎腐蝕效果：",          v.rotRanged,    x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.rotRanged ~= 0     then tools.printTwoThings("基礎腐敗效果：",          v.rotRanged,    x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.stunRanged ~= 0    then tools.printTwoThings("基礎暈眩效果：",         v.stunRanged,   x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
-  if v.torporRanged ~= 0  then tools.printTwoThings("基礎昏睡效果：",       v.torporRanged, x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.torporRanged ~= 0  then tools.printTwoThings("基礎遲緩效果：",       v.torporRanged, x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.blindRanged ~= 0   then tools.printTwoThings("基礎致盲效果：",    v.blindRanged,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.bleedRanged ~= 0   then tools.printTwoThings("基礎流血效果：",        v.bleedRanged,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
-  if v.flameRanged ~= 0   then tools.printTwoThings("基礎火焰效果：",        v.flameRanged,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.flameRanged ~= 0   then tools.printTwoThings("基礎燃燒效果：",        v.flameRanged,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.rangeBonus  ~= 0   then tools.printTwoThings("射程加成：",             v.rangeBonus,   x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
 
   if v.strBonus  ~= 0  then tools.printTwoThings("力量加成：",     v.strBonus,         x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
@@ -856,14 +856,14 @@ if self.oldSelectedID ~= v.ID then
   if v.physicalDef ~= 0  then tools.printTwoThings("物理防禦：",   physical_defence, x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.magicalDef ~= 0  then tools.printTwoThings("魔法防禦：",     magical_defence,  x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
 
-  if v.rotDef ~= 0      then tools.printTwoThings("腐蝕抗性：",           rot_def,      x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.rotDef ~= 0      then tools.printTwoThings("腐敗抗性：",           rot_def,      x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.madDef ~= 0      then tools.printTwoThings("瘋狂抗性：",       mad_def,      x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.stunDef ~= 0     then tools.printTwoThings("暈眩抗性：",          stun_def,     x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
-  if v.torporDef ~= 0   then tools.printTwoThings("昏睡抗性：",        torpor_def,   x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.torporDef ~= 0   then tools.printTwoThings("遲緩抗性：",        torpor_def,   x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.blindDef ~= 0    then tools.printTwoThings("致盲抗性：",     blind_def,    x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.bleedDef ~= 0    then tools.printTwoThings("流血抗性：",         bleed_def,    x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
-  if v.flameDef ~= 0    then tools.printTwoThings("火焰抗性：",         flame_def,    x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
-  if v.poisonDef ~= 0   then tools.printTwoThings("毒素抗性：",        poison_def,   x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.flameDef ~= 0    then tools.printTwoThings("燃燒抗性：",         flame_def,    x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
+  if v.poisonDef ~= 0   then tools.printTwoThings("劇毒抗性：",        poison_def,   x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
   if v.wetDef ~= 0      then tools.printTwoThings("防水性：",         wet_def,      x, y, w, G_SecondaryColour, colourList[WHITE]);printed_one = true;  y = y + G_FontStep; end
 
 --     printed_one = true;  y = y + mini_step
@@ -945,7 +945,7 @@ if self.oldSelectedID ~= v.ID then
         end
       end
     elseif v.useFX1 == "offer" then
-      self:printEnterDetails("Burn as Offering", x, G_ItemInfoDisplayHeight - y_offset, w, joystick_enter_str)
+      self:printEnterDetails("焚燒獻祭", x, G_ItemInfoDisplayHeight - y_offset, w, joystick_enter_str)
     elseif v.use == "hold" then
       if self:isObjectWornOrWielded(v) then
         self:printEnterDetails("收起", x, G_ItemInfoDisplayHeight - y_offset, w, joystick_enter_str)
@@ -983,7 +983,7 @@ if self.oldSelectedID ~= v.ID then
       local binding_for_item = self:getBindingForObject(v)
       if G_JoystickOn then
         if G_Input.isDown(IM_INPUT.view_shortcut) then
-          local t = "Choose: " ..
+          local t = "選擇：" ..
           G_Globals.specialStringForDrawingShortcutKey["1"] ..
           G_Globals.specialStringForDrawingShortcutKey["2"] ..
           G_Globals.specialStringForDrawingShortcutKey["3"] ..
@@ -997,7 +997,7 @@ if self.oldSelectedID ~= v.ID then
           love.graphics.printf(t, x + 16, G_ItemInfoDisplayHeight - y_offset - 22, w, "left")
         else
           love.graphics.setColor(1,1,1,1)
-          local t =  G_JoystickToGlyph("AssignShortcuts") .. " = to assign a shortcut"
+          local t =  G_JoystickToGlyph("AssignShortcuts") .. " = 設定快捷鍵"
           love.graphics.printf(t, x, G_ItemInfoDisplayHeight - y_offset - 22, w, "center")
         end
       else
@@ -1006,14 +1006,14 @@ if self.oldSelectedID ~= v.ID then
 
       if binding_for_item == nil then
         love.graphics.setColor(colourList[WHITE])
-        love.graphics.printf("快捷鍵: 無", x, G_ItemInfoDisplayHeight - y_offset - 44, w, "center"); y = y + G_FontStep
+        love.graphics.printf("快捷鍵：無", x, G_ItemInfoDisplayHeight - y_offset - 44, w, "center"); y = y + G_FontStep
       else
         love.graphics.setColor(colourList[WHITE])
         local str = binding_for_item
         if G_JoystickOn then
           str = G_Globals.specialStringForDrawingShortcutKey[binding_for_item] -- Get the key displayed (Which may be as complex as 'Escape/E' and map it to a joystick input)
         end
-        love.graphics.printf("快捷鍵: " .. str, x, G_ItemInfoDisplayHeight - y_offset - 44, w, "center");
+        love.graphics.printf("快捷鍵：" .. str, x, G_ItemInfoDisplayHeight - y_offset - 44, w, "center");
       end
     end
 
@@ -1202,7 +1202,7 @@ function CInventoryPanel:useInventoryObject(data)
   end
 
   if not data.canUseInOverworld and is_outside then
-    self.game:openAlertBox("此物品無法在大地圖使用！{col1}" .. glyph_str .. "{white}地點以使用。", nil, nil, 420)
+    self.game:openAlertBox("此物品無法在大地圖使用！請前往{col1}" .. glyph_str .. "{white}可使用的地點。", nil, nil, 420)
     return
   end
 
@@ -1217,7 +1217,7 @@ function CInventoryPanel:useInventoryObject(data)
   end
 
   if is_outside and not data.canUseAsShip and self.game.actorManager.player.isSailing then
-    self.game:openAlertBox("此物品無法在大地圖航行時使用！{col1}" .. glyph_str .. "{white}地點以使用。", nil, nil, 420)
+    self.game:openAlertBox("此物品無法在大地圖航行時使用！請前往{col1}" .. glyph_str .. "{white}可使用的地點。", nil, nil, 420)
     return
   end
 
@@ -1323,13 +1323,13 @@ function CInventoryPanel:processBrewRequestOfObjectData(data)
   local reduction = raw - amount_needed
 
   local other_ingredients = self.game:getListOfAllInventoryObjectNamesWithUseType("reagent")
-  other_ingredients[#other_ingredients+1] = "Thrasher Gland"
-  other_ingredients[#other_ingredients+1] = "Staria Root"
+  other_ingredients[#other_ingredients+1] = "鞭尾鰻腺體"
+  other_ingredients[#other_ingredients+1] = "星草根"
 
   if count < amount_needed then
-    self.game:openAlertBox("你需要 {col2}" .. amount_needed .. "x " .. resource.name .. "{white} 來 " .. G_Globals.useStrings[data.use]:lower() .. " 這個物品。\n(成本因你的 {col2}感知{white} 減少 {col2}" .. reduction.. "{white})\n你有 {col2}" .. count .. "{white}。\n從 {col1}煉金術師{white} 購買更多或使用 {col2}Gash{white}。", nil, nil, 500)
+    self.game:openAlertBox("你需要 {col2}" .. amount_needed .. "x " .. resource.name .. "{white} 來" .. G_Globals.useStrings[data.use] .. "這個物品。\n（因你的{col2}感知{white}，成本減少{col2}" .. reduction .. "{white}）\n你有{col2}" .. count .. "{white}。\n可向{col1}煉金術師{white}購買更多。", nil, nil, 500)
   elseif #other_ingredients == 0 then
-    self.game:openAlertBox("你沒有用來調製藥水的材料。血液 alone 是不夠的！")
+    self.game:openAlertBox("你沒有可用來調製藥水的材料。光有血液是不夠的！")
   else
     self.game:getConfirmBox():setActive("要使用\n" .. amount_needed .. "x " .. resource.name.. " 來" .. G_Globals.useStrings[data.use] .. name .. "嗎？\n(成本因你的 {col2}感知{white} 減少 {col2}" .. reduction.. "{white})", "是", "否", self.game.startBrewingPotion, self.game, data.ID, 450)
   end

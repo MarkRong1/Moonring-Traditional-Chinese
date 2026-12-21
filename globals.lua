@@ -130,7 +130,7 @@ G_Globals.screenOffsetKludge = 0
 
 G_Globals.musicFolder = "music/"
 
-G_Globals.stairKeyText = "Stair Key"
+G_Globals.stairKeyText = "樓梯鑰匙"
 G_Globals.endlessDungeonLength = 100
 
 -- The FIRST track here is very important: it becomes the main theme of the game!
@@ -211,12 +211,12 @@ DUNGEON_MASK_LAYOUT   = {
 G_Globals.compareFilesBeforeWrite = true
 
 G_Globals.actorTypeToRole = {}
-G_Globals.actorTypeToRole["priest"]     = "priest"
-G_Globals.actorTypeToRole["guard"]      = "guard"
-G_Globals.actorTypeToRole["trader"]     = "trader"
-G_Globals.actorTypeToRole["mercenary"]  = "sellsword"
-G_Globals.actorTypeToRole["villager"]   = "villager"
-G_Globals.actorTypeToRole["doppelganger"]   = "petitioner"
+G_Globals.actorTypeToRole["priest"]     = "祭司"
+G_Globals.actorTypeToRole["guard"]      = "衛兵"
+G_Globals.actorTypeToRole["trader"]     = "商人"
+G_Globals.actorTypeToRole["mercenary"]  = "傭兵"
+G_Globals.actorTypeToRole["villager"]   = "村民"
+G_Globals.actorTypeToRole["doppelganger"]   = "請願者"
 
 G_Globals.economyKludge = 32
 G_Globals.maxYellTime = 30
@@ -229,22 +229,22 @@ G_Globals.startX = 26
 G_Globals.startX = 26
 G_Globals.startY = 58
 
-G_Globals.noCommentResponse = "No response."
+G_Globals.noCommentResponse = "沒有回應。"
 
 G_Globals.overworldNoise = "data/tiled_noise_overworld.png"
 G_Globals.zoomNoise = "data/tiled_noise_zoom.png"
 
 G_Globals.songs = {}
-G_Globals.songs["deathly"]   = "a {col1}deadly {white}song"
-G_Globals.songs["flame"]     = "a song of {col1}fire{white}"
-G_Globals.songs["mad"]       = "a {col1}maddening {white}song"
-G_Globals.songs["torpor"]    = "a {col1}depressing {white}song"
-G_Globals.songs["bleed"]     = "a {col1}bloody {white}song"
-G_Globals.songs["blind"]     = "a {col1}dark {white}song"
-G_Globals.songs["stun"]      = "a {col1}confusing {white}song"
-G_Globals.songs["poison"]    = "a {col1}venomous {white}song"
-G_Globals.songs["negation"]  = "a {col1}debilitating {white}song"
-G_Globals.songs["rot"]       = "a {col1}rotten {white}song"
+G_Globals.songs["deathly"]   = "一曲{col1}死氣{white}之歌"
+G_Globals.songs["flame"]     = "一曲{col1}燃燒{white}之歌"
+G_Globals.songs["mad"]       = "一曲{col1}瘋狂{white}之歌"
+G_Globals.songs["torpor"]    = "一曲{col1}遲緩{white}之歌"
+G_Globals.songs["bleed"]     = "一曲{col1}血腥{white}之歌"
+G_Globals.songs["blind"]     = "一曲{col1}黑暗{white}之歌"
+G_Globals.songs["stun"]      = "一曲{col1}暈眩{white}之歌"
+G_Globals.songs["poison"]    = "一曲{col1}劇毒{white}之歌"
+G_Globals.songs["negation"]  = "一曲{col1}無效{white}之歌"
+G_Globals.songs["rot"]       = "一曲{col1}腐敗{white}之歌"
 
 G_Globals.songStatusEffectStrength = {}
 G_Globals.songStatusEffectStrength["deathly"]  = 0.06 -- Ignored, as it is handled elsewhere due to not being a status effect
@@ -359,7 +359,7 @@ G_Globals.madnessStrings =
   "風在啃食我的骨頭！",
   "我的頭骨嚐起來美味嗎？",
   "我從來沒撫摸過自己的內臟。",
-  "神明？不。你蹦蹦跳跳地跑走了。",
+  "神祇？不。你蹦蹦跳跳地跑走了。",
   "一隻蒼蠅！真美味。",
   "啊哈哈哈 哈哈哈哈 哈！",
   "放我出這個木桶！",
@@ -376,7 +376,7 @@ G_Globals.madnessStrings =
   "我的手好臭！",
   "哎呀呀呀！",
   "你就在那兒啊，我的宿敵！",
-  "我看見眾神了！",
+  "我看見神祇了！",
   "我的身體被蒼蠅控制了！",
   "派！我願用整個王國換一個派！",
   "嘿。你。就是你！",
@@ -403,11 +403,11 @@ G_Globals.madnessStrings =
 G_MaxMapAnnotations = 100
 G_jukeboxTrack = 0
 
-G_Globals.endlessDungeonText    = "{col1}警告！{white}\n此處為{col2}巨卵（The Egg）{white}。\n一旦進入，大門將會上鎖。\n前方有 {col2}100 層{white}試煉等著你！\n你必須擊敗其{col2}守護者{white}才能離開！\n若你不幸陣亡，地城將會重新構築。\n\n你確定要進入嗎？"
+G_Globals.endlessDungeonText    = "{col1}警告！{white}\n此處為{col2}巨卵{white}。\n一旦進入，大門將會上鎖。\n前方有 {col2}100 層{white}試煉等著你！\n你必須擊敗其{col2}守護者{white}才能離開！\n若你不幸陣亡，地城將會重新構築。\n\n你確定要進入嗎？"
 G_Globals.miniDungeonText       = "{col1}警告！{white}\n此處為一座{col2}地城{white}。\n一旦進入，大門將會上鎖。\n你必須找到一把{col2}萬能鑰匙{white}才能離開！\n若你不幸陣亡，地城將會重新構築。\n\n你確定要進入嗎？"
 G_Globals.relicDungeonText      = "{col1}警告！{white}\n此處為一座{col2}聖物地城{white}。\n一旦進入，大門將會上鎖。\n你必須擊敗其{col2}聖物守護者{white}才能離開！\n若你不幸陣亡，地城將會重新構築。\n\n你確定要進入嗎？"
-G_Globals.tetherDungeonText     = "{col1}警告！{white}\n此處為{col2}繫縛地城{white}。\n一旦進入，大門將會上鎖。\n你必須擊敗{col2}繫縛者{white}才能離開！\n\n你確定要進入嗎？"
-G_Globals.tetherDungeonDone     = "{col1}警告！{white}\n隨著{col2}繫縛者{white}被擊敗，\n入口已不再開啟。"
+G_Globals.tetherDungeonText     = "{col1}警告！{white}\n此處為{col2}繫索地城{white}。\n一旦進入，大門將會上鎖。\n你必須擊敗{col2}繫索{white}才能離開！\n\n你確定要進入嗎？"
+G_Globals.tetherDungeonDone     = "{col1}警告！{white}\n隨著{col2}繫索{white}被擊敗，\n入口已不再開啟。"
 
 G_Globals.arenaText             = "{col1}警告！{white}\n這道活板門會讓你墜入下一層。\n這是一趟{col2}單程之旅{white}！\n\n無論如何都要繼續前進嗎？"
 G_Globals.bossText              = "{col1}警告！{white}\n這座階梯通往一位{col2}聖物守護者{white}。\n一旦進入，大門將會上鎖，唯有使用地城的\n{col2}萬能鑰匙{white}才能重新開啟！\n\n你確定要進入嗎？"
@@ -419,29 +419,29 @@ G_Globals.traderMadTextArray   = {"呱！", "鵝群！", "濕漉漉！", "？？
 
 G_Globals.trapTypeChoices = {["trapdoor"] = 20, ["spikes"] = 20, ["flame"] = 20, ["amber"] = 20, ["stun"] = 20, ["torpor"] = 20, ["rot"] = 20, ["blind"] = 20, ["poison"] = 10 }--, ["explosion"] = 20}
 G_Globals.gasTrapTypeData = {}
-G_Globals.gasTrapTypeData["stun"]          = {name = "stun",     weapon = "stun_element"}
-G_Globals.gasTrapTypeData["torpor"]        = {name = "torpor",   weapon = "torpor_element"}
-G_Globals.gasTrapTypeData["blind"]         = {name = "blinding", weapon = "blind_element"}
-G_Globals.gasTrapTypeData["rot"]           = {name = "cloud of spores",    weapon = "rot_gas_element"}
-G_Globals.gasTrapTypeData["poison"]        = {name = "poison",   weapon = "poison_element"}
-G_Globals.gasTrapTypeData["player_poison"] = {name = "poison",   weapon = "poison_element"}
-G_Globals.gasTrapTypeData["player_torpor"] = {name = "torpor",   weapon = "torpor_element"}
+G_Globals.gasTrapTypeData["stun"]          = {name = "暈眩",   weapon = "stun_element"}
+G_Globals.gasTrapTypeData["torpor"]        = {name = "遲緩",   weapon = "torpor_element"}
+G_Globals.gasTrapTypeData["blind"]         = {name = "致盲",   weapon = "blind_element"}
+G_Globals.gasTrapTypeData["rot"]           = {name = "孢子雲", weapon = "rot_gas_element"}
+G_Globals.gasTrapTypeData["poison"]        = {name = "劇毒",   weapon = "poison_element"}
+G_Globals.gasTrapTypeData["player_poison"] = {name = "劇毒",   weapon = "poison_element"}
+G_Globals.gasTrapTypeData["player_torpor"] = {name = "遲緩",   weapon = "torpor_element"}
 
 --gGlobals.gasTrapTypeData["flame"]  = {name = "burn_up",  weapon = "rot_element"}
 
 G_Globals.trapNames = {}
-G_Globals.trapNames["trapdoor"]  = "a trapdoor"
-G_Globals.trapNames["spikes"]    = "a spike trap"
-G_Globals.trapNames["flame"]     = "a flame trap"
-G_Globals.trapNames["amber"]     = "an amber trap"
-G_Globals.trapNames["stun"]      = "a stun trap"
-G_Globals.trapNames["torpor"]    = "a torpor trap"
-G_Globals.trapNames["rot"]       = "a rot trap"
-G_Globals.trapNames["blind"]     = "a blind trap"
-G_Globals.trapNames["poison"]    = "a poison trap"
-G_Globals.trapNames["player_poison"]    = "a poison trap"
-G_Globals.trapNames["player_torpor"]    = "a torpor trap"
-G_Globals.trapNames["summon"]     = "a summoning sigil trap"
+G_Globals.trapNames["trapdoor"]          = "落穴陷阱"
+G_Globals.trapNames["spikes"]            = "尖刺陷阱"
+G_Globals.trapNames["flame"]             = "火焰陷阱"
+G_Globals.trapNames["amber"]             = "琥珀陷阱"
+G_Globals.trapNames["stun"]              = "暈眩陷阱"
+G_Globals.trapNames["torpor"]            = "遲緩陷阱"
+G_Globals.trapNames["rot"]               = "腐敗陷阱"
+G_Globals.trapNames["blind"]             = "致盲陷阱"
+G_Globals.trapNames["poison"]            = "劇毒陷阱"
+G_Globals.trapNames["player_poison"]     = "劇毒陷阱"
+G_Globals.trapNames["player_torpor"]     = "遲緩陷阱"
+G_Globals.trapNames["summon"]            = "召喚符印陷阱"
 
 G_Globals.isTrapAvoidable = {}
 G_Globals.isTrapAvoidable["trapdoor"]  = false
@@ -508,12 +508,12 @@ G_Globals.snapDistanceForZoom  = {10, 4}
 G_Globals.skillFactions   = {            "greatForestWolf", "deathsHarlequin", "lordsOfDust", "ladyOfTheSanguineMoon", "blindAngels", }
 
 G_Globals.godData = {}
-G_Globals.godData["balance"]                =   {name = "The Law of Balance",                icon = "faction_1", restrictions = "", boon = ""}
-G_Globals.godData["greatForestWolf"]        =   {name = "The Great Forest Wolf",             icon = "faction_4", restrictions = "Fleeing from enemies",                                       stat = "Strength - suffer fewer knockbacks and gain heavy-weapon use",          boon = "Rage - Poise still regenerates when Engaged and grants Frenzy at zero",             shortStat = "Strength"}
-G_Globals.godData["deathsHarlequin"]        =   {name = "Death's Harlequin",                 icon = "faction_5", restrictions = "Using melee weapons that aren't a pin, dagger or rapier",    stat = "Finesse - improves stealth, dodging, lockpicking and trap avoidance",   boon = "Frolic - move faster when Mad",                                                     shortStat = "Finesse"}
-G_Globals.godData["lordsOfDust"]            =   {name = "The Lords of Dust",                 icon = "faction_6", restrictions = "Using potions or ointments",                                 stat = "Intellect - boosts wand damage and reduces item repair costs",          boon = "Tinkering - all magical items are identified, more durable, and repairable",        shortStat = "Intellect"}
-G_Globals.godData["ladyOfTheSanguineMoon"]  =   {name = "Our Lady of the Sanguine Moon",     icon = "faction_3", restrictions = "Using anything other than blood to sate your hunger",        stat = "Perception - increases trap detection, sight, range and accuracy",      boon = "Witchcraft - blood phials are food and potion brewing costs are halved",          shortStat = "Perception"}
-G_Globals.godData["blindAngels"]            =   {name = "The Blind Angels",                  icon = "faction_2", restrictions = "Attacking allies or the unprepared",                         stat = "Endurance - carry and wear more without slowing down",                  boon = "Blind Faith - Automatic LifeSight and increased Block when blind",                   shortStat = "Endurance"}
+G_Globals.godData["balance"]                =   {name = "平衡律法",          icon = "faction_1", restrictions = "", boon = ""}
+G_Globals.godData["greatForestWolf"]        =   {name = "森之巨狼",          icon = "faction_4", restrictions = "逃離敵人",                                                   stat = "力量－減少受到擊退，並可使用重型武器",                                      boon = "狂怒－交戰時架勢仍會恢復，架勢歸零時觸發狂亂",                       shortStat = "力量"}
+G_Globals.godData["deathsHarlequin"]        =   {name = "死亡丑角",          icon = "faction_5", restrictions = "使用別針、匕首或細劍以外的近戰武器",                         stat = "靈巧－提升潛行、閃避、開鎖與避陷能力",                                      boon = "嬉戲－瘋狂時移動更快",                                               shortStat = "靈巧"}
+G_Globals.godData["lordsOfDust"]            =   {name = "塵埃領主",          icon = "faction_6", restrictions = "使用藥水或藥膏",                                             stat = "智力－提升魔杖傷害並降低物品修復成本",                                      boon = "工藝－魔法物品會自動鑑定、更加耐用且可以修復",                       shortStat = "智力"}
+G_Globals.godData["ladyOfTheSanguineMoon"]  =   {name = "猩紅之月聖女",      icon = "faction_3", restrictions = "以鮮血以外的食物填飽肚子",                                   stat = "感知－提升陷阱偵測、視野、射程與命中率",                                    boon = "巫術－血瓶可作為食物，調製藥水的成本減半",                           shortStat = "感知"}
+G_Globals.godData["blindAngels"]            =   {name = "盲眼天使之道",      icon = "faction_2", restrictions = "攻擊盟友或毫無防備者",                                       stat = "耐力－攜帶與裝備更多物品而不降低移動速度",                                  boon = "盲信－致盲時自動獲得生命視覺，並提升格擋率",                         shortStat = "耐力"}
 
 G_Globals.godEnemies = {}
 G_Globals.godEnemies ["greatForestWolf"]        = "deathsHarlequin"
@@ -832,55 +832,55 @@ G_Globals.statusToStatusName["frenzy"]       = "Frenzy"
 
 
 G_Globals.statusToLongStatusName = {}
-G_Globals.statusToLongStatusName["rot"]                = "腐朽"
+G_Globals.statusToLongStatusName["rot"]                = "腐敗"
 G_Globals.statusToLongStatusName["mad"]                = "瘋狂"
 G_Globals.statusToLongStatusName["stun"]               = "暈眩"
 G_Globals.statusToLongStatusName["torpor"]             = "遲緩"
-G_Globals.statusToLongStatusName["blind"]              = "失明"
+G_Globals.statusToLongStatusName["blind"]              = "致盲"
 G_Globals.statusToLongStatusName["bleed"]              = "流血"
 G_Globals.statusToLongStatusName["flame"]              = "燃燒"
-G_Globals.statusToLongStatusName["negation"]           = "無效化"
-G_Globals.statusToLongStatusName["deafness"]           = "耳聾"
+G_Globals.statusToLongStatusName["negation"]           = "無效"
+G_Globals.statusToLongStatusName["deafness"]           = "沉默"
 G_Globals.statusToLongStatusName["wet"]                = "潮濕"
 G_Globals.statusToLongStatusName["oily"]               = "油膩"
 G_Globals.statusToLongStatusName["vulnerable"]         = "黏滯"
-G_Globals.statusToLongStatusName["poison"]             = "中毒"
-G_Globals.statusToLongStatusName["grappled"]           = "擒抱"
+G_Globals.statusToLongStatusName["poison"]             = "劇毒"
+G_Globals.statusToLongStatusName["grappled"]           = "束縛"
 G_Globals.statusToLongStatusName["deathly"]            = "死氣"
-G_Globals.statusToLongStatusName["frenzy"]             = "狂暴"
+G_Globals.statusToLongStatusName["frenzy"]             = "狂亂"
 
-G_Globals.statusToLongStatusName["isRotting"]          = "腐朽"
+G_Globals.statusToLongStatusName["isRotting"]          = "腐敗"
 G_Globals.statusToLongStatusName["isMad"]              = "瘋狂"
 G_Globals.statusToLongStatusName["isStunned"]          = "暈眩"
 G_Globals.statusToLongStatusName["isTorpid"]           = "遲緩"
-G_Globals.statusToLongStatusName["isBlind"]            = "失明"
+G_Globals.statusToLongStatusName["isBlind"]            = "致盲"
 G_Globals.statusToLongStatusName["isBleeding"]         = "流血"
 G_Globals.statusToLongStatusName["isAflame"]           = "燃燒"
 G_Globals.statusToLongStatusName["isWet"]              = "潮濕"
 G_Globals.statusToLongStatusName["isOily"]             = "油膩"
 G_Globals.statusToLongStatusName["isVulnerable"]       = "黏滯"
-G_Globals.statusToLongStatusName["isPoisoned"]         = "中毒"
-G_Globals.statusToLongStatusName["isNegated"]          = "無效化"
-G_Globals.statusToLongStatusName["isDeaf"]             = "耳聾"
-G_Globals.statusToLongStatusName["isGrappled"]         = "擒抱"
+G_Globals.statusToLongStatusName["isPoisoned"]         = "劇毒"
+G_Globals.statusToLongStatusName["isNegated"]          = "無效"
+G_Globals.statusToLongStatusName["isDeaf"]             = "沉默"
+G_Globals.statusToLongStatusName["isGrappled"]         = "束縛"
 G_Globals.statusToLongStatusName["isDeathly"]          = "死氣"
-G_Globals.statusToLongStatusName["isFrenzied"]         = "狂暴"
+G_Globals.statusToLongStatusName["isFrenzied"]         = "狂亂"
 
 G_Globals.statusToTrapName = {}
-G_Globals.statusToTrapName["rot"]                = "腐朽"
+G_Globals.statusToTrapName["rot"]                = "腐敗"
 G_Globals.statusToTrapName["mad"]                = "琥珀迷霧"
 G_Globals.statusToTrapName["stun"]               = "暈眩"
 G_Globals.statusToTrapName["torpor"]             = "遲緩"
 G_Globals.statusToTrapName["blind"]              = "致盲閃光"
 G_Globals.statusToTrapName["bleed"]              = "撕裂"
 G_Globals.statusToTrapName["flame"]              = "火焰"
-G_Globals.statusToTrapName["negation"]           = "無效化"
+G_Globals.statusToTrapName["negation"]           = "無效"
 G_Globals.statusToTrapName["deafness"]           = "巨響"
 --G_Globals.statusToTrapName["wet"]                = "水陷阱"
 G_Globals.statusToTrapName["oily"]               = "油漬"
 G_Globals.statusToTrapName["vulnerable"]         = "蛛網"
 G_Globals.statusToTrapName["poison"]             = "劇毒"
-G_Globals.statusToTrapName["grappled"]           = "擒抱"
+G_Globals.statusToTrapName["grappled"]           = "束縛"
 G_Globals.statusToTrapName["deathly"]            = "死氣之力"
 
 -- POWER stuff
@@ -888,7 +888,7 @@ G_Globals.powerToPowerName = {}
 G_Globals.powerToPowerName["bloodDrain"] = "汲血"
 G_Globals.powerToPowerName["blindFury"]  = "盲信"
 G_Globals.powerToPowerName["lifeSight"]  = "生命視界"
-G_Globals.powerToPowerName["berserk"]    = "狂暴"
+G_Globals.powerToPowerName["berserk"]    = "狂亂"
 G_Globals.powerToPowerName["revelation"] = "啟示"
 G_Globals.powerToPowerName["irritate"]   = "激怒"
 G_Globals.powerToPowerName["retribution"]= "報應"
@@ -912,7 +912,7 @@ G_Globals.powerWearingOffText = {}
 G_Globals.powerWearingOffText["bloodDrain"]      = "{col2}血雨{white}消退了。"
 G_Globals.powerWearingOffText["blindFury"]       = "{col2}盲信{white}消退了。"
 G_Globals.powerWearingOffText["lifeSight"]       = "{col2}生命視界{white}消退了。"
-G_Globals.powerWearingOffText["berserk"]         = "{col2}狂暴{white}消退了。"
+G_Globals.powerWearingOffText["berserk"]         = "{col2}狂亂{white}消退了。"
 G_Globals.powerWearingOffText["revelation"]      = "{col2}啟示{white}消退了。"
 G_Globals.powerWearingOffText["irritate"]        = "{col2}激怒{white}消退了。"
 G_Globals.powerWearingOffText["retribution"]     = "{col2}懲戒{white}消退了。"
@@ -923,25 +923,25 @@ G_Globals.powerWearingOffText["scary"]           = "你不再令人{col2}畏懼{
 G_Globals.powerWearingOffText["enrage"]          = "你不再處於{col2}狂怒{white}狀態。"
 
 G_Globals.statusNameToDescription = {}
-G_Globals.statusNameToDescription["rot"]           = {noun = "腐朽",     description = "你因腐敗孢子而變得虛弱！"}
+G_Globals.statusNameToDescription["rot"]           = {noun = "腐敗",     description = "你因腐敗孢子而變得虛弱！"}
 G_Globals.statusNameToDescription["mad"]           = {noun = "瘋狂",     description = "你陷入了瘋狂！"}
 G_Globals.statusNameToDescription["stun"]          = {noun = "暈眩",     description = "你暈眩了！"}
 G_Globals.statusNameToDescription["torpor"]        = {noun = "遲緩",     description = "你感到行動遲緩！"}
-G_Globals.statusNameToDescription["blind"]         = {noun = "失明",     description = "你看不見了！"}
+G_Globals.statusNameToDescription["blind"]         = {noun = "致盲",     description = "你看不見了！"}
 G_Globals.statusNameToDescription["bleed"]         = {noun = "流血",     description = "你正在流血！"}
 G_Globals.statusNameToDescription["flame"]         = {noun = "燃燒",     description = "你著火了！"}
 G_Globals.statusNameToDescription["wet"]           = {noun = "潮濕",     description = "你渾身濕透了！"}
-G_Globals.statusNameToDescription["oily"]          = {noun = "沾油",     description = "你身上沾滿了油！"}
-G_Globals.statusNameToDescription["negation"]      = {noun = "魔力封禁", description = "你的力量遭到封禁！"}
-G_Globals.statusNameToDescription["deafness"]      = {noun = "耳聾",     description = "你聽不見聲音了！"}
-G_Globals.statusNameToDescription["vulnerable"]    = {noun = "黏膩",     description = "你全身黏糊糊的！"}
-G_Globals.statusNameToDescription["poison"]        = {noun = "中毒",     description = "你中毒了！"}
-G_Globals.statusNameToDescription["grappled"]      = {noun = "遭鉤爪鎖定", description = "你的船隻被鉤爪鉤住了！"}
-G_Globals.statusNameToDescription["deathly"]       = {noun = "病入膏肓", description = "你感到病入膏肓！"}
+G_Globals.statusNameToDescription["oily"]          = {noun = "油膩",     description = "你身上沾滿了油！"}
+G_Globals.statusNameToDescription["negation"]      = {noun = "無效",     description = "你的力量遭到封禁！"}
+G_Globals.statusNameToDescription["deafness"]      = {noun = "沉默",     description = "你聽不見聲音了！"}
+G_Globals.statusNameToDescription["vulnerable"]    = {noun = "黏滯",     description = "你全身黏糊糊的！"}
+G_Globals.statusNameToDescription["poison"]        = {noun = "劇毒",     description = "你受到了劇毒！"}
+G_Globals.statusNameToDescription["grappled"]      = {noun = "束縛",     description = "你的船隻被鉤索鉤住了！"}
+G_Globals.statusNameToDescription["deathly"]       = {noun = "死氣",     description = "你感到死氣纏身！"}
 G_Globals.statusNameToDescription["frenzy"]        = {noun = "狂亂",     description = "你陷入了狂亂！"}
 
 G_Globals.cureText = {}
-G_Globals.cureText["cure_rot"]               = "你不再腐朽了！"
+G_Globals.cureText["cure_rot"]               = "你不再腐敗了！"
 G_Globals.cureText["cure_mad"]               = "現實似乎變得穩定多了！"
 G_Globals.cureText["cure_stun"]              = "你重拾了平衡與專注！"
 G_Globals.cureText["cure_torpor"]            = "你嘔吐了一番，遲緩感隨之消失！"
@@ -950,13 +950,13 @@ G_Globals.cureText["cure_bleed"]             = "血止住了！"
 G_Globals.cureText["cure_fire"]              = "火焰熄滅了！"
 G_Globals.cureText["cure_wet"]               = "你不再潮濕了！"
 G_Globals.cureText["cure_oily"]              = "你不再沾油了！"
-G_Globals.cureText["cure_vulnerable"]        = "你不再黏膩了！"
-G_Globals.cureText["cure_poison"]            = "你不再中毒了！"
+G_Globals.cureText["cure_vulnerable"]        = "你不再黏滯了！"
+G_Globals.cureText["cure_poison"]            = "你不再受到劇毒影響了！"
 G_Globals.cureText["cure_flame"]             = "你身上的火焰熄滅了！"
-G_Globals.cureText["cure_negation"]          = "你再次聽見了眾神的低語！"
+G_Globals.cureText["cure_negation"]          = "你再次聽見了神祇的低語！"
 G_Globals.cureText["cure_deafness"]          = "你再次聽見聲音了！"
 G_Globals.cureText["cure_grappled"]          = "鉤住你船隻的鐵鍊斷裂了！"
-G_Globals.cureText["cure_deathly"]           = "你不再感到病入膏肓！"
+G_Globals.cureText["cure_deathly"]           = "你身上的死氣消散了！"
 G_Globals.cureText["cure_frenzy"]            = "你的狂亂平息了。"
 G_Globals.cureText["cure_wet_and_oily"]      = "你不再潮濕或沾油了。"
 
@@ -965,11 +965,11 @@ G_Globals.giveMajorHealPotionString          = "給予強力治療藥水"
 G_Globals.giveHealPotionString               = "給予治療藥水"
 G_Globals.giveBandageString                  = "給予繃帶"
 G_Globals.douseWithWaterString               = "潑水滅火"
-G_Globals.cureBlindnessWithPotionString      = "使用藥水治療失明"
+G_Globals.cureBlindnessWithPotionString      = "使用藥水治療致盲"
 G_Globals.cureMadnessWithPotionString        = "使用藥水治療瘋狂"
 G_Globals.cureStunWithPotionString           = "使用藥水解除暈眩"
 G_Globals.cureTorporWithPotionString         = "使用藥水解除遲緩"
-G_Globals.cureRotWithPotionString            = "使用藥膏治療腐朽"
+G_Globals.cureRotWithPotionString            = "使用藥膏治療腐敗"
 G_Globals.curePoisonWithPotionString         = "使用解毒劑解毒"
 G_Globals.cureAllWithPotionString            = "使用萬靈藥治療所有狀態"
 G_Globals.calmMercenary                      = "安撫傭兵（50% 機率）"
@@ -1010,23 +1010,23 @@ G_Globals.powerToMaxTime["luck"]         = G_Globals.baseLuckTime
 G_Globals.powerToMaxTime["berserk"]      = G_Globals.baseBattlechargeTime
 --------------------------------------------------------
 -- Categories for the inventory
-G_Globals.categoryTypes = {"All", "Melee", "Ranged", "Wearable", "Food", "Alchemy", "Reagents", "Devices", "Tools", "Trade",  "Quest"}
-G_Globals.categorySellTypes = {"All", "Melee", "Ranged", "Wearable", "Food", "Alchemy", "Reagents", "Devices", "Tools", "Trade"}
+G_Globals.categoryTypes = {"全部", "近戰", "遠程", "裝備", "食物", "煉金", "材料", "裝置", "工具", "交易", "任務"}
+G_Globals.categorySellTypes = {"全部", "近戰", "遠程", "裝備", "食物", "煉金", "材料", "裝置", "工具", "交易"}
 
 G_Globals.categoryOrder = {}
-G_Globals.categoryOrder["All"]          = {"melee", "ranged", "head", "body", "hands", "feet", "neck", "cloak", "shield", "lamp", "food", "poultice", "towel", "potion", "ointment", "medicine", "reagent", "base", "alchemy", "oil", "tool", "scroll", "wand", "artifact", "trade", "key", "quest", "ammo", "deed"}
-G_Globals.categoryOrder["Melee"]        = {"melee"}
-G_Globals.categoryOrder["Ranged"]       = {"ranged", "ammo"}
-G_Globals.categoryOrder["Wearable"]       = {"head", "body", "hands", "feet", "neck", "cloak", "shield"}
-G_Globals.categoryOrder["Food"]         = {"food"}
-G_Globals.categoryOrder["Alchemy"]      = {"potion", "ointment", "medicine", "alchemy", "oil"}
-G_Globals.categoryOrder["Reagents"]     = {"base", "reagent"}
+G_Globals.categoryOrder["全部"]         = {"melee", "ranged", "head", "body", "hands", "feet", "neck", "cloak", "shield", "lamp", "food", "poultice", "towel", "potion", "ointment", "medicine", "reagent", "base", "alchemy", "oil", "tool", "scroll", "wand", "artifact", "trade", "key", "quest", "ammo", "deed"}
+G_Globals.categoryOrder["近戰"]         = {"melee"}
+G_Globals.categoryOrder["遠程"]         = {"ranged", "ammo"}
+G_Globals.categoryOrder["裝備"]         = {"head", "body", "hands", "feet", "neck", "cloak", "shield"}
+G_Globals.categoryOrder["食物"]         = {"food"}
+G_Globals.categoryOrder["煉金"]         = {"potion", "ointment", "medicine", "alchemy", "oil"}
+G_Globals.categoryOrder["材料"]         = {"base", "reagent"}
 
-G_Globals.categoryOrder["Devices"]      = {"wand"}
+G_Globals.categoryOrder["裝置"]         = {"wand"}
 --G_Globals.categoryOrder["Scrolls"]      = {"scroll"}
-G_Globals.categoryOrder["Tools"]        = {"tool", "poultice", "towel", "lamp"}
-G_Globals.categoryOrder["Trade"]        = {"trade", "deed"}
-G_Globals.categoryOrder["Quest"]        = {"key", "quest"}
+G_Globals.categoryOrder["工具"]         = {"tool", "poultice", "towel", "lamp"}
+G_Globals.categoryOrder["交易"]         = {"trade", "deed"}
+G_Globals.categoryOrder["任務"]         = {"key", "quest"}
 
 G_Globals.useStrings = {}
 G_Globals.useStrings = {}
@@ -1113,12 +1113,12 @@ G_Globals.hengeToDescription["henge2"] = "當你將雙手按在巨石上時，�
 G_Globals.hengeToDescription["henge3"] = "當你將雙手按在巨石上時，你在織網中看見了一幅幻象：\n俯瞰大海的崎嶇山丘，以及一對如驕傲哨兵般矗立的高聳巨石。"
 G_Globals.hengeToDescription["henge4"] = "當你將雙手按在巨石上時，你在織網中看見了一幅幻象：\n被河流劈開的巍峨群山，以及一座蜷縮在岩石間的小鎮。"
 G_Globals.hengeToDescription["henge5"] = "當你將雙手按在巨石上時，你在織網中看見了一幅幻象：\n茂密的森林、飄散在空中的柴煙，以及無聲奔襲的狼群。"
-G_Globals.hengeToDescription["henge6"] = "當你將雙手按在巨石上時，你在織網中看見了一幅幻象：\n腐朽的孢子、陰冷潮濕的泥土，以及遠處閃爍的微光。"
+G_Globals.hengeToDescription["henge6"] = "當你將雙手按在巨石上時，你在織網中看見了一幅幻象：\n腐敗的孢子、陰冷潮濕的泥土，以及遠處閃爍的微光。"
 G_Globals.hengeToDescription["henge7"] = "當你將雙手按在巨石上時，你在織網中看見了一幅幻象：\n一座四面環山的島嶼，以及遠方大海泛起的波光。"
 G_Globals.hengeToDescription["henge8"] = "當你將雙手按在巨石上時，你在織網中看見了一幅幻象：\n那是一片模糊且變幻不定的影像。是迷霧……抑或是暗影？"
 G_Globals.hengeToDescription["henge9"] = "當你將雙手按在巨石上時，你有一瞬間什麼也沒看見。緊接著你猛然退縮，因為你感覺到某種可怕而邪惡的存在正穿過黑暗朝你摸索而來。"
 
-G_Globals.shouts = {"Hey!", "Hallooo!", "Oi!", "Hellooo!", "Aaaaarrgh!", "Heeeeeeyyyy!"}
+G_Globals.shouts = {"嘿！", "哈囉——！", "喂！", "哈囉！", "啊啊啊！", "嘿——！"}
 
 G_HealthBarDividerSize = 200
 
@@ -1192,9 +1192,9 @@ G_Globals.soundIndices = require("sound_list")
 
 G_Globals.stupidCreatureNames =
 {
-  "piglet", "duckling", "nerd", "cheese", "God", "Mr Ed", "chicken", "jam-jar", "echidna", "demon", "Cthulhu", "spam", "bunny", "chair", "coypu", "smurf", "dampness", "spongo", "flibble",
-  "penguin", "cow", "Mr Quackers", "Teddy", "Meep", "Bongo", "clown", "balloon", "taxi", "Kevin", "Kenneth", "Jacob", "Hannah", "Simon", "gremlin", "panda", "sandgoose", "giraffe",
-  "fuzzy sock", "hamster", "potted plant", "sandwich", "big toe", "nose"
+  "小豬", "小鴨", "書呆子", "起司", "神祇", "艾德先生", "小雞", "果醬罐", "針鼴", "惡魔", "克蘇魯", "肉罐", "兔子", "椅子", "河狸鼠", "藍精靈", "濕氣", "海綿怪", "軟泥怪",
+  "企鵝", "乳牛", "呱呱先生", "泰迪", "嗶嗶", "邦哥", "小丑", "氣球", "計程車", "凱文", "肯尼斯", "雅各", "漢娜", "西蒙", "地精", "貓熊", "沙鵝", "長頸鹿",
+  "毛襪", "倉鼠", "盆栽", "三明治", "大腳趾", "鼻子"
 }
 
 return G_Globals

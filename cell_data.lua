@@ -20,17 +20,17 @@ function CCellData.populate()
 
 --------------------------------------------------------
   CCellData.static.unlockTileData = {}
-  CCellData.static.unlockTileData["doorLocked"]       = {tile = "doorClosed",         text = "Gears turn beneath your feet as something on the level unlocks."}
-  CCellData.static.unlockTileData["doorLocked2"]      = {tile = "doorClosed",         text = "Gears turn beneath your feet as something on the level unlocks."}
-  CCellData.static.unlockTileData["doorMetal"]        = {tile = "doorOpen",           text = "Gears turn beneath your feet as something on the level opens."}
-  CCellData.static.unlockTileData["doorBroken"]       = {tile = "junk",               text = "Gears grind as mechanism strains to move something broken!"}
-  CCellData.static.unlockTileData["doorOpen"]         = {tile = "doorOpen",           text = "Gears grind as mechanism strains to move something already unlocked!"}
-  CCellData.static.unlockTileData["gateLocked"]       = {tile = "gateClosed",         text = "Gears turn beneath your feet as something on the level unlocks."}
-  CCellData.static.unlockTileData["lava"]             = {tile = "deadEmbers",         text = "Gears turn beneath your feet and you hear a hiss as, somewhere, a great heat is quenched."}
-  CCellData.static.unlockTileData["sea"]              = {tile = "dungeonBridge",      text = "Gears turn beneath your feet as something drops into place elsewhere."}
-  CCellData.static.unlockTileData["void"]             = {tile = "dungeonBridge",      text = "Gears turn beneath your feet as something drops into place elsewhere."}
-  CCellData.static.unlockTileData["staticFire"]       = {tile = "deadEmbers",         text = "Gears turn beneath your feet and you hear a hiss as a flame dissipates."}
-  CCellData.static.unlockTileData["ward"]             = {tile = "deadEmbers",         text = "Gears turn beneath your feet and you hear a hiss as a barrier dissipates."}
+  CCellData.static.unlockTileData["doorLocked"]       = {tile = "doorClosed",         text = "腳下的齒輪開始轉動，這層地城的某處解鎖了。"}
+  CCellData.static.unlockTileData["doorLocked2"]      = {tile = "doorClosed",         text = "腳下的齒輪開始轉動，這層地城的某處解鎖了。"}
+  CCellData.static.unlockTileData["doorMetal"]        = {tile = "doorOpen",           text = "腳下的齒輪開始轉動，這層地城的某扇門開啟了。"}
+  CCellData.static.unlockTileData["doorBroken"]       = {tile = "junk",               text = "機關齒輪嘎吱作響，吃力地移動著某個已損壞的裝置！"}
+  CCellData.static.unlockTileData["doorOpen"]         = {tile = "doorOpen",           text = "機關齒輪嘎吱作響，徒然驅動著早已解鎖的裝置！"}
+  CCellData.static.unlockTileData["gateLocked"]       = {tile = "gateClosed",         text = "腳下的齒輪開始轉動，這層地城的某處解鎖了。"}
+  CCellData.static.unlockTileData["lava"]             = {tile = "deadEmbers",         text = "腳下的齒輪開始轉動，遠處傳來「嘶」的一聲，某股強烈熱流遭到熄滅。"}
+  CCellData.static.unlockTileData["sea"]              = {tile = "dungeonBridge",      text = "腳下的齒輪開始轉動，遠處某個裝置隨即落入定位。"}
+  CCellData.static.unlockTileData["void"]             = {tile = "dungeonBridge",      text = "腳下的齒輪開始轉動，遠處某個裝置隨即落入定位。"}
+  CCellData.static.unlockTileData["staticFire"]       = {tile = "deadEmbers",         text = "腳下的齒輪開始轉動，遠處傳來「嘶」的一聲，火焰隨之消散。"}
+  CCellData.static.unlockTileData["ward"]             = {tile = "deadEmbers",         text = "腳下的齒輪開始轉動，遠處傳來「嘶」的一聲，結界隨之消散。"}
   CCellData.static.unlockTileData["chestLocked"]      = {tile = "chestClosed",        text = ""}
   CCellData.static.unlockTileData["caveSecretDoor"]   = {tile = "doorOpen",           text = ""}
   CCellData.static.unlockTileData["secretDoor"]       = {tile = "doorOpen",           text = ""}
@@ -1304,7 +1304,7 @@ function CCellData.populate()
 
   CCellData.static.cellAlterStepOn = {}
   CCellData.static.cellAlterStepOn["mushroomLight"] = {particle = "mushroom_chunks", commotionSize = 2}
-  CCellData.static.cellAlterStepOn["web"]           = {particle = nil, fn = "fnSetVulnerable", text = "The web makes you {col1}sticky{white}!"}
+  CCellData.static.cellAlterStepOn["web"]           = {particle = nil, fn = "fnSetVulnerable", text = "蜘蛛網讓你陷入{col1}黏滯{white}！"}
   CCellData.static.cellAlterStepOn["mushrooms"]     = {particle = "mushroom_chunks", commotionSize = 2}
   CCellData.static.cellAlterStepOn["longGrass"]     = {particle = "grass_slash", commotionSize = 4}
 

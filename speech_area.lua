@@ -15,7 +15,7 @@ CSpeechArea.static.openTime = 0.2
 local triggers =
 {
   -- Get the solvent from 4 Witches Herbs
-  {removeCheckObjects = false,  rewardObject = nil,             rewardProperty = "gotSolventIngredients",  objects = {["witch_solvent_herb"] = 5},                                                           properties = {},      text = "你已經集齊了讓紅林女祭司製作{col1}女巫溶劑{white}所需的材料！"},
+  {removeCheckObjects = false,  rewardObject = nil,             rewardProperty = "gotSolventIngredients",  objects = {["witch_solvent_herb"] = 5},                                                           properties = {},      text = "你已經集齊了讓猩紅林地女祭司製作{col1}女巫溶劑{white}所需的材料！"},
   -- Get Locus device from locus device fragments
   {removeCheckObjects = true,   rewardObject = "locus_device",  rewardProperty = "gotLocusDevice",         objects = {["locus_device_fragment"] = 5},                                                        properties = {},      text = "當你將軌跡盒碎片放入背包時，感受到一陣顫動。\n往背包裡一看，發現這五塊碎片已經融合成一個完整的軌跡盒！"},
   -- Trigger gotAllRelics from collecting all Relics
@@ -1012,12 +1012,12 @@ function CSpeechArea:setEndgameResponse(location, is_livestock)
 local options = {
     "好亮！這難道是……『太陽』？",
     "天上這顆燃燒的球體是什麼？",
-    "我好害怕！沒有神明我們該怎麼辦？",
+    "我好害怕！沒有神祇我們該怎麼辦？",
     "世界末日了嗎？我搞不懂！",
     "好溫暖！怎麼會這樣？",
     "我的夢境消失了！我該怎麼知道要信仰誰？",
-    "我的神明在哪裡？我聽不到祂的聲音了！",
-    "我的天賦……我的天賦怎麼了？",
+    "我的神祇在哪裡？我聽不到祂的聲音了！",
+    "我的神賜……我的神賜怎麼了？",
     "我現在覺得好孤單。還有誰會守護我們？",
     "琥珀……我聽說琥珀消失了！",
     "我……不明白發生了什麼事。",
@@ -1031,7 +1031,7 @@ local options = {
       "我不認識天上的這個東西！",
       "我的眼睛……好刺眼！這怎麼會是夜晚？",
       "我的夢！我的夢去哪裡了？",
-      "神明拋棄我們了嗎？",
+      "神祇拋棄我們了嗎？",
       "你……你知道我的夢去哪了嗎？",
       "我們到底怎麼了？",
       "世界要毀滅了嗎？",
@@ -1062,9 +1062,9 @@ end
 function CSpeechArea:showIgnoranceText()
  local dunnos =
   {
-    "(Silence)",
-    "(No response)",
-    "(No reply)",
+    "（沉默）",
+    "（沒有回應）",
+    "（沒有回答）",
   }
 
   G_PreRandomFunctionName = "showIgnoranceText"
@@ -1087,15 +1087,15 @@ function CSpeechArea:showCommonGossipText(str)
   local rand = nil
   local a = self.game.actorManager:getActorWithUniqueName(self.speakerUniqueName)
   if a then
-    if str == "name" then rand = "I am " .. self.speakerDisplayName .. "." goto exit end -- Show this right now
+    if str == "name" then rand = "我是 " .. self.speakerDisplayName .. "。" goto exit end -- Show this right now
 
     if self.game.currentWorldData and self.game.currentWorldData.displayName then
-      if str == "where am i"  then rand = "You're in " .. self.game.currentWorldData.displayName .. "." goto exit end
-      if str == "where am i?" then rand = "You're in " .. self.game.currentWorldData.displayName .. "." goto exit end
-      if str == "where"       then rand = "You're in " .. self.game.currentWorldData.displayName .. "." goto exit end
-      if str == "where?"      then rand = "You're in " .. self.game.currentWorldData.displayName .. "." goto exit end
-      if str == "location"    then rand = "You're in " .. self.game.currentWorldData.displayName .. "." goto exit end
-      if str == "location?"   then rand = "You're in " .. self.game.currentWorldData.displayName .. "." goto exit end
+      if str == "where am i"  then rand = "你現在在 " .. self.game.currentWorldData.displayName .. "。" goto exit end
+      if str == "where am i?" then rand = "你現在在 " .. self.game.currentWorldData.displayName .. "。" goto exit end
+      if str == "where"       then rand = "你現在在 " .. self.game.currentWorldData.displayName .. "。" goto exit end
+      if str == "where?"      then rand = "你現在在 " .. self.game.currentWorldData.displayName .. "。" goto exit end
+      if str == "location"    then rand = "你現在在 " .. self.game.currentWorldData.displayName .. "。" goto exit end
+      if str == "location?"   then rand = "你現在在 " .. self.game.currentWorldData.displayName .. "。" goto exit end
     end
 
     if str == "job" then
@@ -1103,12 +1103,12 @@ function CSpeechArea:showCommonGossipText(str)
       if role then
         local job = string.sub(role, 3, -2)
         if job ~= "villager" then
-          rand = "My primary job is '" .. job .. "'."
+          rand = "我的主要職業是「" .. job .. "」。"
           goto exit-- Show this right now
         end
       end
 
-      rand = tools.getRandomArrayEntryUsingToolRandom({"Not much.", "(shrugs)", "Villaging.", "This and that.", "Trying to look useful.", "Living.", "Not being eaten."})
+      rand = tools.getRandomArrayEntryUsingToolRandom({"沒什麼。", "（聳肩）", "做村民的事。", "這樣那樣的。", "試著讓自己看起來有用。", "活著。", "別被吃掉。"})
       goto exit-- Show this right now
     end
   end
@@ -1779,7 +1779,7 @@ function CSpeechArea:addNotesFromLine(line)
 
     if note then
  --     self.game:showDelayedAlertBox("New Note added with tag:\n- {col2}" .. note.tag .. "{white}.", nil, nil, 320)
-      self.game:addText("New Note added with tag:\n- {col2}" .. note.tag .. "{white}.")
+      self.game:addText("已新增筆記，標籤為：\n- {col2}" .. note.tag .. "{white}。")
     end
   end
 end
@@ -1981,7 +1981,7 @@ function CSpeechArea:drawPreviousTopicsDiscussed(x, y)
       end
     end
   else
-    str = str .. "None"
+    str = str .. "無"
   end
 
   local wid = 700
@@ -1991,7 +1991,7 @@ function CSpeechArea:drawPreviousTopicsDiscussed(x, y)
 
 --  love.graphics.rectangle("line", mid_x - hwid, G_WorldDisplayMidY - yoff - 2, wid - G_EdgeArcIconWidth + 18, 200)
 
-  self.topicsDiscussedText:setf({col, "Discussed: ", {1,1,1,f}, str}, wid - G_EdgeArcIconWidth + 18, "left")
+  self.topicsDiscussedText:setf({col, "已討論：", {1,1,1,f}, str}, wid - G_EdgeArcIconWidth + 18, "left")
   love.graphics.setColor(0,0,0,1)
 
   love.graphics.draw(self.topicsDiscussedText, mid_x - hwid + 2,  G_WorldDisplayMidY - yoff - 2)

@@ -4,7 +4,7 @@ local achievements = {}
 -- Combat
 achievements.data   = {}
 achievements.data["greatForestWolf"] = {}
-achievements.data["greatForestWolf"]["homeTown1"]                 = {order = 1,                             val = 1,   reward = 2, text = "造訪巨狼的故鄉城鎮"}                    -- DONE
+achievements.data["greatForestWolf"]["homeTown1"]                 = {order = 1,                             val = 1,   reward = 2, text = "造訪森之巨狼的故鄉城鎮"}                    -- DONE
 achievements.data["greatForestWolf"]["findSwordAxeClub"]          = {order = 2,                             val = 1,   reward = 2, text = "找到一把傳奇劍、斧或棍棒"}              -- DONE - keep object file up to date
 achievements.data["greatForestWolf"]["huntDeer"]                  = {order = 3, var = "kill_deer",          val = 5,   reward = 2, text = "成功獵殺 5 頭鹿"}                       -- DONE
 --achievements.data["greatForestWolf"]["defeatEnemies1"]            = {order = 4, var = "kills",            val = 50,  reward = 2, text = "Defeat 50 enemies"}                       -- DONE
@@ -16,7 +16,7 @@ achievements.data["greatForestWolf"]["relic1"]                    = {order = 6, 
 ----------------------------------------------
 -- Transgression
 achievements.data["deathsHarlequin"] = {}
-achievements.data["deathsHarlequin"]["homeTown2"]                 = {order = 1,                             val = 1,   reward = 2, text = "造訪丑角的故鄉城鎮"}                    -- DONE
+achievements.data["deathsHarlequin"]["homeTown2"]                 = {order = 1,                             val = 1,   reward = 2, text = "造訪死亡丑角的故鄉城鎮"}                    -- DONE
 achievements.data["deathsHarlequin"]["findRapierDagger"]          = {order = 2,                             val = 1,   reward = 2, text = "找到一把傳奇細劍或匕首"}                -- DONE, but can't find a legendary rapier in game!
 achievements.data["deathsHarlequin"]["discoverAllStatusEffects"]  = {order = 3,var = "all_status_changes",  val = 13,   reward = 2, text = "承受 13 種狀態效果"}                   -- DONE
 --achievements.data["deathsHarlequin"]["ninja1"]                    = {order = 4,                           val = 10,  reward = 2, text = "Defeat 10 enemies while they are unaware of you"}     -- TEST
@@ -33,25 +33,25 @@ achievements.data["lordsOfDust"]["repair"]                        = {order = 2, 
 --achievements.data["lordsOfDust"]["reachedABoss"]                  = {order = 3,                           val = 1,   reward = 2, text = "Seek out a Relic Guardian"}                -- DONE
 achievements.data["lordsOfDust"]["discoverAllWands"]              = {order = 3,var = "wands_found",         val = 12,  reward = 2, text = "發現 12 種魔杖與法球"}                  -- DONE
 achievements.data["lordsOfDust"]["findRuins1"]                    = {order = 4,var = "ruins_found",         val = 12,  reward = 2, text = "在大地圖發現 12 座小型遺跡"}            -- DONE
-achievements.data["lordsOfDust"]["explore2"]                      = {order = 5,var = "henges_visited",      val = 8,   reward = 2, text = "進入 8 處大地圖巨石陣"}                 -- DONE
+achievements.data["lordsOfDust"]["explore2"]                      = {order = 5,var = "henges_visited",      val = 8,   reward = 2, text = "造訪 8 處大地圖巨石陣"}                 -- DONE
 achievements.data["lordsOfDust"]["relic3"]                        = {order = 6,                             val = 1,   reward = 2, text = "獲得「蒼白之心」"}                      -- DONE
 
 ----------------------------------------------
 -- Witchcraft
 achievements.data["ladyOfTheSanguineMoon"] = {}
-achievements.data["ladyOfTheSanguineMoon"]["homeTown4"]           = {order = 1,                             val = 1,   reward = 2, text = "造訪聖母的故鄉城鎮"}                    -- DONE
+achievements.data["ladyOfTheSanguineMoon"]["homeTown4"]           = {order = 1,                             val = 1,   reward = 2, text = "造訪猩紅之月聖女的故鄉城鎮"}            -- DONE
 achievements.data["ladyOfTheSanguineMoon"]["findBow"]             = {order = 2,                             val = 1,   reward = 2, text = "找到一把傳奇弓"}                        -- DONE -- Does not appear in-game
 achievements.data["ladyOfTheSanguineMoon"]["ranged"]              = {order = 3,                             val = 50,  reward = 2, text = "僅使用遠程武器擊敗 50 名敵人"}          -- DONE
 achievements.data["ladyOfTheSanguineMoon"]["discoverAllPotions"]  = {order = 4,var = "potions_found",       val = 15,  reward = 2, text = "發現 15 種藥水"}                        -- DONE
 achievements.data["ladyOfTheSanguineMoon"]["findHerbs2"]          = {order = 5,var = "herbs_found",         val = 25,  reward = 2, text = "在野外採集 25 株草藥"}                  -- DONE
-achievements.data["ladyOfTheSanguineMoon"]["relic4"]              = {order = 6,                             val = 1,   reward = 2, text = "獲得「深紅蠟燭」"}                      -- DONE
+achievements.data["ladyOfTheSanguineMoon"]["relic4"]              = {order = 6,                             val = 1,   reward = 2, text = "獲得「緋紅蠟燭」"}                      -- DONE
 
 ----------------------------------------------
 -- Justice, heavy armour, hatred for the undead
 achievements.data["blindAngels"] = {}
-achievements.data["blindAngels"]["homeTown5"]                     = {order = 1,                             val = 1,   reward = 2, text = "造訪天使的故鄉城鎮"}                    -- DONE
+achievements.data["blindAngels"]["homeTown5"]                     = {order = 1,                             val = 1,   reward = 2, text = "造訪盲眼天使之道的故鄉城鎮"}            -- DONE
 achievements.data["blindAngels"]["findShield"]                    = {order = 2,                             val = 1,   reward = 2, text = "找到一面傳奇盾牌"}                      -- DONE -- Does not appear in-game
-achievements.data["blindAngels"]["defeatWhileBlind"]              = {order = 3,                             val = 10,  reward = 2, text = "在目盲狀態下擊敗 10 名敵人"}            -- DONE
+achievements.data["blindAngels"]["defeatWhileBlind"]              = {order = 3,                             val = 10,  reward = 2, text = "在致盲狀態下擊敗 10 名敵人"}            -- DONE
 achievements.data["blindAngels"]["visitAllTowns"]                 = {order = 4, var = "towns_visited",      val = 5,   reward = 2, text = "造訪全部 5 個派系的城鎮"}               -- DONE
 --achievements.data["blindAngels"]["donate"]                        = {order = 5,                           val = 5000, reward = 2, text = "Donate 5000 Guineas"}                    --
 achievements.data["blindAngels"]["banishing"]                     = {order = 5,                             val = 100, reward = 2, text = "消滅 100 名不死生物"}                   --
@@ -182,11 +182,11 @@ end
 
 ----------------------------------------------
 function achievements.getAsText()
-  local str = "Achievements so far:\n"
+  local str = "目前成就進度：\n"
   for _, v in ipairs(G_Globals.skillFactions) do -- blindAngels etc.
     for k, a in pairs(achievements.data[v]) do
-      local done_str = "NOT DONE"
-      if achievements.done[k] then done_str = "--------------------- DONE" end
+      local done_str = "尚未完成"
+      if achievements.done[k] then done_str = "--------------------- 已完成" end
       str = str .. k .. " > " .. a.var .. " = " .. achievements.variables[a.var] .. " " .. done_str .. "\n"
     end
   end
@@ -221,7 +221,7 @@ function achievements.getAllAchievementNamesAndState()
   for _, v in ipairs(G_Globals.skillFactions) do -- blindAngels etc.
     for k, a in pairs(achievements.data[v]) do
       local variable = achievements.variables[a.var]
-      if variable == nil then variable = "N.A." end
+      if variable == nil then variable = "不適用" end
 
       str = str .. k .. "=" .. variable ..", "
     end
@@ -245,9 +245,9 @@ function achievements.getTaskStringsForGod(god)
       local num = index .. ")"
       local desc    =  string.format("%-3s  %s ", num, a.text)
       local amount  =  string.format(" = %d/%d", achievements.variables[a.var],  a.val)
-      local reward  =  "Reward: " .. a.reward
+      local reward  =  "獎勵：" .. a.reward
       if achievements.done[a.name] then
-        reward = "Complete" -- Report it's complete
+        reward = "已完成" -- Report it's complete
         amount = string.format(" = %d/%d", a.val, a.val) -- Don't report the current value, just the total required
       end
       current_tasks[#current_tasks + 1] = {achievements.done[a.name], desc, amount, reward}

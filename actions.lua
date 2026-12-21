@@ -35,8 +35,8 @@ function CActions.populate()
   CActions.static.data["claw"]                          = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.claw,                     commotionSize = 0}
   CActions.static.data["meleeDamage"]                   = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 10,   func = CActions.meleeDamage,               commotionSize = 0}
   CActions.static.data["rangedDamage"]                  = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.rangedDamage,              commotionSize = 0, factionStandingAlteration = -0.05}
-  CActions.static.data["explode"]                       = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 10,   func = CActions.explode,                   commotionSize = 0, name = "Explode",  showGeometric = true}
-  CActions.static.data["bombExplode"]                   = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 10,   func = CActions.bombExplode,               commotionSize = 0, name = "Explode",  showGeometric = true}
+  CActions.static.data["explode"]                       = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 10,   func = CActions.explode,                   commotionSize = 0, name = "爆炸",  showGeometric = true}
+  CActions.static.data["bombExplode"]                   = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 10,   func = CActions.bombExplode,               commotionSize = 0, name = "爆炸",  showGeometric = true}
   CActions.static.data["wait"]                          = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 0,     func = CActions.wait,                     commotionSize = 3, canUseInOverworld = true }
   CActions.static.data["swap"]                          = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 0,     func = CActions.swap,                     commotionSize = 0 }
   CActions.static.data["bump"]                          = {                     globalCooldown = 0,  energyCost = 0, cooldown = 12,    timeCost = 12,  timeBlocked = 0,     func = CActions.bump,                     commotionSize = 0,  showGeometric = false}
@@ -49,43 +49,43 @@ function CActions.populate()
   CActions.static.data["close"]                         = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 0,     func = CActions.close,                    commotionSize = 3, sneakCommotionMultiplier = 0.5,  showGeometric = true} -- Time cost is overridden in the function
   CActions.static.data["combatZoom"]                    = {                     globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 24,    func = CActions.combatZoom,               commotionSize = 0  }
   CActions.static.data["madness"]                       = {                     globalCooldown = 0,  energyCost = 0, cooldown = 40,    timeCost = 12,  timeBlocked = 0,     func = CActions.madness,                  commotionSize = 0     }
-  CActions.static.data["sleathenSpine"]                 = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.sleathenSpine,            commotionSize = 0, name = "Piercing Spine"}
-  CActions.static.data["breatheFire"]                 = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.breatheFire,            commotionSize = 0, name = "Flame Breath"}
-  CActions.static.data["moonBow"]                       = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.moonBow,                  commotionSize = 0, name = "Moon Pulse"}
-  CActions.static.data["rotBow"]                        = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.rotBow,                  commotionSize = 0, name = "Rotbolt"}
-  CActions.static.data["mageBow"]                       = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.mageBow,                  commotionSize = 0, name = "Magebolt"}
-  CActions.static.data["flameBow"]                      = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.flameBow,                  commotionSize = 0, name = "Flamebolt"}
-  CActions.static.data["poisonBow"]                      = {fine = 20,isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.poisonBow,                  commotionSize = 0, name = "Poisonbolt"}
-  CActions.static.data["madSting"]                      = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.madSting,                  commotionSize = 0, name = "Mad Sting"}
-  CActions.static.data["fireShotCardinal"]              = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.fireShotCardinal,         commotionSize = 0, name = "Lava Shot"}
-  CActions.static.data["fireShotDiagonal"]              = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.fireShotDiagonal,         commotionSize = 0, name = "Lava Shot"}
-  CActions.static.data["fireShotAlternating"]          = {                     globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.fireShotAlternating,      commotionSize = 0, name = "Lava Shot"}
-  CActions.static.data["rotShotCardinal"]                = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,    func = CActions.rotShotCardinal,          commotionSize = 0, name = "Rot Shot"}
-  CActions.static.data["rotShotDiagonal"]               = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.rotShotDiagonal,          commotionSize = 0, name = "Rot Shot"}
-  CActions.static.data["rotShotAlernating"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.rotShotAlternating,       commotionSize = 0, name = "Rot Shot"}
-  CActions.static.data["bleedShotCardinal"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.bleedShotCardinal,        commotionSize = 0, name = "Bleed Shot"}
-  CActions.static.data["bleedShotDiagonal"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.bleedShotDiagonal,        commotionSize = 0, name = "Bleed Shot"}
-  CActions.static.data["bleedShotAlternating"]          = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.bleedShotAlternating,     commotionSize = 0, name = "Bleed Shot"}
-  CActions.static.data["poisonShotCardinal"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.poisonShotCardinal,        commotionSize = 0, name = "Poison Shot"}
-  CActions.static.data["poisonShotDiagonal"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.poisonShotDiagonal,        commotionSize = 0, name = "Poison Shot"}
-  CActions.static.data["poisonShotAlternating"]          = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.poisonShotAlternating,     commotionSize = 0, name = "Poison Shot"}
-  CActions.static.data["turretPulse"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulse,              commotionSize = 0, name = "Pulse"}
-  CActions.static.data["tankTurretPulse"]               = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.tankTurretPulse,              commotionSize = 0, name = "Pulse"}
-  CActions.static.data["turretPulse4"]                  = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulse4,             commotionSize = 0, name = "Pulse"}
-  CActions.static.data["turretPulse4Diagonal"]          = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulse4Diagonal,     commotionSize = 0, name = "Pulse"}
-  CActions.static.data["turretPulse8"]                  = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulse8,             commotionSize = 0, name = "Pulse"}
-  CActions.static.data["turretPulseAlternating"]        = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulseAlternating,   commotionSize = 0, name = "Pulse"}
-  CActions.static.data["fastTurretPulseAlternating"]        = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 0,     func = CActions.turretPulseAlternating,   commotionSize = 0, name = "Pulse"}
+  CActions.static.data["sleathenSpine"]                 = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.sleathenSpine,            commotionSize = 0, name = "穿刺棘刺"}
+  CActions.static.data["breatheFire"]                 = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.breatheFire,            commotionSize = 0, name = "火焰吐息"}
+  CActions.static.data["moonBow"]                       = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.moonBow,                  commotionSize = 0, name = "月脈衝"}
+  CActions.static.data["rotBow"]                        = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.rotBow,                  commotionSize = 0, name = "腐敗箭"}
+  CActions.static.data["mageBow"]                       = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.mageBow,                  commotionSize = 0, name = "法術箭"}
+  CActions.static.data["flameBow"]                      = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.flameBow,                  commotionSize = 0, name = "火焰箭"}
+  CActions.static.data["poisonBow"]                      = {fine = 20,isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.poisonBow,                  commotionSize = 0, name = "劇毒箭"}
+  CActions.static.data["madSting"]                      = {fine = 20, isViolent = true, globalCooldown = 0,  energyCost = 0, cooldown = 12,     timeCost = 12,  timeBlocked = 0,     func = CActions.madSting,                  commotionSize = 0, name = "瘋狂刺釘"}
+  CActions.static.data["fireShotCardinal"]              = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.fireShotCardinal,         commotionSize = 0, name = "熔岩射擊"}
+  CActions.static.data["fireShotDiagonal"]              = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.fireShotDiagonal,         commotionSize = 0, name = "熔岩射擊"}
+  CActions.static.data["fireShotAlternating"]          = {                     globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.fireShotAlternating,      commotionSize = 0, name = "熔岩射擊"}
+  CActions.static.data["rotShotCardinal"]                = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,    func = CActions.rotShotCardinal,          commotionSize = 0, name = "腐敗射擊"}
+  CActions.static.data["rotShotDiagonal"]               = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.rotShotDiagonal,          commotionSize = 0, name = "腐敗射擊"}
+  CActions.static.data["rotShotAlernating"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.rotShotAlternating,       commotionSize = 0, name = "腐敗射擊"}
+  CActions.static.data["bleedShotCardinal"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.bleedShotCardinal,        commotionSize = 0, name = "流血射擊"}
+  CActions.static.data["bleedShotDiagonal"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.bleedShotDiagonal,        commotionSize = 0, name = "流血射擊"}
+  CActions.static.data["bleedShotAlternating"]          = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.bleedShotAlternating,     commotionSize = 0, name = "流血射擊"}
+  CActions.static.data["poisonShotCardinal"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.poisonShotCardinal,        commotionSize = 0, name = "劇毒射擊"}
+  CActions.static.data["poisonShotDiagonal"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.poisonShotDiagonal,        commotionSize = 0, name = "劇毒射擊"}
+  CActions.static.data["poisonShotAlternating"]          = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.poisonShotAlternating,     commotionSize = 0, name = "劇毒射擊"}
+  CActions.static.data["turretPulse"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulse,              commotionSize = 0, name = "脈衝"}
+  CActions.static.data["tankTurretPulse"]               = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.tankTurretPulse,              commotionSize = 0, name = "脈衝"}
+  CActions.static.data["turretPulse4"]                  = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulse4,             commotionSize = 0, name = "脈衝"}
+  CActions.static.data["turretPulse4Diagonal"]          = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulse4Diagonal,     commotionSize = 0, name = "脈衝"}
+  CActions.static.data["turretPulse8"]                  = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulse8,             commotionSize = 0, name = "脈衝"}
+  CActions.static.data["turretPulseAlternating"]        = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 24,  timeBlocked = 0,     func = CActions.turretPulseAlternating,   commotionSize = 0, name = "脈衝"}
+  CActions.static.data["fastTurretPulseAlternating"]        = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 0,     func = CActions.turretPulseAlternating,   commotionSize = 0, name = "脈衝"}
 
-  CActions.static.data["moonPulse8"]                    = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.moonPulse8,               commotionSize = 0, name = "Moon Pulse"}
-  CActions.static.data["moonPulse16"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.moonPulse16,              commotionSize = 0, name = "Moon Pulse"}
-  CActions.static.data["moonPulseAlternating"]          = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.moonPulseAlternating,     commotionSize = 0, name = "Moon Pulse"}
-  CActions.static.data["flamePulse16"]                  = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.flamePulse16,             commotionSize = 0, name = "Flame Pulse"}
+  CActions.static.data["moonPulse8"]                    = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.moonPulse8,               commotionSize = 0, name = "月脈衝"}
+  CActions.static.data["moonPulse16"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.moonPulse16,              commotionSize = 0, name = "月脈衝"}
+  CActions.static.data["moonPulseAlternating"]          = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.moonPulseAlternating,     commotionSize = 0, name = "月脈衝"}
+  CActions.static.data["flamePulse16"]                  = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.flamePulse16,             commotionSize = 0, name = "火焰脈衝"}
 
-  CActions.static.data["sporePulse8"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.sporePulse8,              commotionSize = 0, name = "Spore"}
-  CActions.static.data["thornPulse8"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.thornPulse8,              commotionSize = 0, name = "Thorn"}
-  CActions.static.data["sporePulse8"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.sporePulse8,              commotionSize = 0, name = "Spore"}
-  CActions.static.data["rotThornPulse8"]                = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.rotThornPulse8,           commotionSize = 0, name = "Rotthorn"}
+  CActions.static.data["sporePulse8"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.sporePulse8,              commotionSize = 0, name = "孢子"}
+  CActions.static.data["thornPulse8"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.thornPulse8,              commotionSize = 0, name = "荊棘"}
+  CActions.static.data["sporePulse8"]                   = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.sporePulse8,              commotionSize = 0, name = "孢子"}
+  CActions.static.data["rotThornPulse8"]                = {                    globalCooldown = 0,   energyCost = 0, cooldown = 24,    timeCost = 24,  timeBlocked = 0,     func = CActions.rotThornPulse8,           commotionSize = 0, name = "腐敗荊棘"}
   CActions.static.data["bloodstoneExplode"]             = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.bloodstoneExplode,         commotionSize = 0}
   CActions.static.data["rotActorPosition"]              = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.rotLocation,               commotionSize = 0}
   CActions.static.data["amberActorPosition"]            = {                    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.amberLocation,             commotionSize = 0}
@@ -94,9 +94,9 @@ function CActions.populate()
   CActions.static.data["selfDestructDamage"]            = {                    globalCooldown = 0,    energyCost = 0, cooldown = 0,    timeCost = 0,   timeBlocked = 0,    func = CActions.selfDestructDamage,        commotionSize = 0}
   CActions.static.data["dollSelfDestructDamage"]        = {                    globalCooldown = 0,    energyCost = 0, cooldown = 0,    timeCost = 0,   timeBlocked = 0,    func = CActions.dollSelfDestructDamage,        commotionSize = 0}
   CActions.static.data["selfDestructFlameCross"]        = {                    globalCooldown = 0,    energyCost = 0, cooldown = 0,    timeCost = 0,   timeBlocked = 0,    func = CActions.selfDestructFlameCross,    commotionSize = 0}
-  CActions.static.data["flameCross"]                    = {                    globalCooldown = 0,    energyCost = 90, cooldown = 300,    timeCost = 24,   timeBlocked = 0,    func = CActions.flameCross,                commotionSize = 0, name = "Flame Cross"}
-  CActions.static.data["spikeCross"]                    = {                    globalCooldown = 0,    energyCost = 10, cooldown = 50,    timeCost = 24,   timeBlocked = 0,    func = CActions.spikeCross,                commotionSize = 0, name = "Spike Cross"}
-  CActions.static.data["amberTarget"]                   = {                    globalCooldown = 0,    energyCost = 90, cooldown = 300,    timeCost = 24,   timeBlocked = 0,    func = CActions.amberTarget,                commotionSize = 0, name = "Create Amber"}
+  CActions.static.data["flameCross"]                    = {                    globalCooldown = 0,    energyCost = 90, cooldown = 300,    timeCost = 24,   timeBlocked = 0,    func = CActions.flameCross,                commotionSize = 0, name = "火焰十字"}
+  CActions.static.data["spikeCross"]                    = {                    globalCooldown = 0,    energyCost = 10, cooldown = 50,    timeCost = 24,   timeBlocked = 0,    func = CActions.spikeCross,                commotionSize = 0, name = "尖刺十字"}
+  CActions.static.data["amberTarget"]                   = {                    globalCooldown = 0,    energyCost = 90, cooldown = 300,    timeCost = 24,   timeBlocked = 0,    func = CActions.amberTarget,                commotionSize = 0, name = "凝聚琥珀"}
 
   CActions.static.data["createRotlingBomb"]             = {                    globalCooldown = 0,    energyCost = 0, cooldown = 0,    timeCost = 12,  timeBlocked = 0,    func = CActions.createRotlingBomb,         commotionSize = 0}
   CActions.static.data["wormPodBurst"]                  = {                                           energyCost = 90, cooldown = 0,    timeCost = 0,   timeBlocked = 0,    func = CActions.wormPodBurst,             commotionSize = 3}
@@ -106,17 +106,17 @@ function CActions.populate()
   CActions.static.data["resurrectDeadUnderfoot"]        = {                                           energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.resurrectDeadUnderfoot,   commotionSize = 3}
   CActions.static.data["resurrectDeadUnderfootAndDie"]  = {                                           energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.resurrectDeadUnderfootAndDie,   commotionSize = 3}
   CActions.static.data["resurrectDeadNearbyAndDie"]     = {                                           energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.resurrectDeadNearbyAndDie,      commotionSize = 3}
-  CActions.static.data["scream"]                        = {                                           energyCost = 0, cooldown = 0,     timeCost = 24,   timeBlocked = 0,    func = CActions.scream,                  commotionSize = 3, name = "Scream"}
-  CActions.static.data["stunningRoar"]                  = {                                           energyCost = 0, cooldown = 150,   timeCost = 24,   timeBlocked = 0,    func = CActions.stunningRoar,            commotionSize = 8, name = "Roar"}
-  CActions.static.data["invisibility"]                  = {                                           energyCost = 0, cooldown = 150,   timeCost = 24,   timeBlocked = 0,    func = CActions.invisibility,            commotionSize = 0, name = "Shadow Walk"}
+  CActions.static.data["scream"]                        = {                                           energyCost = 0, cooldown = 0,     timeCost = 24,   timeBlocked = 0,    func = CActions.scream,                  commotionSize = 3, name = "尖嚎"}
+  CActions.static.data["stunningRoar"]                  = {                                           energyCost = 0, cooldown = 150,   timeCost = 24,   timeBlocked = 0,    func = CActions.stunningRoar,            commotionSize = 8, name = "吼叫"}
+  CActions.static.data["invisibility"]                  = {                                           energyCost = 0, cooldown = 150,   timeCost = 24,   timeBlocked = 0,    func = CActions.invisibility,            commotionSize = 0, name = "暗影步行"}
 
   CActions.static.data["transformIntoChicken"]          = {                                           energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.transformIntoChicken,    commotionSize = 3}
   CActions.static.data["stunAllInView"]                 = {                                           energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.stunAllInView,            commotionSize = 3}
   CActions.static.data["consumeFliesAndCreateSpores"]   = {                                           energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.consumeFliesAndCreateSpores, commotionSize = 3}
   CActions.static.data["rebelWithOtherConstructs"]      = {                                           energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.rebelWithOtherConstructs,   commotionSize = 3}
   CActions.static.data["layFlyEggOnCorpseNearby"]       = {                                           energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.layFlyEggOnCorpseNearby,  commotionSize = 3}
-  CActions.static.data["summon_minor_construct"]        = {fine = 50, isViolent = false,              energyCost = 90,cooldown = 12000, timeCost = 36,  timeBlocked = 24,    func = CActions.summonMinorConstruct,    commotionSize = 3, name = "Activate Minor Construct"}
-  CActions.static.data["meleeWeapon"]                   = {fine = 20, isViolent = true,    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.meleeWeapon,             commotionSize = 0, factionStandingAlteration = -0.05, name = "Hit"}
+  CActions.static.data["summon_minor_construct"]        = {fine = 50, isViolent = false,              energyCost = 90,cooldown = 12000, timeCost = 36,  timeBlocked = 24,    func = CActions.summonMinorConstruct,    commotionSize = 3, name = "啟動次級構裝體"}
+  CActions.static.data["meleeWeapon"]                   = {fine = 20, isViolent = true,    globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.meleeWeapon,             commotionSize = 0, factionStandingAlteration = -0.05, name = "擊中"}
   CActions.static.data["rangedWeapon"]                  = {fine = 0, isViolent = false,   globalCooldown = 0,   energyCost = 0, cooldown = 0,    timeCost = 12,  timeBlocked = 0,     func = CActions.rangedWeapon,             commotionSize = 3, targetingType = "location",  noPrediction = true,   showArc = true, showLine = true,  distance = 4, radius = 1, isBlockedByWalls = true, chooseNearbyUnoccupiedSpace = true, canUseInOverworld = false, factionStandingAlteration = -0.05, focusCameraFraction = 0.5}
   CActions.static.data["throw"]                         = {fine = 0, isViolent = false,   globalCooldown = 0,   energyCost = 0, cooldown = 100,   timeCost = 12, timeBlocked = 12,     func = CActions.throw,                   commotionSize = 2, targetingType = "location",  noPrediction = true,   showArc = true, showLine = true,  distance = 3, radius = 2, isBlockedByWalls = true, playerDoesNotBlockTarget = true, canUseInOverworld = false, factionStandingAlteration = -0.05, focusCameraFraction = 0 }
   CActions.static.data["burnLocation"]                  = {anyFloorTile = true, fine = 20, isViolent = true,   globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.burnLocation,             commotionSize = 0, targetingType = "location",  noPrediction = false,  showArc = false, showLine = false, distance = 4,              isBlockedByWalls = true}
@@ -124,123 +124,123 @@ function CActions.populate()
   CActions.static.data["burnTarget"]                    = {anyFloorTile = true, fine = 20, isViolent = true,   globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 0,   timeBlocked = 0,    func = CActions.burnTarget,               commotionSize = 0, targetingType = "location",  noPrediction = false,  showArc = false, showLine = false, distance = 4,              isBlockedByWalls = true}
   CActions.static.data["wandMissileEffect"]             = {anyFloorTile = true, fine = 20, isViolent = true,   globalCooldown = 0,   energyCost = 0, cooldown = 12,    timeCost = 12,  timeBlocked = 0,     func = CActions.wandMissileEffect,       commotionSize = 0, targetingType = "location",  noPrediction = true,  showArc = true,   showLine = true,  distance = 4, radius = 1, isBlockedByWalls = true}
   CActions.static.data["wandDirectEffect"]              = {anyFloorTile = true, fine = 20, isViolent = true,   globalCooldown = 0,   energyCost = 0, cooldown = 12,    timeCost = 12,  timeBlocked = 0,     func = CActions.wandDirectEffect,        commotionSize = 0, targetingType = "location",  noPrediction = false,                                       distance = 4,              isBlockedByWalls = true, radius = 1, playerDoesNotBlockTarget = true}
-  CActions.static.data["localTeleport"]                 = {                    globalCooldown = 0,   energyCost = 0, cooldown = 48,     timeCost = 12,  timeBlocked = 0,    func = CActions.localTeleport,            commotionSize = 0,                                                                                         distance = 5,              isBlockedByWalls = true, name = "Teleport"}
-  CActions.static.data["teleportToEnemy"]               = {                    globalCooldown = 0,   energyCost = 0, cooldown = 48,     timeCost = 24,  timeBlocked = 0,    func = CActions.teleportToEnemy,         commotionSize = 0,                                                                                         distance = 5,              isBlockedByWalls = true, name = "Closer"}
-  CActions.static.data["slimeTeleport"]                 = {                    globalCooldown = 0,   energyCost = 0, cooldown = 100,     timeCost = 24,  timeBlocked = 0,    func = CActions.slimeTeleport,            commotionSize = 0,                                                                                         minDistance = 2, distance = 6,              isBlockedByWalls = false, name = "Ooze"}
+  CActions.static.data["localTeleport"]                 = {                    globalCooldown = 0,   energyCost = 0, cooldown = 48,     timeCost = 12,  timeBlocked = 0,    func = CActions.localTeleport,            commotionSize = 0,                                                                                         distance = 5,              isBlockedByWalls = true, name = "傳送"}
+  CActions.static.data["teleportToEnemy"]               = {                    globalCooldown = 0,   energyCost = 0, cooldown = 48,     timeCost = 24,  timeBlocked = 0,    func = CActions.teleportToEnemy,         commotionSize = 0,                                                                                         distance = 5,              isBlockedByWalls = true, name = "靠近"}
+  CActions.static.data["slimeTeleport"]                 = {                    globalCooldown = 0,   energyCost = 0, cooldown = 100,     timeCost = 24,  timeBlocked = 0,    func = CActions.slimeTeleport,            commotionSize = 0,                                                                                         minDistance = 2, distance = 6,              isBlockedByWalls = false, name = "軟泥"}
 
   CActions.static.data["doorBash"]                      = {                     globalCooldown = 0,  energyCost = 0, cooldown = 12,    timeCost = 12,  timeBlocked = 0,     func = CActions.doorBash,                 commotionSize = 10,  showGeometric = true}
 
-  CActions.static.data["wandPush"]                      = { isViolent = true,   fine = 50,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandPush,                commotionSize = 1, targetingType = "direction",                                                            distance = 5,              isBlockedByWalls = true, name = "Force", passThroughWater = true}
-  CActions.static.data["pushCardinals"]                 = { isViolent = true,   fine = 0,           globalCooldown = 0,   energyCost = 0, cooldown = 12,    timeCost = 12,  timeBlocked = 0,    func = CActions.pushCardinals,            commotionSize = 1,                                                            distance = 5,              isBlockedByWalls = true, name = "Force"}
+  CActions.static.data["wandPush"]                      = { isViolent = true,   fine = 50,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandPush,                commotionSize = 1, targetingType = "direction",                                                            distance = 5,              isBlockedByWalls = true, name = "力場", passThroughWater = true}
+  CActions.static.data["pushCardinals"]                 = { isViolent = true,   fine = 0,           globalCooldown = 0,   energyCost = 0, cooldown = 12,    timeCost = 12,  timeBlocked = 0,    func = CActions.pushCardinals,            commotionSize = 1,                                                            distance = 5,              isBlockedByWalls = true, name = "力場"}
 
-  CActions.static.data["wandTeleport"]                  = {anyFloorTile = true, isViolent = false,  fine = 50,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandTeleport,            commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true, playerDoesNotBlockTarget = true, name = "Teleport"}
-  CActions.static.data["wandSwap"]                      = {isViolent = false,  fine = 50,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandSwap,                commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true, name = "Swap"}
-  CActions.static.data["wandPuppet"]                    = {anyFloorTile = true,  isViolent = false,  fine = 100,         globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandPuppet,              commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true, name = "Puppet"}
-  CActions.static.data["wandNegate"]                    = {anyFloorTile = true,  isViolent = false,  fine = 100,         globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandNegate,              commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true,playerDoesNotBlockTarget = true, name = "Negate"}
-  CActions.static.data["wandHeal"]                      = {anyFloorTile = true,  isViolent = false,  fine = 0,         globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandHeal,                 commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true,playerDoesNotBlockTarget = true, name = "Heal"}
-  CActions.static.data["wandUnlock"]                    = { isViolent = false,  fine = 100,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandUnlock,              commotionSize = 1, targetingType = "location",  noPrediction = true,                                       distance = 5,              isBlockedByWalls = true, name = "Unlock"}
-  CActions.static.data["wandCleanseMonolith"]           = {                                         globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandCleanseMonolith,     commotionSize = 1, targetingType = "location",  noPrediction = true,                                       distance = 5,              isBlockedByWalls = true, name = "Unlock Monolith"}
-  CActions.static.data["wandUntrap"]                    = {anyFloorTile = true,                       globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandUntrap,              commotionSize = 1, targetingType = "location",  noPrediction = false,                                       distance = 5,             isBlockedByWalls = true, name = "Untrap"}
-  CActions.static.data["wandWeb"]                       = {anyFloorTile = true,  isViolent = false,  fine = 50,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandWeb,                 commotionSize = 1, targetingType = "location",  noPrediction = false,                                       distance = 5,              isBlockedByWalls = true, name = "Web"}
-  CActions.static.data["web"]                           = { isViolent = false,  fine = 50,          globalCooldown = 0,   energyCost = 25, cooldown = 100,  timeCost = 12,  timeBlocked = 12,    func = CActions.web,                     commotionSize = 1, targetingType = "target",    noPrediction = true,                                       distance = 5,              isBlockedByWalls = true, name = "Web"}
-  CActions.static.data["playerCannon"]                  = {                     globalCooldown = 0,   energyCost = 0, cooldown = 1000,   timeCost = 1,  timeBlocked = 12,    func = CActions.playerCannon,            commotionSize = 4, targetingType = "direction", noPrediction = true,                                      distance = 4,               isBlockedByWalls = true, canUseInOverworld = true, name = "Cannon"}
-  CActions.static.data["cannon"]                        = {                     globalCooldown = 0,   energyCost = 0, cooldown = 1000,   timeCost = 24,  timeBlocked = 0,    func = CActions.cannon,                  commotionSize = 4, targetingType = "direction",noPrediction = true,                                       distance = 4,               isBlockedByWalls = true, canUseInOverworld = true, name = "Cannon"}
-  CActions.static.data["pickLock"]                      = { isViolent = false,  fine = 100,         globalCooldown = 0,   energyCost = 0, cooldown = 0,      timeCost = 12,  timeBlocked = 12,    func = CActions.pickLock,               commotionSize = 1, targetingType = "direction", noPrediction = true,                                      distance = 1,              isBlockedByWalls = true, passThroughLockedDoors = true, name = "Pick Lock"}
-  CActions.static.data["catchFish"]                      = { isViolent = false,  fine = 0,         globalCooldown = 0,   energyCost = 0, cooldown = 0,      timeCost = 12,  timeBlocked = 12,    func = CActions.catchFish,               commotionSize = 1, targetingType = "direction", noPrediction = true, passThroughWater = true, passThroughCreatures = true,                                    distance = 1,              isBlockedByWalls = true, passThroughLockedDoors = false, name = "Catch Fish"}
+  CActions.static.data["wandTeleport"]                  = {anyFloorTile = true, isViolent = false,  fine = 50,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandTeleport,            commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true, playerDoesNotBlockTarget = true, name = "傳送"}
+  CActions.static.data["wandSwap"]                      = {isViolent = false,  fine = 50,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandSwap,                commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true, name = "交換"}
+  CActions.static.data["wandPuppet"]                    = {anyFloorTile = true,  isViolent = false,  fine = 100,         globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandPuppet,              commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true, name = "傀儡"}
+  CActions.static.data["wandNegate"]                    = {anyFloorTile = true,  isViolent = false,  fine = 100,         globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandNegate,              commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true,playerDoesNotBlockTarget = true, name = "無效"}
+  CActions.static.data["wandHeal"]                      = {anyFloorTile = true,  isViolent = false,  fine = 0,         globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandHeal,                 commotionSize = 1, targetingType = "location",                                                             distance = 5,              isBlockedByWalls = true,playerDoesNotBlockTarget = true, name = "治療"}
+  CActions.static.data["wandUnlock"]                    = { isViolent = false,  fine = 100,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandUnlock,              commotionSize = 1, targetingType = "location",  noPrediction = true,                                       distance = 5,              isBlockedByWalls = true, name = "開鎖"}
+  CActions.static.data["wandCleanseMonolith"]           = {                                         globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandCleanseMonolith,     commotionSize = 1, targetingType = "location",  noPrediction = true,                                       distance = 5,              isBlockedByWalls = true, name = "解鎖巨石碑"}
+  CActions.static.data["wandUntrap"]                    = {anyFloorTile = true,                       globalCooldown = 0,  energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandUntrap,              commotionSize = 1, targetingType = "location",  noPrediction = false,                                       distance = 5,             isBlockedByWalls = true, name = "拆除陷阱"}
+  CActions.static.data["wandWeb"]                       = {anyFloorTile = true,  isViolent = false,  fine = 50,          globalCooldown = 0,   energyCost = 0, cooldown = 0,     timeCost = 12,  timeBlocked = 12,    func = CActions.wandWeb,                 commotionSize = 1, targetingType = "location",  noPrediction = false,                                       distance = 5,              isBlockedByWalls = true, name = "蛛網"}
+  CActions.static.data["web"]                           = { isViolent = false,  fine = 50,          globalCooldown = 0,   energyCost = 25, cooldown = 100,  timeCost = 12,  timeBlocked = 12,    func = CActions.web,                     commotionSize = 1, targetingType = "target",    noPrediction = true,                                       distance = 5,              isBlockedByWalls = true, name = "蛛網"}
+  CActions.static.data["playerCannon"]                  = {                     globalCooldown = 0,   energyCost = 0, cooldown = 1000,   timeCost = 1,  timeBlocked = 12,    func = CActions.playerCannon,            commotionSize = 4, targetingType = "direction", noPrediction = true,                                      distance = 4,               isBlockedByWalls = true, canUseInOverworld = true, name = "火砲"}
+  CActions.static.data["cannon"]                        = {                     globalCooldown = 0,   energyCost = 0, cooldown = 1000,   timeCost = 24,  timeBlocked = 0,    func = CActions.cannon,                  commotionSize = 4, targetingType = "direction",noPrediction = true,                                       distance = 4,               isBlockedByWalls = true, canUseInOverworld = true, name = "火砲"}
+  CActions.static.data["pickLock"]                      = { isViolent = false,  fine = 100,         globalCooldown = 0,   energyCost = 0, cooldown = 0,      timeCost = 12,  timeBlocked = 12,    func = CActions.pickLock,               commotionSize = 1, targetingType = "direction", noPrediction = true,                                      distance = 1,              isBlockedByWalls = true, passThroughLockedDoors = true, name = "解鎖"}
+  CActions.static.data["catchFish"]                      = { isViolent = false,  fine = 0,         globalCooldown = 0,   energyCost = 0, cooldown = 0,      timeCost = 12,  timeBlocked = 12,    func = CActions.catchFish,               commotionSize = 1, targetingType = "direction", noPrediction = true, passThroughWater = true, passThroughCreatures = true,                                    distance = 1,              isBlockedByWalls = true, passThroughLockedDoors = false, name = "捕魚"}
 
   -- Some enemy support abilities
-  CActions.static.data["negate"]                        = {isViolent = false,   fine = 50,                                 energyCost = 60,  cooldown = 100,  timeCost = 12, timeBlocked = 12,     func = CActions.negate,                 commotionSize = 0, targetingType = "target",                                                                                          isBlockedByWalls = true, canUseInOverworld = false, name = "Excommunicate"}
-  CActions.static.data["healNeighbour"]                 = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.healTarget,             commotionSize = 0, targetingType = "direction",                                                           distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false, name = "Vivication"}
-  CActions.static.data["majorHealNeighbour"]            = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.majorHealTarget,        commotionSize = 0, targetingType = "direction",                                                           distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false,  name = "Great Vivification"}
-  CActions.static.data["cureNeighbour"]                 = {isCure   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.cureTarget,             commotionSize = 0, targetingType = "direction",                                                           distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false, name = "Purification"}
-  CActions.static.data["healArea"]                      = {anyFloorTile = true, isHeal   = true,      energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.healLocation,           commotionSize = 0, targetingType = "location",                                                            distance = 7, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "Vivify Area"}
-  CActions.static.data["enrageAlly"]                    = {                                           energyCost = 100, cooldown = 1000,  timeCost = 24, timeBlocked = 24,     func = CActions.enrageAlly,         commotionSize = 4,     canUseInOverworld = false,  name = "Enrage Ally"}
-  CActions.static.data["healNearbyMachines"]            = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.healNearbyMachines,     commotionSize = 0, targetingType = "location",                                                            distance = 7, radius = 3, isBlockedByWalls = true, canUseInOverworld = false,  name = "Repair"}
-  CActions.static.data["sackGoblinHealAllAround"]       = {isHeal   = true,                           energyCost = 0, cooldown = 0,   timeCost = 0, timeBlocked = 12,     func = CActions.sackGoblinHealAllAround,          commotionSize = 6, targetingType = "location",                                                            distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false,  name = "Great Vivification"}
+  CActions.static.data["negate"]                        = {isViolent = false,   fine = 50,                                 energyCost = 60,  cooldown = 100,  timeCost = 12, timeBlocked = 12,     func = CActions.negate,                 commotionSize = 0, targetingType = "target",                                                                                          isBlockedByWalls = true, canUseInOverworld = false, name = "逐出教門"}
+  CActions.static.data["healNeighbour"]                 = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.healTarget,             commotionSize = 0, targetingType = "direction",                                                           distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false, name = "活化"}
+  CActions.static.data["majorHealNeighbour"]            = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.majorHealTarget,        commotionSize = 0, targetingType = "direction",                                                           distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false,  name = "極效活化"}
+  CActions.static.data["cureNeighbour"]                 = {isCure   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.cureTarget,             commotionSize = 0, targetingType = "direction",                                                           distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false, name = "淨化"}
+  CActions.static.data["healArea"]                      = {anyFloorTile = true, isHeal   = true,      energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.healLocation,           commotionSize = 0, targetingType = "location",                                                            distance = 7, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "活化區域"}
+  CActions.static.data["enrageAlly"]                    = {                                           energyCost = 100, cooldown = 1000,  timeCost = 24, timeBlocked = 24,     func = CActions.enrageAlly,         commotionSize = 4,     canUseInOverworld = false,  name = "激怒盟友"}
+  CActions.static.data["healNearbyMachines"]            = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.healNearbyMachines,     commotionSize = 0, targetingType = "location",                                                            distance = 7, radius = 3, isBlockedByWalls = true, canUseInOverworld = false,  name = "修理"}
+  CActions.static.data["sackGoblinHealAllAround"]       = {isHeal   = true,                           energyCost = 0, cooldown = 0,   timeCost = 0, timeBlocked = 12,     func = CActions.sackGoblinHealAllAround,          commotionSize = 6, targetingType = "location",                                                            distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false,  name = "極效活化"}
 
-  CActions.static.data["cureArea"]                      = {anyFloorTile = true, isCure   = true,      energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.cureLocation,           commotionSize = 0, targetingType = "location",                                                            distance = 7, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "Purify Area"}
+  CActions.static.data["cureArea"]                      = {anyFloorTile = true, isCure   = true,      energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.cureLocation,           commotionSize = 0, targetingType = "location",                                                            distance = 7, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "淨化區域"}
   -- One for Spores who heal from mushroom contact
-  CActions.static.data["rotArea"]                       = {anyFloorTile = true, isHeal   = true,      energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.rotArea,                 commotionSize = 0, targetingType = "location",                                                            distance = 7, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "Rot Area"}
-  CActions.static.data["boneArea"]                      = {anyFloorTile = true, isHeal   = false,     energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.boneArea ,               commotionSize = 0,                                                                  distance = 7, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "Create Bones"}
+  CActions.static.data["rotArea"]                       = {anyFloorTile = true, isHeal   = true,      energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.rotArea,                 commotionSize = 0, targetingType = "location",                                                            distance = 7, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "腐敗區域"}
+  CActions.static.data["boneArea"]                      = {anyFloorTile = true, isHeal   = false,     energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.boneArea ,               commotionSize = 0,                                                                  distance = 7, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "生成骸骨"}
 
-  CActions.static.data["poisonArea"]                    = {anyFloorTile = true,                       energyCost = 5, cooldown = 48,   timeCost = 24, timeBlocked = 12,     func = CActions.poisonArea ,               commotionSize = 0, targetingType = "location",                                                            distance = 1, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "Poison Area"}
-  CActions.static.data["enemyThrowPotion"]              = {                                           energyCost = 5, cooldown = 100,   timeCost = 24, timeBlocked = 12,      func = CActions.enemyThrowPotion,        commotionSize = 2, targetingType = "target",  minDistance = 2, distance = 6, radius = 2, isBlockedByWalls = true, playerDoesNotBlockTarget = true, canUseInOverworld = false, name = "Throw"  }
-  CActions.static.data["dropSpike"]                     = {anyFloorTile = true,                       energyCost = 5, cooldown = 200,   timeCost = 24, timeBlocked = 12,     func = CActions.dropSpike ,               commotionSize = 0,                                                            distance = 1, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "Spike"}
+  CActions.static.data["poisonArea"]                    = {anyFloorTile = true,                       energyCost = 5, cooldown = 48,   timeCost = 24, timeBlocked = 12,     func = CActions.poisonArea ,               commotionSize = 0, targetingType = "location",                                                            distance = 1, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "劇毒區域"}
+  CActions.static.data["enemyThrowPotion"]              = {                                           energyCost = 5, cooldown = 100,   timeCost = 24, timeBlocked = 12,      func = CActions.enemyThrowPotion,        commotionSize = 2, targetingType = "target",  minDistance = 2, distance = 6, radius = 2, isBlockedByWalls = true, playerDoesNotBlockTarget = true, canUseInOverworld = false, name = "投擲"  }
+  CActions.static.data["dropSpike"]                     = {anyFloorTile = true,                       energyCost = 5, cooldown = 200,   timeCost = 24, timeBlocked = 12,     func = CActions.dropSpike ,               commotionSize = 0,                                                            distance = 1, radius = 1, isBlockedByWalls = true, canUseInOverworld = false,  name = "尖刺"}
 
-  CActions.static.data["healSelf"]                      = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.healSelf,               commotionSize = 0,                                                                                                                     isBlockedByWalls = true, canUseInOverworld = false, name = "Vivify"}
-  CActions.static.data["majorHealSelf"]                 = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.majorHealSelf,          commotionSize = 0,                                                                                                                     isBlockedByWalls = true, canUseInOverworld = false, name = "Great Vivification"}
-  CActions.static.data["cureSelf"]                      = {isCure   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.cureSelf,               commotionSize = 0,                                                                                                                     isBlockedByWalls = true, canUseInOverworld = false, name = "Purification"}
+  CActions.static.data["healSelf"]                      = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.healSelf,               commotionSize = 0,                                                                                                                     isBlockedByWalls = true, canUseInOverworld = false, name = "活化"}
+  CActions.static.data["majorHealSelf"]                 = {isHeal   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.majorHealSelf,          commotionSize = 0,                                                                                                                     isBlockedByWalls = true, canUseInOverworld = false, name = "極效活化"}
+  CActions.static.data["cureSelf"]                      = {isCure   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.cureSelf,               commotionSize = 0,                                                                                                                     isBlockedByWalls = true, canUseInOverworld = false, name = "淨化"}
   CActions.static.data["cureAilment"]                   = {isCure   = true,                           energyCost = 5, cooldown = 1000,   timeCost = 24, timeBlocked = 12,     func = CActions.cureAilment,            commotionSize = 0,                                                                                                                     isBlockedByWalls = true, canUseInOverworld = false, name = ""}
-  CActions.static.data["addShieldLink"]                 = {isBuffOther = true,                        energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,     func = CActions.addShieldLink,            commotionSize = 0,  targetingType = "target",                                                               distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false, name = "Protection"}
-  CActions.static.data["addMachineShieldLink"]          = {isBuffOther = true,                        energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,     func = CActions.addMachineShieldLink,     commotionSize = 0,  targetingType = "target",                                                               distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false, name = "Barrier"}
+  CActions.static.data["addShieldLink"]                 = {isBuffOther = true,                        energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,     func = CActions.addShieldLink,            commotionSize = 0,  targetingType = "target",                                                               distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false, name = "護佑"}
+  CActions.static.data["addMachineShieldLink"]          = {isBuffOther = true,                        energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,     func = CActions.addMachineShieldLink,     commotionSize = 0,  targetingType = "target",                                                               distance = 4, radius = 0, isBlockedByWalls = true, canUseInOverworld = false, name = "結界"}
 
-  CActions.static.data["irritate"]                      = {                                           energyCost = 0, cooldown = 96,   timeCost = 24, timeBlocked = 12,     func = CActions.irritate,                commotionSize = 5,                                                                                                                                                                            name = "Irritate",  showGeometric = true}
+  CActions.static.data["irritate"]                      = {                                           energyCost = 0, cooldown = 96,   timeCost = 24, timeBlocked = 12,     func = CActions.irritate,                commotionSize = 5,                                                                                                                                                                            name = "激怒",  showGeometric = true}
 
-  CActions.static.data["summonBlades"]                  = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonBlades,          commotionSize = 4, name    = "Summon Blades"}
-  CActions.static.data["summonBlindwolves"]             = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonBlindwolves,     commotionSize = 4, name    = "Summon Blindwolves"}
-  CActions.static.data["summonSkull"]                   = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonSkull,           commotionSize = 4, name    = "Summon Skull"}
-  CActions.static.data["summonBeetles"]                 = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonBeetles,          commotionSize = 4, name  = "Summon Beetles"}
-  CActions.static.data["summonHornets"]                 = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonHornets,          commotionSize = 4, name  = "Summon Hornets"}
-  CActions.static.data["summonConstructs"]              = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonConstructs,          commotionSize = 4, name = "Construct"}
-  CActions.static.data["summonCorpselight"]             = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.summonCorpselight,      commotionSize = 4, name = "Summon Corpselight"}
-  CActions.static.data["summonBrambles"]                = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.summonBrambles,         commotionSize = 4, name = "Overgrowth"}
-  CActions.static.data["summonBrambles2"]               = {                                           energyCost = 100, cooldown = 200, timeCost = 24, timeBlocked = 24,     func = CActions.summonBrambles2,         commotionSize = 4, name = "Great Overgrowth"}
-  CActions.static.data["summonPirates"]                = {                                            energyCost = 100, cooldown = 300, timeCost = 24, timeBlocked = 24,     func = CActions.summonPirates,           commotionSize = 4, name = "Call for Cronies"}
+  CActions.static.data["summonBlades"]                  = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonBlades,          commotionSize = 4, name = "召喚刀刃"}
+  CActions.static.data["summonBlindwolves"]             = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonBlindwolves,     commotionSize = 4, name = "召喚盲狼"}
+  CActions.static.data["summonSkull"]                   = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonSkull,           commotionSize = 4, name = "召喚骷髏"}
+  CActions.static.data["summonBeetles"]                 = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonBeetles,          commotionSize = 4, name = "召喚甲蟲"}
+  CActions.static.data["summonHornets"]                 = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonHornets,          commotionSize = 4, name = "召喚黃蜂"}
+  CActions.static.data["summonConstructs"]              = {isViolent = false,                         energyCost = 100, cooldown = 200,  timeCost = 12, timeBlocked = 24,     func = CActions.summonConstructs,          commotionSize = 4, name = "構裝體"}
+  CActions.static.data["summonCorpselight"]             = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.summonCorpselight,      commotionSize = 4, name = "召喚屍光"}
+  CActions.static.data["summonBrambles"]                = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.summonBrambles,         commotionSize = 4, name = "過度生長"}
+  CActions.static.data["summonBrambles2"]               = {                                           energyCost = 100, cooldown = 200, timeCost = 24, timeBlocked = 24,     func = CActions.summonBrambles2,         commotionSize = 4, name = "極盛過度生長"}
+  CActions.static.data["summonPirates"]                = {                                            energyCost = 100, cooldown = 300, timeCost = 24, timeBlocked = 24,     func = CActions.summonPirates,           commotionSize = 4, name = "召集黨羽"}
   CActions.static.data["anvilBomb"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.anvilBomb,               commotionSize = 4}
   CActions.static.data["attachBomb"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.attachBomb,             commotionSize = 4}
 
-  CActions.static.data["fireBomb"]                      = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.fireBomb,               commotionSize = 4, name = "Firebomb"}
-  CActions.static.data["rotBomb"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.rotBomb,                commotionSize = 4, name = "Rotbomb"}
-  CActions.static.data["blindBomb"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.blindBomb,              commotionSize = 4, name = "Blindbomb"}
-  CActions.static.data["fireCross"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.fireCross,               commotionSize = 4, name = "Firecross"}
-  CActions.static.data["rotCross"]                      = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.rotCross,                commotionSize = 4, name = "Rotcross"}
-  CActions.static.data["blindCross"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.blindCross,              commotionSize = 4, name = "Blindcross"}
+  CActions.static.data["fireBomb"]                      = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.fireBomb,               commotionSize = 4, name = "火焰炸彈"}
+  CActions.static.data["rotBomb"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.rotBomb,                commotionSize = 4, name = "腐敗炸彈"}
+  CActions.static.data["blindBomb"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.blindBomb,              commotionSize = 4, name = "致盲炸彈"}
+  CActions.static.data["fireCross"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.fireCross,               commotionSize = 4, name = "火焰十字"}
+  CActions.static.data["rotCross"]                      = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.rotCross,                commotionSize = 4, name = "腐敗十字"}
+  CActions.static.data["blindCross"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.blindCross,              commotionSize = 4, name = "致盲十字"}
 
-  CActions.static.data["flameGaze"]                      = {                                          energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.flameGaze,                 commotionSize = 4, name = "Firegaze"}
-  CActions.static.data["rotGaze"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.rotGaze,                  commotionSize = 4, name = "Rotgaze"}
-  CActions.static.data["blindGaze"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.blindGaze,                commotionSize = 4, name = "Blindgaze"}
-  CActions.static.data["madGaze"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.madGaze,                  commotionSize = 4, name = "Ambergaze"}
-  CActions.static.data["torporGaze"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.torporGaze,               commotionSize = 4, name = "Torporgaze"}
-  CActions.static.data["grappleLink"]                   = {                                           energyCost = 100, cooldown = 1000, timeCost = 12, timeBlocked = 0,     func = CActions.grappleLink,               commotionSize = 4, name = "Grapple"}
-  CActions.static.data["bleedGaze"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.bleedGaze,                commotionSize = 4, name = "Bleedgaze"}
-  CActions.static.data["stunGaze"]                      = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.stunGaze,                 commotionSize = 4, name = "Stungaze"}
-  CActions.static.data["poisonGaze"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.poisonGaze,               commotionSize = 4, name = "Poisongaze"}
-  CActions.static.data["deathGaze"]                     = {                                           energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.deathGaze,                commotionSize = 4, name = "Deathgaze"}
-  CActions.static.data["drainGaze"]                     = {                                           energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,      func = CActions.drainGaze,                commotionSize = 0, name = "Draingaze"}
-  CActions.static.data["negateGaze"]                    = {                                           energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,      func = CActions.negateGaze,               commotionSize = 0, name = "Negategaze"}
-  CActions.static.data["unblockedFlameGaze"]            = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedFlameGaze,                commotionSize = 4, name = "Firelink"}
-  CActions.static.data["unblockedRotGaze"]              = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedRotGaze,                  commotionSize = 4, name = "Rotlink"}
-  CActions.static.data["unblockedBlindGaze"]            = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedBlindGaze,                commotionSize = 4, name = "Blindlink"}
-  CActions.static.data["unblockedMadGaze"]              = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedMadGaze,                  commotionSize = 4, name = "Amberlink"}
-  CActions.static.data["unblockedTorporGaze"]           = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedTorporGaze,               commotionSize = 4, name = "Torporlink"}
-  CActions.static.data["unblockedBleedGaze"]            = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedBleedGaze,                commotionSize = 4, name = "Bleedlink"}
-  CActions.static.data["unblockedStunGaze"]             = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedStunGaze,                 commotionSize = 4, name = "Stunlink"}
-  CActions.static.data["unblockedPoisonGaze"]           = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedPoisonGaze,               commotionSize = 4, name = "Poisonlink"}
-  CActions.static.data["unblockedDeathGaze"]            = {                                           energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedDeathGaze,                commotionSize = 4, name = "Deathlink"}
-  CActions.static.data["unblockedDrainGaze"]            = {                                           energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,     func = CActions.unblockedDrainGaze,                 commotionSize = 0, name = "Drainlink"}
-  CActions.static.data["unblockedNegateGaze"]           = {                                           energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,     func = CActions.unblockedNegateGaze,                commotionSize = 0, name = "Negatelink"}
+  CActions.static.data["flameGaze"]                      = {                                          energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.flameGaze,                 commotionSize = 4, name = "火焰凝視"}
+  CActions.static.data["rotGaze"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.rotGaze,                  commotionSize = 4, name = "腐敗凝視"}
+  CActions.static.data["blindGaze"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.blindGaze,                commotionSize = 4, name = "致盲凝視"}
+  CActions.static.data["madGaze"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.madGaze,                  commotionSize = 4, name = "琥珀凝視"}
+  CActions.static.data["torporGaze"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.torporGaze,               commotionSize = 4, name = "遲緩凝視"}
+  CActions.static.data["grappleLink"]                   = {                                           energyCost = 100, cooldown = 1000, timeCost = 12, timeBlocked = 0,     func = CActions.grappleLink,               commotionSize = 4, name = "束縛"}
+  CActions.static.data["bleedGaze"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.bleedGaze,                commotionSize = 4, name = "流血凝視"}
+  CActions.static.data["stunGaze"]                      = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.stunGaze,                 commotionSize = 4, name = "暈眩凝視"}
+  CActions.static.data["poisonGaze"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.poisonGaze,               commotionSize = 4, name = "劇毒凝視"}
+  CActions.static.data["deathGaze"]                     = {                                           energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.deathGaze,                commotionSize = 4, name = "死氣凝視"}
+  CActions.static.data["drainGaze"]                     = {                                           energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,      func = CActions.drainGaze,                commotionSize = 0, name = "汲取凝視"}
+  CActions.static.data["negateGaze"]                    = {                                           energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,      func = CActions.negateGaze,               commotionSize = 0, name = "無效凝視"}
+  CActions.static.data["unblockedFlameGaze"]            = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedFlameGaze,                commotionSize = 4, name = "火焰鏈"}
+  CActions.static.data["unblockedRotGaze"]              = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedRotGaze,                  commotionSize = 4, name = "腐敗鏈"}
+  CActions.static.data["unblockedBlindGaze"]            = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedBlindGaze,                commotionSize = 4, name = "致盲鏈"}
+  CActions.static.data["unblockedMadGaze"]              = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedMadGaze,                  commotionSize = 4, name = "琥珀鏈"}
+  CActions.static.data["unblockedTorporGaze"]           = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedTorporGaze,               commotionSize = 4, name = "遲緩鏈"}
+  CActions.static.data["unblockedBleedGaze"]            = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedBleedGaze,                commotionSize = 4, name = "流血鏈"}
+  CActions.static.data["unblockedStunGaze"]             = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedStunGaze,                 commotionSize = 4, name = "暈眩鏈"}
+  CActions.static.data["unblockedPoisonGaze"]           = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedPoisonGaze,               commotionSize = 4, name = "劇毒鏈"}
+  CActions.static.data["unblockedDeathGaze"]            = {                                           energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.unblockedDeathGaze,                commotionSize = 4, name = "死氣鏈"}
+  CActions.static.data["unblockedDrainGaze"]            = {                                           energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,     func = CActions.unblockedDrainGaze,                 commotionSize = 0, name = "汲取鏈"}
+  CActions.static.data["unblockedNegateGaze"]           = {                                           energyCost = 5, cooldown = 24,   timeCost = 24, timeBlocked = 12,     func = CActions.unblockedNegateGaze,                commotionSize = 0, name = "無效鏈"}
 
-  CActions.static.data["flameSong"]                      = {                                          energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,    func = CActions.flameSong,                 commotionSize = 4, name = "Firesong"}
-  CActions.static.data["rotSong"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.rotSong,                  commotionSize = 4, name = "Rotsong"}
-  CActions.static.data["blindSong"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.blindSong,                commotionSize = 4, name = "Blindsong"}
-  CActions.static.data["madSong"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.madSong,                  commotionSize = 4, name = "Ambersong"}
-  CActions.static.data["torporSong"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.torporSong,               commotionSize = 4, name = "Torporsong"}
-  CActions.static.data["bleedSong"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.bleedSong,                commotionSize = 4, name = "Bleedsong"}
-  CActions.static.data["stunSong"]                      = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.stunSong,                 commotionSize = 4, name = "Stunsong"}
-  CActions.static.data["poisonSong"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.poisonSong,               commotionSize = 4, name = "Poisonsong"}
-  CActions.static.data["deathSong"]                     = {                                           energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.deathSong,               commotionSize = 4, name = "Deathsong"}
-  CActions.static.data["negateSong"]                    = {                                           energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.negateSong,               commotionSize = 4, name = "Negatesong"}
+  CActions.static.data["flameSong"]                      = {                                          energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,    func = CActions.flameSong,                 commotionSize = 4, name = "火焰之歌"}
+  CActions.static.data["rotSong"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.rotSong,                  commotionSize = 4, name = "腐敗之歌"}
+  CActions.static.data["blindSong"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.blindSong,                commotionSize = 4, name = "致盲之歌"}
+  CActions.static.data["madSong"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.madSong,                  commotionSize = 4, name = "琥珀之歌"}
+  CActions.static.data["torporSong"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.torporSong,               commotionSize = 4, name = "遲緩之歌"}
+  CActions.static.data["bleedSong"]                     = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.bleedSong,                commotionSize = 4, name = "流血之歌"}
+  CActions.static.data["stunSong"]                      = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.stunSong,                 commotionSize = 4, name = "暈眩之歌"}
+  CActions.static.data["poisonSong"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.poisonSong,               commotionSize = 4, name = "劇毒之歌"}
+  CActions.static.data["deathSong"]                     = {                                           energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.deathSong,               commotionSize = 4, name = "死氣之歌"}
+  CActions.static.data["negateSong"]                    = {                                           energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.negateSong,               commotionSize = 4, name = "無效之歌"}
 
-  CActions.static.data["snuffLights"]                    = {                                          energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.snuffLights,               commotionSize = 4, name = "Douse", radius = 4}
+  CActions.static.data["snuffLights"]                    = {                                          energyCost = 100, cooldown = 500, timeCost = 12, timeBlocked = 24,     func = CActions.snuffLights,               commotionSize = 4, name = "熄滅", radius = 4}
 
   CActions.static.data["goAway"]                        = {                                           energyCost = 0,   cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.goAway,                 commotionSize = 0}
   CActions.static.data["comeBack"]                      = {                                           energyCost = 0,   cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.comeBack,               commotionSize = 0}
   CActions.static.data["vanish"]                      = {                                             energyCost = 0,   cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.vanish,               commotionSize = 0}
 
-  CActions.static.data["breed"]                         = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.breed,                  commotionSize = 5,    name        = "Breed",}
-  CActions.static.data["nearbyDollToDandy"]             = {                                           energyCost = 100, cooldown = 24, timeCost = 12, timeBlocked = 24,     func = CActions.nearbyDollToDandy,       commotionSize = 5,    name        = "Transform",}
-  CActions.static.data["summonDoll"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.summonDoll,             commotionSize = 5,    name        = "Dollmaker",}
-  CActions.static.data["diceHit"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.diceHit,               commotionSize = 5,    name        = "Dollmaker",}
+  CActions.static.data["breed"]                         = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.breed,                  commotionSize = 5,    name = "繁殖",}
+  CActions.static.data["nearbyDollToDandy"]             = {                                           energyCost = 100, cooldown = 24, timeCost = 12, timeBlocked = 24,     func = CActions.nearbyDollToDandy,       commotionSize = 5,    name = "變形",}
+  CActions.static.data["summonDoll"]                    = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.summonDoll,             commotionSize = 5,    name = "玩偶師",}
+  CActions.static.data["diceHit"]                       = {                                           energyCost = 100, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.diceHit,               commotionSize = 5,    name = "玩偶師",}
   CActions.static.data["changeDieFace"]                 = {                                           energyCost = 0, cooldown = 0, timeCost = 0, timeBlocked = 0,     func = CActions.changeDieFace,          commotionSize = 0}
   CActions.static.data["mimic"]                         = {                                           energyCost = 0, cooldown = 0, timeCost = 0, timeBlocked = 0,     func = CActions.mimic,          commotionSize = 0}
   CActions.static.data["revealMimic"]                   = {                                           energyCost = 0, cooldown = 0, timeCost = 0, timeBlocked = 0,     func = CActions.revealMimic,          commotionSize = 0}
@@ -257,14 +257,14 @@ function CActions.populate()
   {
     worldMoon = nil,
     energyCost = 0, cooldown = 2000, timeCost = 24, timeBlocked = 24,     func = CActions.telescope,           targetingType = nil, distance = 1, radius = 30, focusCameraFraction = 0.5, canUseInOverworld = true,
-    name        = "Scope",
+    name = "瞄具",
   }
 
   CActions.static.data["switch"] =
   {
     worldMoon = nil, -- Hunting
     energyCost = 0, cooldown = 40, timeCost = 24, timeBlocked = 24,     func = CActions.switch,           targetingType = "direction", distance = 1, radius = 0, focusCameraFraction = 0.5, canUseInOverworld = false,
-    name        = "Exchange",
+    name = "交換",
     description = "基礎戰鬥能力，讓你閃身掠過敵人，與對方交換位置。"
   }
 
@@ -274,8 +274,8 @@ function CActions.populate()
   {
     worldMoon = 3, --  Sanguine
     energyCost = 60, cooldown = 100, timeCost = 12, timeBlocked = 24,     func = CActions.bloodDrain,
-    name        = "Bloodrain",
-    description = "聖母的緋紅祝福降臨於你。你的所有攻擊都會汲取凡俗敵人的鮮血，如同食物般滋養並維持你的生機。"
+    name = "血雨",
+    description = "猩紅之月聖女的緋紅祝福降臨於你。你的所有攻擊都會汲取凡俗敵人的鮮血，如同食物般滋養並維持你的生機。"
   }
 
   CActions.static.data["gash"] =
@@ -283,7 +283,7 @@ function CActions.populate()
     worldMoon = 3, -- Sanguine
     isViolent = true,  fine = 200,
     energyCost = 50, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.gash,          nextAction = nil,  targetingType = "direction",  distance = 1, radius = 1, focusCameraFraction = 0.5, canUseInOverworld = false,
-    name        = "Gash",
+    name = "割傷",
     description = "以特製的隱藏匕首劃傷敵人，立即造成失血狀態。眼力敏銳者偶爾能發現未受污染的鮮血，並將其收集進小瓶中。"
   }
 
@@ -292,7 +292,7 @@ function CActions.populate()
     worldMoon = 3, --  Sanguine
     isViolent = true,  fine = 200,
     energyCost = 60, cooldown = 100, timeCost = 12, timeBlocked = 24,     func = CActions.bloodFeast,  targetingType = "direction",  distance = 1, radius = 3, canUseInOverworld = false,
-    name        = "Feast",
+    name = "盛宴",
     description = "深咬附近敵人的血肉，大口吞飲鮮血以直接治癒你的傷勢。"
   }
 
@@ -301,7 +301,7 @@ function CActions.populate()
     worldMoon = 3, --  Sanguine
     isViolent = true,  fine = 200,
     energyCost = 40, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.tunnelingShot, targetingType = "location", distance = 4, noPrediction = true, showLine = true, radius = 1, isBlockedByWalls = false, focusCameraFraction = 0.5, canUseInOverworld = false,
-    name        = "Drill Shot",
+    name = "鑽孔射擊",
     description = "透過界域之間的裂隙發射遠程武器。無論血肉或岩石都無法阻擋以此方式射出的投射物，且其依然相當致命。"
   }
 
@@ -310,7 +310,7 @@ function CActions.populate()
     worldMoon = 3, --  Sanguine
     isViolent = true,  fine = 200,
     energyCost = 60, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.starShot,
-    name        = "Star Shot",
+    name = "星光射擊",
     description = "朝周圍環形齊射你的遠程武器。注意，每發投射物的威力都是普通射擊的 2 倍！"
   }
 
@@ -319,7 +319,7 @@ function CActions.populate()
     worldMoon = 3, --  Sanguine
     isViolent = true,  fine = 200,
     energyCost = 60, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.curse,
-    name        = "Curse",
+    name = "詛咒",
     description = "縮短所有狀態變化的持續時間，並將其擴散至範圍內的所有生物。"
   }
 
@@ -327,8 +327,8 @@ function CActions.populate()
   {
     worldMoon = 3, --  Sanguine
     energyCost = 0, cooldown = 100, timeCost = 12, timeBlocked = 24,     func = CActions.sacrifice,
-    name        = "Sacrifice",
-    description = "將你一半的生命獻祭給聖母，藉此換取神賜精力。"
+    name = "奉獻",
+    description = "將你一半的生命奉獻給猩紅之月聖女，藉此換取能量。"
   }
 
   CActions.static.data["moonlight"] =
@@ -336,8 +336,8 @@ function CActions.populate()
     worldMoon = 3, --  Sanguine
     isViolent = true,  fine = 200,
     energyCost = 120, cooldown = 12000, timeCost = 12, timeBlocked = 24, func = CActions.moonlight,
-    name        = "Moonlight",
-    description = "喚來一塊猩紅之月的碎片作為你的盟友。碎片會向敵人發射純粹月光箭，最終使其陷入目盲。"
+    name = "月光",
+    description = "喚來一塊猩紅之月的碎片作為你的盟友。碎片會向敵人發射純粹月光箭，最終使其陷入致盲。"
   }
   --------------------------------------------------------------------------------------------------------------
   CActions.static.data["slam"] =
@@ -345,7 +345,7 @@ function CActions.populate()
     worldMoon = 0, -- Hunting
     isViolent = true,  fine = 200,
     energyCost = 40, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.slam,          nextAction = nil,  targetingType = "direction",  distance = 1, radius = 3, focusCameraFraction = 0.5, canUseInOverworld = false, commotionSize = 3,
-    name        = "Slam",
+    name = "猛擊",
     description = "將敵人向後撞飛。若使其撞上堅硬物體，將根據你與目標的力量差距造成傷害。你比敵人越強壯，就能將其擊退得越遠。"
   }
 
@@ -354,7 +354,7 @@ function CActions.populate()
     worldMoon = 0, -- Hunting
     isViolent = true,  fine = 200,
     energyCost = 100, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.battlecharge, canUseInOverworld = false, commotionSize = 8,
-    name        = "Charge",
+    name = "衝鋒",
     description = "發出怒吼並將身體逼至極限，藉此獲得一次額外的移動或攻擊機會。"
  }
 
@@ -363,7 +363,7 @@ function CActions.populate()
     worldMoon = 0, -- Hunting
     isViolent = true,  fine = 200,
     energyCost = 50, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.hurl, targetingType = "location",  noPrediction = true, showArc = true, showLine = true,  distance = 5, radius = 1, isBlockedByWalls = true, chooseNearbyUnoccupiedSpace = true, canUseInOverworld = false, focusCameraFraction = 0.5, commotionSize = 2,
-    name        = "Hurl",
+    name = "投擲",
     description = "朝指定目標擲出你的主武器。手腕輕巧一抖便能確保武器在完成飛行後回到你手中。"
   }
 
@@ -372,7 +372,7 @@ function CActions.populate()
     worldMoon = 0, -- Hunting
     isViolent = true,  fine = 0,
     energyCost = 60, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.shockwave,  targetingType = "location", distance = 4, radius = 3, creatureBlocksTarget = true, playerDoesNotBlockTarget = true, isBlockedByWalls = true, chooseNearbyUnoccupiedSpace = true, focusCameraFraction = 0.5, canUseInOverworld = false, commotionSize = 3,
-    name        = "Shockwave",
+    name = "衝擊波",
     description = "躍向一處空位並在落地時猛擊地面，對緊鄰周圍的敵我雙方造成傷害。"
   }
 
@@ -380,7 +380,7 @@ function CActions.populate()
   {
     worldMoon = 0, -- Hunting
     energyCost = 40, cooldown = 4000, timeCost = 12, timeBlocked = 24,     func = CActions.hallowedGround, targetingType = "location", distance = 4, radius = 3, isBlockedByWalls = true,
-    name        = "Hallow",
+    name = "聖化",
     description = "選定區域內的屍體將被烈焰吞噬，留下聖化之地。站在聖化之地上能確保攻擊永不落空，並賦予所有傷害加成。"
   }
 
@@ -388,8 +388,8 @@ function CActions.populate()
   {
     worldMoon = 0, -- Hunting
     energyCost = 80, cooldown = 4000, timeCost = 12, timeBlocked = 24,     func = CActions.berserk,
-    name        = "Berserk",
-    description = "使自身生命降至瀕死邊緣，但在此期間獲得無敵狀態。此外，若你已獻身於巨林之狼，還會獲得狂熱增益，使近戰傷害乘以 150%。"
+    name = "狂亂",
+    description = "使自身生命降至瀕死邊緣，但在此期間獲得無敵狀態。此外，若你已奉獻於森之巨狼，還會獲得狂亂增益，使近戰傷害乘以 150%。"
   }
 
   CActions.static.data["howl"] =
@@ -397,7 +397,7 @@ function CActions.populate()
     worldMoon = 0, -- Hunting
     isViolent = false,  fine = 0,
     energyCost = 120, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.howl, commotionSize = 5,
-    name        = "Howl",
+    name = "嚎叫",
     description = "仰天長嗥，召喚一頭巨狼的幽靈同族與你並肩作戰。"
   }
 
@@ -412,7 +412,7 @@ function CActions.populate()
     worldMoon = 1, -- Death
     isViolent = true,  fine = 200,
     energyCost = 60, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.pierce, targetingType = "direction", passThroughBreakables = true, distance = 4, radius = 0, focusCameraFraction = 0.5, canUseInOverworld = false, commotionSize = 2,
-    name        = "Pierce",
+    name = "穿刺",
     description = "一記突刺，將一排敵人朝你拉近一格，隨後貫穿每一名敵人。傷害取決於你當前的武器。"
   }
 
@@ -420,7 +420,7 @@ function CActions.populate()
   {
     worldMoon = 1, -- Death
     energyCost = 80, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.luck,
-    name        = "Luck",
+    name = "幸運",
     description = "丑角扭曲了現實，在一段時間內提高你造成暴擊傷害與閃避近戰攻擊的機率。你擁有的任何其他幸運來源都會降低發生意外狀況的機率。"
   }
 
@@ -429,7 +429,7 @@ function CActions.populate()
     worldMoon = 1, -- Death
     isViolent = true,  fine = 200,
     energyCost = 50, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.betrayal, targetingType = "target", isBlockedByWalls = true, focusCameraFraction = 0.5, canUseInOverworld = false,
-    name        = "Compound",
+    name = "複合",
     description = "殘酷地折磨受苦者，在治癒目標所有狀態效果的同時，將每一種狀態轉化為累積傷害。"
   }
 
@@ -438,7 +438,7 @@ function CActions.populate()
     worldMoon = 1, -- Death
     isViolent = true,  fine = 200,
     energyCost = 90, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.doll,
-    name        = "Doll",
+    name = "玩偶",
     description = "在地上放置一個惹人厭的小玩偶，片刻後便會引爆。"
   }
 
@@ -447,7 +447,7 @@ function CActions.populate()
     worldMoon = 1, -- Death
     isViolent = true,  fine = 200,
     energyCost = 50, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.puppet,           targetingType = "target", isBlockedByWalls = true, focusCameraFraction = 0.5, canUseInOverworld = false,
-    name        = "Puppet",
+    name = "傀儡",
     description = "你當前的目標會生硬地模仿你的動作，甚至在同伴擋路時攻擊自己的盟友。\n你的靈巧會延長此效果的持續時間。"
   }
 
@@ -455,7 +455,7 @@ function CActions.populate()
   {
     worldMoon = 1, -- Death
     energyCost = 80, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.gamble, targetingType = "target", isBlockedByWalls = true, focusCameraFraction = 0.5, canUseInOverworld = false,
-    name        = "Gamble",
+    name = "賭博",
     description = "以多種奇特且相當隨機的方式之一影響你當前的目標。除非你已受幸運眷顧或穿戴幸運物品，否則這招娛樂性大於實用性。"
   }
 
@@ -464,7 +464,7 @@ function CActions.populate()
     worldMoon = 1, -- Death
     isViolent = true,  fine = 0,
     energyCost = 120, cooldown = 200, timeCost = 12, timeBlocked = 24,     func = CActions.reaper, commotionSize = 5,
-    name        = "Reaper",
+    name = "死神",
     description = "召喚一個強大的超自然實體，它會不斷索求祭品。你可以同時召喚多個，但若無法滿足它們的嗜血慾望，或迫使它們攻擊其他死神，它們就會反過來攻擊你！"
   }
 
@@ -474,7 +474,7 @@ function CActions.populate()
     worldMoon = 2, -- Dust
     isViolent = true,  fine = 200,
     energyCost = 30, cooldown = 100, timeCost = 12, timeBlocked = 12,     func = CActions.trap, targetingType = "direction", passThroughBreakables = false, isBlockedByWalls = true, distance = 1, radius = 0, focusCameraFraction = 0.5, canUseInOverworld = false, commotionSize = 2,
-    name        = "Trap",
+    name = "陷阱",
     description = "為毫無防備的敵人設下強力的麻痺陷阱。"
   }
 
@@ -482,7 +482,7 @@ function CActions.populate()
   {
     worldMoon = 2, -- Dust
     energyCost = 30, cooldown = 100, timeCost = 12, timeBlocked = 24,     func = CActions.revelation,   canUseInOverworld = false,
-    name        = "Revelation",
+    name = "啟示",
     description = "無視牆壁看清周遭的一切，包括所有陷阱與隱藏門。"
   }
 
@@ -491,7 +491,7 @@ function CActions.populate()
     worldMoon = 2, -- Dust
     isViolent = true,  fine = 200,
     energyCost = 40, cooldown = 100, timeCost = 12, timeBlocked = 24,     func = CActions.lensing,   targetingType = "direction", passThroughBreakables = false, isBlockedByWalls = true, passThroughWater = true, distance = 5, radius = 0, canUseInOverworld = false, commotionSize = 2,
-    name        = "Lensing",
+    name = "透鏡",
     description = "調整護符的焦距，以琥珀災油灼燒敵人。"
   }
 
@@ -500,7 +500,7 @@ function CActions.populate()
     worldMoon = 2, -- Dust
     isViolent = true,  fine = 200,
     energyCost = 60, cooldown = 4000, timeCost = 12, timeBlocked = 24,     func = CActions.bloodstone, anyFloorTile = true, creatureBlocksTarget = true, targetingType = "location", isBlockedByWalls = true, canUseInOverworld = false, distance = 5, radius = 1,
-    name        = "Bloodstone",
+    name = "血石",
     description = "釋放血石。這些紅寶石般的晶體一接觸任何生物或武器便會引爆，飛濺的碎片會使所有被擊中者（包括施法者）陷入流血。"
   }
 
@@ -509,7 +509,7 @@ function CActions.populate()
     worldMoon = 2, -- Dust
     fine = 0, canUseInOverworld = true,
     energyCost = 60, cooldown = 4000, timeCost = 12, timeBlocked = 24, func = CActions.conversion,
-    name        = "Conversion",
+    name = "轉化",
     description = "將所有狀態效果的一部分轉化為生命。"
   }
 
@@ -517,7 +517,7 @@ function CActions.populate()
   {
     worldMoon = 2, -- Dust
     energyCost = 60, cooldown = 100, timeCost = 12, timeBlocked = 24,     func = CActions.escape,   canUseInOverworld = false,
-    name        = "Escape",
+    name = "逃脫",
     description = "傳送回此區域的主入口；若身處荒野，則返回大地圖。"
   }
 
@@ -525,7 +525,7 @@ function CActions.populate()
   {
     worldMoon = 2, -- Death
     energyCost = 100, cooldown = 100, timeCost = 12, timeBlocked = 12, func = CActions.sabotage, targetingType = "direction", isBlockedByWalls = true, passThroughWater = true, passThroughBreakables = false, distance = 1, focusCameraFraction = 0.5, canUseInOverworld = false, passThroughCreatures = true,
-    name        = "Sabotage",
+    name = "破壞",
     description = "改變任何機械敵人的陣營，或摧毀陷阱並將其零件收集為古代廢料。"
   }
   --------------------------------------------------------------------------------------------------------------
@@ -541,7 +541,7 @@ function CActions.populate()
   {
     worldMoon = 4, -- Blind angels
     energyCost = 80, cooldown = 8000, timeCost = 12, timeBlocked = 24, func = CActions.retribution, nextAction = nil, focusCameraFraction = 0.5, canUseInOverworld = false, commotionSize = 1,
-    name        = "Retribution",
+    name = "懲戒",
     description = "格擋所有受到的傷害，並將一定比例的原本傷害反射回攻擊者身上。反射比例隨耐力提升。"
   }
 
@@ -549,15 +549,15 @@ function CActions.populate()
   {
     worldMoon = 4, -- Blind angels
     energyCost = 40, cooldown = 8000, timeCost = 12, timeBlocked = 24,     func = CActions.leapOfFaith, nextAction = nil,  targetingType = "location",  creatureBlocksTarget = true, distance = 7, radius = 1, focusCameraFraction = 0.5, canUseInOverworld = false, commotionSize = 1,
-    name        = "Blind Leap",
-    description = "瞬間移動至你看得見的無人空位，但抵達時會陷入目盲。\n注意：你無法躍向目前無法步行抵達的位置。"
+    name = "盲躍",
+    description = "瞬間移動至你看得見的無人空位，但抵達時會陷入致盲。\n注意：你無法躍向目前無法步行抵達的位置。"
   }
 
     CActions.static.data["life_sight"] =
   {
     worldMoon = 4, -- Blind angels
     energyCost = 30, cooldown = 2000, timeCost = 12, timeBlocked = 24,     func = CActions.lifeSight, canUseInOverworld = true,
-    name        = "Lifesight",
+    name = "生命視界",
     description = "感應視野範圍內所有活物的存在，無視通常會阻擋視線的障礙物。"
   }
 
@@ -565,7 +565,7 @@ function CActions.populate()
   {
     worldMoon = 4, -- Hunting
     energyCost = 60, cooldown = 4000, timeCost = 12, timeBlocked = 24,     func = CActions.consecrate,
-    name        = "Consecrate",
+    name = "祝聖",
     description = "祝聖你周圍的區域，使所有攻擊都無法對你造成傷害，只會移除你所在位置的祝聖狀態。"
   }
 
@@ -574,7 +574,7 @@ function CActions.populate()
     worldMoon = 4, -- Dust
     isViolent = true,  fine = 200,
     energyCost = 60, cooldown = 100, timeCost = 12, timeBlocked = 24,     func = CActions.expel,
-    name        = "Expel",
+    name = "驅散",
     description = "縮短纏身於你的所有狀態效果時間，並將苦痛程度轉化為暗影傷害，擊中視野內的每一名敵人。"
   }
 
@@ -583,14 +583,14 @@ function CActions.populate()
     worldMoon = 4, -- Dust
     isViolent = true,  fine = 200,
     energyCost = 60, cooldown = 4000, timeCost = 12, timeBlocked = 24, func = CActions.purgingCross,
-    name        = "Cruciform",
+    name = "十字形",
     description = "以你所在位置為中心，對大型十字區域發動強力魔法攻擊，威力隨耐力提升。"
   }
 
   CActions.static.data["enemy_purging_cross"] =
   {
     energyCost = 60, cooldown = 4000, timeCost = 12, timeBlocked = 24, func = CActions.enemyPurgingCross,
-    name        = "Cruciform",
+    name = "十字形",
   }
 
 
@@ -599,8 +599,8 @@ function CActions.populate()
     worldMoon = 4, -- Blind angels
     isViolent = true,  fine = 0,
     energyCost = 120, cooldown = 12000, timeCost = 12, timeBlocked = 24,     func = CActions.summonAngel, commotionSize = 5,
-    name        = "Paragon",
-    description = "召喚一名天使的僕從。典範使者在戰鬥時會將精力傳送給召喚者，並在目睹召喚者受擊時獲得治療。精力回復量隨耐力提升。若施法者做出暴力行為，典範使者便會消失。"
+    name = "典範使者",
+    description = "召喚一名天使的僕從。典範使者在戰鬥時會將能量傳送給召喚者，並在目睹召喚者受擊時獲得治療。能量回復量隨耐力提升。若施法者做出暴力行為，典範使者便會消失。"
   }
 
   for k, v in pairs(CActions.data) do
@@ -853,7 +853,7 @@ function CActions.meleeWeapon(act, actor, targets, override_weapon, always_hit)
 
       if actor:isFrenzyActive() then
         frac = frac * G_Globals.frenzyBuffMultiplier
-        actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "狂熱！" .. G_Globals.frenzyBuffMultiplier .. "倍傷害", {1, 0, 1, 1}, 20)
+        actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "狂亂！" .. G_Globals.frenzyBuffMultiplier .. "倍傷害", {1, 0, 1, 1}, 20)
       end
 
       CActions.meleeDamage(act, actor, target, nil, frac)
@@ -1234,7 +1234,7 @@ function CActions.cureAilment(act, actor, ailment)
 
   if actor:getIsVisibleToPlayer() then
     local name = G_Globals.statusToStatusName[ailment]
-    CActions.game:addText("The " .. actor:getDisplayName() .. " is no longer " .. G_Globals.statusNameToDescription[name].noun .. ".")
+    CActions.game:addText(actor:getDisplayName() .. "不再處於" .. G_Globals.statusNameToDescription[name].noun .. "狀態。")
   end
 
   actor.actorManager.game.particleManager:addParticleEffect("curing", actor.position, 0, actor)
@@ -1301,7 +1301,7 @@ end
 ----------------------------------------------------------------------------------------------------------------------------
 function CActions.healTarget(act, actor, target)
   if target == nil then
-    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No target!", colourList[WHITE]) end
+    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有目標！", colourList[WHITE]) end
     return 0, 0, 0, 1
   end
   target:setHealth(math.min(target.health + math.ceil(target.maxHealth * G_Globals.minorHealFraction), target.maxHealth))
@@ -1313,7 +1313,7 @@ end
 ----------------------------------------------------------------------------------------------------------------------------
 function CActions.majorHealTarget(act, actor, target)
   if target == nil then
-    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No target!", colourList[WHITE]) end
+    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有目標！", colourList[WHITE]) end
     return 0, 0, 0, 1
   end
   target:setHealth(math.min(target.health + math.ceil(target.maxHealth * G_Globals.majorHealFraction), target.maxHealth))
@@ -1325,7 +1325,7 @@ end
 ----------------------------------------------------------------------------------------------------------------------------
 function CActions.cureTarget(act, actor, target)
   if target == nil then
-    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No target!", colourList[WHITE]) end
+    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有目標！", colourList[WHITE]) end
     return 0, 0, 0, 1
   end
   for _, v in ipairs(G_Globals.statuses) do
@@ -1756,8 +1756,8 @@ function CActions.wandPush(act, actor, target)
 
   if actor and target.actorType == "sleathen" then
     if actor.isPlayer then
-      actor.actorManager.game:addText("Enemy too large!")
-      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+      actor.actorManager.game:addText("敵人體型過大！")
+      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
       G_playSFXRSound("error")
     end
 
@@ -1955,7 +1955,7 @@ function CActions.wandTeleport(act, actor, target)
     target = CActions.game.actorManager:getKillableActorAtWorldXY(act.position.x, act.position.y)
     if not target then
       G_playSFXRSound("error")
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Nothing there!!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(actor.ID, "此處空無一物！", colourList[WHITE])
       CActions.game.particleManager:addParticleEffect("smoke", act.position, 0, nil)
       return
     end
@@ -1964,7 +1964,7 @@ function CActions.wandTeleport(act, actor, target)
   target = CActions.getSingleTargetFromPotentialTargetOrList(target)
 
   if target and ((target.bossFightData and target.isBoss) or target.actorData.isBoss) then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
     if actor and actor.isPlayer then G_playSFXRSound("teleport_fail") end
     return 0,0,0,1
   end
@@ -1999,7 +1999,7 @@ function CActions.wandTeleport(act, actor, target)
       local space = tools.getRandomArrayEntryUsingToolRandom(list2)
       t = {x = space.x, y = space.y}
     else
-      CActions.game:addRisingTextToActorWithID(target.ID, "Nowhere to go!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(target.ID, "無處可去！", colourList[WHITE])
       if actor and actor.isPlayer then G_playSFXRSound("teleport_fail") end
       return 0,0,0,1
     end
@@ -2028,7 +2028,7 @@ function CActions.wandPuppet(act, actor, target)
     target = CActions.game.actorManager:getKillableActorAtWorldXY(act.position.x, act.position.y)
     if not target then
       G_playSFXRSound("error")
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Nothing there!!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(actor.ID, "此處空無一物！", colourList[WHITE])
       CActions.game.particleManager:addParticleEffect("smoke", act.position, 0, nil)
       return
     end
@@ -2039,7 +2039,7 @@ function CActions.wandPuppet(act, actor, target)
   if target.actorType == nil then return end
 
   if target and target.bossFightData then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
     if actor and actor.isPlayer then G_playSFXRSound("error") end
     return
   end
@@ -2066,7 +2066,7 @@ function CActions.wandNegate(act, actor, target)
     target = CActions.game.actorManager:getKillableActorAtWorldXY(act.position.x, act.position.y)
     if not target then
       G_playSFXRSound("error")
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Nothing there!!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(actor.ID, "此處空無一物！", colourList[WHITE])
       CActions.game.particleManager:addParticleEffect("smoke", act.position, 0, nil)
       return
     end
@@ -2075,7 +2075,7 @@ function CActions.wandNegate(act, actor, target)
   target = CActions.getSingleTargetFromPotentialTargetOrList(target)
 
   if target and target.bossFightData and target.bossFightData then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
     if actor and actor.isPlayer then G_playSFXRSound("error") end
     return
   end
@@ -2099,7 +2099,7 @@ function CActions.wandHeal(act, actor, target)
     target = CActions.game.actorManager:getKillableActorAtWorldXY(act.position.x, act.position.y)
     if not target then
       G_playSFXRSound("error")
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Nothing there!!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(actor.ID, "此處空無一物！", colourList[WHITE])
       CActions.game.particleManager:addParticleEffect("smoke", act.position, 0, nil)
       return
     end
@@ -2125,7 +2125,7 @@ function CActions.deafen(act, actor, target)
     target = CActions.game.actorManager:getKillableActorAtWorldXY(act.position.x, act.position.y)
     if not target then
       G_playSFXRSound("error")
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Nothing there!!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(actor.ID, "此處空無一物！", colourList[WHITE])
       CActions.game.particleManager:addParticleEffect("smoke", act.position, 0, nil)
       return
     end
@@ -2134,7 +2134,7 @@ function CActions.deafen(act, actor, target)
   target = CActions.getSingleTargetFromPotentialTargetOrList(target)
 
   if target and target.bossFightData and target.bossFightData then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
     if actor and actor.isPlayer then G_playSFXRSound("error") end
     return
   end
@@ -2158,7 +2158,7 @@ function CActions.negate(act, actor, target)
     target = CActions.game.actorManager:getKillableActorAtWorldXY(act.position.x, act.position.y)
     if not target then
       G_playSFXRSound("error")
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Nothing there!!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(actor.ID, "此處空無一物！", colourList[WHITE])
       CActions.game.particleManager:addParticleEffect("smoke", act.position, 0, nil)
       return
     end
@@ -2167,7 +2167,7 @@ function CActions.negate(act, actor, target)
   target = CActions.getSingleTargetFromPotentialTargetOrList(target)
 
   if target and target.bossFightData and target.bossFightData then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
     if actor and actor.isPlayer then G_playSFXRSound("error") end
     return
   end
@@ -2192,7 +2192,7 @@ function CActions.wandSwap(act, actor, target)
     target = CActions.game.actorManager:getKillableActorAtWorldXY(act.position.x, act.position.y)
     if not target then
       G_playSFXRSound("error")
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Nothing there!!", colourList[WHITE])
+      CActions.game:addRisingTextToActorWithID(actor.ID, "此處空無一物！", colourList[WHITE])
       CActions.game.particleManager:addParticleEffect("smoke", act.position, 0, nil)
       return
     end
@@ -2201,7 +2201,7 @@ function CActions.wandSwap(act, actor, target)
   target = CActions.getSingleTargetFromPotentialTargetOrList(target)
 
   if target and (target.magicShieldType or target.cannotBeWalkedOver) then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
     if actor and actor.isPlayer then G_playSFXRSound("error") end
     return
   end
@@ -2244,8 +2244,8 @@ function CActions.wandUnlock(act, actor, _, weapon_data)
   local r, str1, str2 = CActions.game:pickLockAtWorldXY(actor, x, y, weapon_data)
 
   if r == nil then
-    actor:addText("Illegal target for this Orb!")
-    CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "No lock", colourList[WHITE])
+    actor:addText("此魂珠的目標無效！")
+    CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "沒有鎖具", colourList[WHITE])
     G_playSFXRSound("error", volume)
     return 0,0,0,1
   end
@@ -2360,8 +2360,8 @@ function CActions.pickLock(act, actor, _, weapon_data)
   local r, str1, str2 = CActions.game:pickLockAtWorldXY(actor, x, y, weapon_data)
 
   if r == nil then
-    actor:addText("Illegal location for lockpicking")
-    CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "No lock", colourList[WHITE])
+    actor:addText("此處無法解鎖")
+    CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "沒有鎖具", colourList[WHITE])
     G_playSFXRSound("error", volume)
     return 0,0,0,1
   else
@@ -2410,7 +2410,7 @@ function CActions.catchFish(act, actor, _, weapon_data)
   local y = actor.position.y + actor.targetDirection.y
 
   if CActions.actorManager:getCreatureAtMapXY(x, y) then
-    CActions.game:addText("Fish is underneath a creature!")
+    CActions.game:addText("魚群位於生物下方！")
     G_playSFXRSound("error", 1)
     return CActions.endAction(act, actor)
   end
@@ -2438,13 +2438,13 @@ function CActions.catchFish(act, actor, _, weapon_data)
       local data = CActions.actorManager.actorData[object]
       assert(data, "No such creature type as: " .. object)
       CActions.actorManager:addActor(object, x, y)
-      CActions.game:addText("You dragged a {col1}" .. data.displayName .. "{white} from the depths!")
+      CActions.game:addText("你從深處拖上了一頭{col1}" .. data.displayName .. "{white}！")
       G_playSFXRSound("surprise")
     else
       actor:addObjectToInventory(object)
       local name = CActions.game:getModifiedObjectNameFromObjectType(object)
-      CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "You caught a " .. name .. "!" , colourList[WHITE])
-      CActions.game:addText("You caught a {col1}" .. name .. "!")
+      CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "你釣到了一頭" .. name .. "!" , colourList[WHITE])
+      CActions.game:addText("你釣到了一頭{col1}" .. name .. "！")
       G_playSFXRSound("potion_success")
       CActions.game:recordFishFound()
     end
@@ -2453,7 +2453,7 @@ function CActions.catchFish(act, actor, _, weapon_data)
   end
 
   if not caught then
-    CActions.game:addText("You don't catch anything")
+    CActions.game:addText("你什麼也沒釣到")
     G_playSFXRSound("error", 1)
   end
   return CActions.endAction(act, actor)
@@ -2482,8 +2482,8 @@ function CActions.wandUntrap(act, actor, target)
     map:checkAndRemoveInvalidatedSpikes()
     G_playSFXRSound("door", volume)
   else
-    actor:addText("Illegal target for this Orb!")
-    CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "No trap", colourList[WHITE])
+    actor:addText("此魂珠的目標無效！")
+    CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "沒有陷阱", colourList[WHITE])
     G_playSFXRSound("error", volume)
     return 0,0,0,1
   end
@@ -2547,7 +2547,7 @@ function CActions.telescope(act, actor)
   local enemy, dist = CActions.actorManager:getNearestLocalEnemyAndDistance(actor)
   if enemy and dist <= act.radius then
     if enemy:getIsVisibleToPlayer() then
-      CActions.game:addText("There are enemies within sight!")
+      CActions.game:addText("視野內有敵人！")
     else
       local ang = actor:getAngleToOther(enemy)
       if ang < 0 then ang = ang + 360 end
@@ -2561,13 +2561,13 @@ function CActions.telescope(act, actor)
       end
 
       if enemy.isShip then
-        CActions.game:addText("You see sails to the {col1}" .. modifier.. direction_str.. "{white}.")
+        CActions.game:addText("你看見帆船位於{col1}" .. modifier.. direction_str.. "{white}方向。")
       else
-        CActions.game:addText("You see movement to the {col1}" .. modifier .. direction_str.. "{white}.")
+        CActions.game:addText("你看見動靜位於{col1}" .. modifier .. direction_str.. "{white}方向。")
       end
     end
   else
-    CActions.game:addText("The seas are clear.")
+    CActions.game:addText("海面平靜無物。")
   end
 
 
@@ -2590,7 +2590,7 @@ function CActions.switch(act, actor, target_array)
 
   if target_array == nil or #target_array == 0 or target_array[1] == actor then
     if actor.isPlayer then
-      if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No target to swap with!", colourList[WHITE]) end
+      if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有可交換的目標！", colourList[WHITE]) end
       G_playSFXRSound("error")
     end
     return act.timeBlocked, 0, 0, true -- Ignore the move
@@ -2600,7 +2600,7 @@ function CActions.switch(act, actor, target_array)
   local target = target_array[1]
   if target.cannotBeWalkedOver then
     actor:setDrawOffsetXY(actor.targetDirection.x * 0.2,actor.targetDirection.y * 0.2)
-    if actor.isPlayer then CActions.game:addText("Cannot swap position with this."); G_playSFXRSound("error") end
+    if actor.isPlayer then CActions.game:addText("無法與此對象交換位置。"); G_playSFXRSound("error") end
     return CActions.endAction(act, actor)
   end
 
@@ -3066,7 +3066,7 @@ function CActions.layFlyEggOnCorpseNearby(act, actor)
 
       if actor:getIsVisibleToPlayer() then
         G_playSFXRSound("barge", 1 )
-        CActions.game:addText("The {col1}" .. actor:getCapitalisedDisplayName() .. " {white}lays eggs in the corpse.")
+        CActions.game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white}在屍體中產卵。")
       end
 
       return CActions.endAction(act, actor)
@@ -3087,9 +3087,9 @@ function CActions.consumeFliesAndCreateSpores(act, actor)
         if c.actorData.isFoodFor[actor.actorType] then
           CActions.game.particleManager:addParticleEffect("bite", c.position, 0, nil)
           if actor:getIsVisibleToPlayer() and c:getIsVisibleToPlayer() then
-            CActions.game:addText("The {col1}" .. actor:getCapitalisedDisplayName() .. " {white}gobbles up a {col1}" .. c:getCapitalisedDisplayName() .. "{white} and transforms!")
+            CActions.game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white}吞下了{col1}" .. c:getCapitalisedDisplayName() .. "{white}並發生變形！")
           else
-            CActions.game:addText("You hear something crunching somewhere!")
+            CActions.game:addText("你聽見遠處傳來咀嚼聲！")
           end
 
   --        c:reduceHealthAndDieIfAppropriate(9999)
@@ -3134,8 +3134,8 @@ function CActions.rebelWithOtherConstructs(act, actor)
     CActions.game.particleManager:addParticleEffect("polymorph", actor.position, 0, actor)
     G_playSound("short_circuit")
 
-    CActions.game:addRisingTextToActorWithID(actor.ID, "Short Circuit!", colourList[RED])
-    CActions.game:addText("The Minor Construct realises its directives are corrupted and turns on you.")
+    CActions.game:addRisingTextToActorWithID(actor.ID, "短路！", colourList[RED])
+    CActions.game:addText("次級構裝體察覺自身指令已遭破壞，並轉而攻擊你。")
     return CActions.endAction(act, actor)
   elseif surround_count > 1 then
     CActions.game:addRisingTextToActorWithID(actor.ID, "?", colourList[RED])
@@ -3574,7 +3574,7 @@ function CActions.throw(act, actor, target, weapon_data)
 --                                                          act, actor, target,   ang_override, ang_var,                        weapon_data,  damageType, particle, sound, distance_thrown, actionOnDeath,   particleOnDeath)
   local time, cooldown = CActions.performGenericRangedShot(act, actor, target, nil,           actor:getRangedAngleVariance(), weapon_data, "none",    "hurl",   "fire", distance,       "potionExplode", "potion_explode")
 
-  if time == nil and actor.isPlayer then CActions.game:addRisingTextToActorWithID(actor.ID, "Illegal target position!", colourList[WHITE]); G_playSFXRSound("error"); return nil end
+  if time == nil and actor.isPlayer then CActions.game:addRisingTextToActorWithID(actor.ID, "目標位置無效！", colourList[WHITE]); G_playSFXRSound("error"); return nil end
 
   local inv = actor.inventory
   local item = actor:findInventoryObjectWithName(weapon_data.objectType)
@@ -3642,8 +3642,8 @@ function CActions.slam(act, actor, target_array)
 
   if actor and target.actorType == "sleathen" then
     if actor.isPlayer then
-      actor.actorManager.game:addText("Enemy too large!")
-      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+      actor.actorManager.game:addText("敵人體型過大！")
+      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
       G_playSFXRSound("error")
     end
 
@@ -3740,8 +3740,8 @@ function CActions.hurl(act, actor, target)
 
   if weapon_data.name == "Fist" then
     if actor.isPlayer then
-      actor.actorManager.game:addText("Need a melee weapon to throw!")
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No melee weapon!", colourList[WHITE])
+      actor.actorManager.game:addText("投擲需要近戰武器！")
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有近戰武器！", colourList[WHITE])
       G_playSFXRSound("error")
     end
     return 0,0,0,1
@@ -3751,12 +3751,12 @@ function CActions.hurl(act, actor, target)
 
    -- Parameters                                           (act, actor, target, ang_override, ang_variation, weapon_data, damage_type,   particle, sound, override_range, particle_death_action, particle_created_on_death)
   local time, cooldown = CActions.performGenericRangedShot(act, actor, target, nil,         0,             weapon_data, "meleeDamage", "hurl",  "fire", hurl_distance)
-  if time == nil and actor.isPlayer then CActions.game:addRisingTextToActorWithID(actor.ID, "Illegal target position!", colourList[WHITE]); G_playSFXRSound("error"); return nil end
+  if time == nil and actor.isPlayer then CActions.game:addRisingTextToActorWithID(actor.ID, "目標位置無效！", colourList[WHITE]); G_playSFXRSound("error"); return nil end
 
   if actor.isPlayer then
     weapon_data.durability = math.max(0, weapon_data.durability - weapon_data.rotPerUse) -- Diminish the weapon quality
     if weapon_data.name ~= "Fist" then
-      CActions.game:addText("You hurl your " .. weapon_data.name .. " and watch the weapon curve back to you.")
+      CActions.game:addText("你投擲了" .. weapon_data.name .. "，並看著武器飛回手中。")
     end
   end
 
@@ -3789,7 +3789,7 @@ function CActions.shockwave(act, actor, target_array)
         local frac = 1
         if actor:isFrenzyActive() then
           frac = frac * G_Globals.frenzyBuffMultiplier
-          actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "Frenzy! " ..  G_Globals.frenzyBuffMultiplier .. "x Damage", {1, 0, 1, 1}, 20)
+          actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "狂亂！傷害 x" ..  G_Globals.frenzyBuffMultiplier, {1, 0, 1, 1}, 20)
         end
 
         CActions.meleeDamage(act, actor, target, wd, frac)
@@ -3842,8 +3842,8 @@ function CActions.hallowedGround(act, actor, target_array)
 
   if tools.getLengthOfTable(target_dict) == 0 and #bones == 0 then
     if actor.isPlayer then
-      actor:addText("No corpses in the area. " .. act.name .. " fails.");
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No corpses to burn!", colourList[WHITE])
+      actor:addText("此區域沒有屍體。" .. act.name .. "失敗了。");
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有可燃燒的屍體！", colourList[WHITE])
       G_playSFXRSound("spell_fails")
     end
     return 0,0,0,1
@@ -3893,7 +3893,7 @@ function CActions.berserk(act, actor, target_array)
     actor:alterStatusEffectFractionAndReturnIfAffected("frenzy", 1)
   end
 
-  if actor.isPlayer then CActions.game:addText("While berserk, you cannot be killed!") end
+  if actor.isPlayer then CActions.game:addText("狂亂時無法被殺死！") end
   return CActions.endAction(act, actor)
 end
 
@@ -3926,7 +3926,7 @@ function CActions.breed(act, actor, target_array)
   local x, y = actor.actorManager:findNearbyWorldXYForCreatureWithName(creature_name, actor.position.x, actor.position.y)
   if x == nil or y == nil then
     if actor and actor.isPlayer then
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No room to summon!", colourList[WHITE])
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有空間可召喚！", colourList[WHITE])
       G_playSFXRSound("error")
       return 0,0,0,1
     end
@@ -3960,7 +3960,7 @@ function CActions.summonDoll(act, actor, target_array)
   local x, y = actor.actorManager:findNearbyWorldXYForCreatureWithName(creature_name, actor.position.x, actor.position.y)
   if x == nil or y == nil then
     if actor and actor.isPlayer then
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No room to summon!", colourList[WHITE])
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有空間可召喚！", colourList[WHITE])
       G_playSFXRSound("error")
       return 0,0,0,1
     end
@@ -4012,7 +4012,7 @@ function CActions.considerBetraying(act, actor)
       local volume =  CActions.actorManager:getVolumeOfSoundFromActor(actor)
 
       if not CActions.actorManager.player.isDeaf then
-        CActions.game:addRisingTextToActorWithID(actor.ID, '"ENOUGH!"', colourList[WHITE], 0, nil, nil, "Irritate")
+        CActions.game:addRisingTextToActorWithID(actor.ID, '「夠了！」', colourList[WHITE], 0, nil, nil, "Irritate")
       end
       G_playSFXRSound("moonlight", volume)
     end
@@ -4137,7 +4137,7 @@ function CActions.howl(act, actor, target_array)
   local x, y = actor.actorManager:findNearbyWorldXYForCreatureWithName(creature_name, actor.position.x, actor.position.y)
   if x == nil or y == nil then
     if actor and actor.isPlayer then
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No room to summon!", colourList[WHITE])
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有空間可召喚！", colourList[WHITE])
       G_playSFXRSound("error")
     end
     return 0,0,0,1
@@ -4268,7 +4268,7 @@ function CActions.luck(act, actor, target_array)
   local time_cost_of_casting = CActions.data["luck"].timeCost -- Offset the cost of casting
   actor:startLuck(new_max + time_cost_of_casting)
 
-  actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "Lucky!", colourList[RED])
+  actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "幸運！", colourList[RED])
 
   local volume = CActions.actorManager:getVolumeOfSoundFromActor(actor)
   G_playSFXRSound("last_rites_2", CActions.actorManager:getVolumeOfSoundFromActor(actor))
@@ -4286,7 +4286,7 @@ function CActions.luck(act, actor, target_array)
     local s = tools.getRandomArrayEntryUsingToolRandom(statuses)
     if actor then actor:alterStatusEffectFractionAndReturnIfAffected(s, 1) end
   else
-    CActions.game:addText("The {col2}harlequin{white} smiles. You suffer no ill effects from {col1}Luck{white}!")
+    CActions.game:addText("{col2}丑角{white}露出微笑。{col1}幸運{white}對你沒有造成任何不良效果！")
   end
 
   return CActions.endAction(act, actor)
@@ -4298,12 +4298,12 @@ function CActions.betrayal(act, actor, target_array)
   local target = CActions.getSingleTargetFromPotentialTargetOrList(target_array)
   if target == nil then
     G_playSFXRSound("error")
-    actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No target!", colourList[WHITE])
+    actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有目標！", colourList[WHITE])
     return 0,0,0,1
   end
 
   if target.actorData.onlyAffectedBySpecificWeapon then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Immune to " .. act.name .. "!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(target.ID, "免疫" .. act.name .. "!", colourList[WHITE])
     return CActions.endAction(act, actor)
   end
 
@@ -4316,7 +4316,7 @@ function CActions.betrayal(act, actor, target_array)
 
   if #effects == 0 then
     G_playSFXRSound("spell_fails", CActions.actorManager:getVolumeOfSoundFromActor(actor))
-    actor.actorManager.game:addRisingTextToActorWithID(target.ID, "No status effects!", colourList[WHITE])
+    actor.actorManager.game:addRisingTextToActorWithID(target.ID, "沒有狀態效果！", colourList[WHITE])
   else
 
     local health = target.health
@@ -4374,13 +4374,13 @@ end
 ----------------------------------------------------------------------------------------------------------------------------
 function CActions.puppet(act, actor, target)
   if target == nil then
-    actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No target!", colourList[WHITE])
+    actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有目標！", colourList[WHITE])
     if actor and actor.isPlayer then G_playSFXRSound("error") end
     return 0,0,0,1
   end
 
   if target and (target.bossFightData or target.actorData.isBoss) then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Immune!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(target.ID, "免疫！", colourList[WHITE])
     if actor and actor.isPlayer then G_playSFXRSound("error") end
     return 0, 0, 0, 1
   end
@@ -4392,7 +4392,7 @@ function CActions.puppet(act, actor, target)
 
   target.puppetTime = 100 + math.floor(fin_diff_frac + 100)
   if target.sleepTime > 0 then
-    target:addText(target:getCapitalisedDisplayName() .. " is jerked awake.")
+    target:addText(target:getCapitalisedDisplayName() .. "被驚醒。")
     target.sleepTime = 0 -- Wake him up!
   end
   CActions.game.particleManager:addParticleEffect("puppet", target.position, 0, target)
@@ -4429,51 +4429,51 @@ function CActions.gamble(act, actor, target_array)
 
   if roll == 1 then
     if actor.isPlayer and target.isPlayer then -- Don't allow players to enrage themselves
-      CActions.game:addText("You roll a {col1} 1{white}. Interesting.")
+      CActions.game:addText("你擲出了{col1} 1{white}。真有意思。")
       local loss = -math.floor(CActions.game:getPlayerStats().money * 0.1)
       CActions.game:alterMoney(loss)
       G_playSound("coins_80_percent")
-      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Gambled and lost!", colourList[RED])
+      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "賭博失敗！", colourList[RED])
     else
-      CActions.game:addText("You roll a {col1} 1{white}. Oh dear. Someone is angry.")
+      CActions.game:addText("你擲出了{col1} 1{white}。糟了，某人動怒了。")
       actor.actorManager:performActionWithActor("enrage", target)
     end
   elseif roll == 2 then
-    CActions.game:addText("You roll a {col1} 2{white}. Interesting.")
+    CActions.game:addText("你擲出了{col1} 2{white}。真有意思。")
     local summon_list = CActions.summonCreaturesAndReturnActorArray(act, actor, "hedgehog", 1, 1, "none", false, false)
     if summon_list and #summon_list > 0 then
       for _, summon in ipairs(summon_list) do
         summon:setFollowPlayer(false)
         summon.charmedByID = nil
       end
-      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Critter!", colourList[RED])
+      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "小生物！", colourList[RED])
     end
   elseif roll == 3 then
-    CActions.game:addText("You roll a {col1} 3{white}.")
+    CActions.game:addText("你擲出了{col1} 3{white}。")
     actor.actorManager:performActionWithActor("attachBomb", target)
   elseif roll == 4 then
-    CActions.game:addText("You roll a {col1} 4{white}. Nice.")
+    CActions.game:addText("你擲出了{col1} 4{white}。不錯。")
     actor.actorManager:performActionWithActor("stunAllInView", actor)
-    actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Stun!", colourList[RED])
+    actor.actorManager.game:addRisingTextToActorWithID(target.ID, "暈眩！", colourList[RED])
   elseif roll == 5 then
-    CActions.game:addText("You roll a {col1} 5{white}. Great!")
+    CActions.game:addText("你擲出了{col1} 5{white}。太好了！")
     actor.actorManager:performActionWithActor("anvilBomb", actor, target)
-    actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Anvil!", colourList[RED])
+    actor.actorManager.game:addRisingTextToActorWithID(target.ID, "鐵砧！", colourList[RED])
   else -- A 6!
     if (actor.isPlayer and target.isPlayer) then -- Don't allow players to chicken themselves, bosses or archons
       local winnings = math.floor(CActions.game:getPlayerStats().money * 0.2)
       CActions.game:alterMoney(winnings)
-      CActions.game:addText("Your coin-purse grows heavier! You won: {col2}" .. winnings .. "{white}G!")
-      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "+" .. winnings .. " Guineas!", colourList[YELLOW])
+      CActions.game:addText("你的錢包變得沉了！你贏得：{col2}" .. winnings .. "{white}幾尼！")
+      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "+" .. winnings .. " 幾尼！", colourList[YELLOW])
       G_playSound("coins")
     elseif target.isBoss or target.uniqueName == "archon1" or target.actorData.isBoss then
-      CActions.game:addText("The {col1}Gamble{white} roll has no effect!")
-      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "No effect!", colourList[YELLOW])
+      CActions.game:addText("{col1}賭博{white}擲骰沒有產生效果！")
+      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "無效果！", colourList[YELLOW])
       G_playSFXRSound("spell_fails")
     else
-      CActions.game:addText("You roll a {col1} 6{white}. Outstanding!")
+      CActions.game:addText("你擲出了{col1} 6{white}。好極了！")
       actor.actorManager:performActionWithActor("transformIntoChicken", actor, target)
-      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "Chicken!", colourList[RED])
+      actor.actorManager.game:addRisingTextToActorWithID(target.ID, "雞！", colourList[RED])
     end
   end
 
@@ -4486,7 +4486,7 @@ end
 function CActions.enrage(act, actor, target_array)
   actor:startEnrage(G_Globals.baseEnrageTime)
 
-  actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "Enraged!", colourList[RED])
+  actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "被激怒！", colourList[RED])
   CActions.game.particleManager:addParticleEffect("enraged", actor.position, 0, actor)
 
   local volume = CActions.actorManager:getVolumeOfSoundFromActor(actor)
@@ -4516,7 +4516,7 @@ function CActions.enrageAlly(act, actor, _)
   assert(t, "Enrage list contains a nil") -- This should never happen unless the list actually contains a nil!
 
   t:startEnrage(G_Globals.baseEnrageTime)
-  CActions.game:addRisingTextToActorWithID(t.ID, "Enraged!", colourList[RED])
+  CActions.game:addRisingTextToActorWithID(t.ID, "被激怒！", colourList[RED])
   CActions.game.particleManager:addParticleEffect("enraged", t.position, 0, t)
 
   local volume = CActions.actorManager:getVolumeOfSoundFromActor(actor)
@@ -4531,7 +4531,7 @@ end
 function CActions.attachBomb(act, actor, target_array)
   actor:startBomb(G_Globals.baseBombTime)
 
-  actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "Bomb!", colourList[RED])
+  actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "炸彈！", colourList[RED])
 
   local volume = CActions.actorManager:getVolumeOfSoundFromActor(actor)
   G_playSFXRSound("last_rites_2", CActions.actorManager:getVolumeOfSoundFromActor(actor))
@@ -4588,7 +4588,7 @@ function CActions.trap(act, actor, target_array)
   local w, s, f = game.map:getWalkableSwimmableFlyableFlagsXYZeroIndexed(wx, wy)
   if not w then
     if actor.isPlayer then
-      CActions.game:addRisingTextToActorWithID(actor.ID, "No room!", colourList[WHITE], 0)
+      CActions.game:addRisingTextToActorWithID(actor.ID, "沒有空間！", colourList[WHITE], 0)
       G_playSFXRSound("error")
       return 0, 0, 0, 1
     end
@@ -4597,7 +4597,7 @@ function CActions.trap(act, actor, target_array)
   local root = CActions.game.map:getRootAtWorldXYZeroIndexed(wx, wy)
   if CCellData.isRootIndestructible[root] then
     if actor.isPlayer then
-      CActions.game:addRisingTextToActorWithID(actor.ID, "This tile cannot be trapped!", colourList[WHITE], 0)
+      CActions.game:addRisingTextToActorWithID(actor.ID, "此地格無法設陷阱！", colourList[WHITE], 0)
       G_playSFXRSound("error")
       return 0, 0, 0, 1
     end
@@ -4645,8 +4645,8 @@ function CActions.lensing(act, actor, _)
     max_fuel = CActions.game:getMaxAmberbane ()
 
     if fuel == 0 then
-      actor:addText("Ward is empty. Cannot use " .. act.name .. "!");
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No oil for " .. act.name .. "!", colourList[WHITE])
+      actor:addText("結界已耗盡，無法使用" .. act.name .. "！");
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, act.name .. "缺少燃油！", colourList[WHITE])
       G_playSFXRSound("spell_fails")
       return 0,0,0,1
     end
@@ -4715,8 +4715,8 @@ function CActions.expel(act, actor, target_array)
 
   if #effects == 0 then
     if actor.isPlayer then
-      actor:addText("No status changes to power " .. act.name);
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No status changes!", colourList[WHITE])
+      actor:addText("沒有可用於啟動" .. act.name .. "的狀態變化。");
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有狀態變化！", colourList[WHITE])
       G_playSFXRSound("spell_fails")
     end
     return 0,0,0,1
@@ -4761,8 +4761,8 @@ function CActions.escape(act, actor, target_array)
   elseif wd.isZoom then
     if actor.isSailing then
       G_playSFXRSound("error", 1)
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Nowhere to flee!", colourList[WHITE], 0)
-      CActions.game:addText("Escape is not valid at sea!")
+      CActions.game:addRisingTextToActorWithID(actor.ID, "無處可逃！", colourList[WHITE], 0)
+      CActions.game:addText("海上無法逃脫！")
       return 0,0,0,1
     end
 
@@ -4795,8 +4795,8 @@ function CActions.escape(act, actor, target_array)
       G_startScreenShakeTimeAndPower(0.5, 20 * volume)
     else
       G_playSFXRSound("error", 1)
-      CActions.game:addRisingTextToActorWithID(actor.ID, "No path to exit!", colourList[WHITE], 0)
-      CActions.game:addText("No path to the exit!")
+      CActions.game:addRisingTextToActorWithID(actor.ID, "沒有通往出口的路！", colourList[WHITE], 0)
+      CActions.game:addText("沒有通往出口的路！")
     end
   end
 
@@ -4806,8 +4806,8 @@ end
 ----------------------------------------------------------------------------------------------------------------------------
 function CActions.doSabotage(actor, target)
   target:clearAllThreats()
-  target:addText(target:getCapitalisedDisplayName() .. " sabotaged!");
-  target.actorManager.game:addRisingTextToActorWithID(target.ID, "Sabotaged!", colourList[WHITE])
+  target:addText(target:getCapitalisedDisplayName() .. "遭到破壞！");
+  target.actorManager.game:addRisingTextToActorWithID(target.ID, "已破壞！", colourList[WHITE])
   CActions.game.particleManager:addParticleEffect("puppet", target.position, 0, target)
   G_playSFXRSound("puppet", CActions.actorManager:getVolumeOfSoundFromActor(target))
   target.sabotageTime = G_Globals.baseSabotageTime
@@ -4825,11 +4825,11 @@ function CActions.doSabotage(actor, target)
     end
 
     if done then
-      CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "Area clear!", colourList[WHITE], 20)
+      CActions.game:addRisingTextToActorWithID(CActions.actorManager.player.ID, "區域清空！", colourList[WHITE], 20)
 
       if CActions.game:getPlayerStats().isOverworldLocationAGeneratedRuin then
         CActions.game:increasePlayerFunStat("ruinsPlundered", 1)
-        CActions.game:addText("You hear a hiss as a magical barrier dissipates.")
+        CActions.game:addText("你聽見嘶嘶聲，魔法結界隨之消散。")
       end
 
       if CActions.game.currentWorldName == "Zoom" then
@@ -4849,7 +4849,7 @@ function CActions.sabotage(act, actor, target_array)
     if target.actorData.isMachine then
       CActions.doSabotage(actor, target)
     else
-      CActions.game:addRisingTextToActorWithID(actor.ID, "Not a machine!", colourList[WHITE], 0)
+      CActions.game:addRisingTextToActorWithID(actor.ID, "不是機械！", colourList[WHITE], 0)
       G_playSFXRSound("error")
       return 0,0,0,1
     end
@@ -4866,13 +4866,13 @@ function CActions.sabotage(act, actor, target_array)
 
       if trap.data2 == "player" then
         amount_of_scraps = 0
-        CActions.game:addText("Your own trap yields no {col1}" .. object_data.name .. "{white}!");
+        CActions.game:addText("你自己的陷阱沒有產出{col1}" .. object_data.name .. "{white}！");
       end
 
       if amount_of_scraps > 0 then
         assert(object_data, "No object with name 'ancient_scraps'")
         actor:addObjectToInventory("ancient_scraps", amount_of_scraps)
-        CActions.game:addText("Trap removed. Gained {col1}" .. amount_of_scraps .. "x " .. object_data.name .. "{white}!");
+        CActions.game:addText("陷阱已拆除。獲得{col1}" .. amount_of_scraps .. "×" .. object_data.name .. "{white}！");
       end
 
       CActions.game.triggerData:deleteTriggerOnLevelWithID(CActions.game.currentWorldName, trap.ID)
@@ -4885,12 +4885,12 @@ function CActions.sabotage(act, actor, target_array)
     elseif statue then
       local statue_target = CActions.actorManager:getCreatureAtWorldXY(statue.x, statue.y) -- there should only be one
       if statue_target == nil then
-        CActions.game:addRisingTextToActorWithID(actor.ID, "Something goes wrong!", colourList[WHITE], 0)
+        CActions.game:addRisingTextToActorWithID(actor.ID, "發生故障！", colourList[WHITE], 0)
         G_playSFXRSound("error")
         return 0,0,0,1
       end
 
-      CActions.game:addText("The statue comes to life!")
+      CActions.game:addText("雕像甦醒了！")
       CActions.game.map:setCellAndNavigationAtWorldPositionXYIfPossible(statue.x, statue.y, "deadEmbers")
       CActions.game.map:setVisibilityAtWorldXYZeroIndexed(statue.x, statue.y, true)
       statue_target.isAway = false
@@ -4906,8 +4906,8 @@ function CActions.sabotage(act, actor, target_array)
       G_playSFXRSound("machine_activates")
       CActions.doSabotage(actor, statue_target)
     else
-      CActions.game:addRisingTextToActorWithID(actor.ID, "No enemy machines to sabotage!", colourList[WHITE], 0)
-      CActions.game:addText("No enemy machines or untriggered traps to Sabotage!")
+      CActions.game:addRisingTextToActorWithID(actor.ID, "沒有可破壞的敵方機械！", colourList[WHITE], 0)
+      CActions.game:addText("沒有可破壞的敵方機械或尚未觸發的陷阱！")
       G_playSFXRSound("error")
       return 0,0,0,1
     end
@@ -4921,7 +4921,7 @@ end
 -- Witch Passive ability
 function CActions.bloodDrain(act, actor, target_array)
   G_playSFXRSound("blood_drain", CActions.actorManager:getVolumeOfSoundFromActor(actor))
-  if actor.isPlayer then CActions.game:addText("All your attacks will now drain enemy blood and increase your health.") end
+  if actor.isPlayer then CActions.game:addText("你的所有攻擊現在會汲取敵人鮮血並恢復生命。") end
   actor:startBloodDrain(G_Globals.baseBloodDrainTime)
   return CActions.endAction(act, actor)
 end
@@ -4929,7 +4929,7 @@ end
 ------------------------------
 function CActions.gash(act, actor, target_array)
   if target_array == nil or #target_array == 0 then
-    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No target!", colourList[WHITE]) end
+    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有目標！", colourList[WHITE]) end
     G_playSFXRSound("error")
     return 0,0,0,1
   end
@@ -4958,8 +4958,8 @@ function CActions.gash(act, actor, target_array)
 
       if target.actorData.bleedDef >= 100 then
         if actor.isPlayer then
-          actor:addText("This foe does not bleed.")
-          CActions.game:addRisingTextToActorWithID(target.ID, "No blood!", colourList[WHITE])
+          actor:addText("此敵人不會流血。")
+          CActions.game:addRisingTextToActorWithID(target.ID, "沒有血液！", colourList[WHITE])
         end
       else
         G_playSFXRSound("bloodloss", dist)
@@ -4972,11 +4972,11 @@ function CActions.gash(act, actor, target_array)
           local f = stats.perception / G_Globals.statSoftCap * 2
           if r < f then
             actor:addObjectToInventory("blood_phial", 1)
-            actor:addText("You collect a {col1}Phial of Blood{white}.")
-            CActions.game:addRisingTextToActorWithID(target.ID, "Blood collected!", colourList[WHITE])
+            actor:addText("你收集了一瓶{col1}鮮血{white}。")
+            CActions.game:addRisingTextToActorWithID(target.ID, "已收集血液！", colourList[WHITE])
           else
-            actor:addText("You fail to spot suitable blood for collection.")
-            CActions.game:addRisingTextToActorWithID(target.ID, "Blood tainted", colourList[WHITE])
+            actor:addText("你未能找到適合收集的鮮血。")
+            CActions.game:addRisingTextToActorWithID(target.ID, "血液受汙染", colourList[WHITE])
           end
         end
       end
@@ -4992,7 +4992,7 @@ end
 ------------------------------
 function CActions.bloodFeast(act, actor, target_array)
   if target_array == nil or #target_array == 0 then
-    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No target!", colourList[WHITE]) end
+    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有目標！", colourList[WHITE]) end
     G_playSFXRSound("error")
     return 0,0,0,1
   end
@@ -5025,14 +5025,14 @@ function CActions.bloodFeast(act, actor, target_array)
           amount = math.ceil(amount * G_Globals.bloodyFeastMultiplier)
 
           if amount == 0 then
-            CActions.game:addRisingTextToActorWithID(actor.ID, "No blood!", colourList[WHITE])
+            CActions.game:addRisingTextToActorWithID(actor.ID, "沒有血液！", colourList[WHITE])
           else
             if G_BloodFeastIsFood then
               CActions.game:alterFood(amount)
-              actor:addText("You gain {col2}" .. amount .. "%{white} food.")
+              actor:addText("你獲得了{col2}" .. amount .. "%{white}飽食度。")
             elseif G_BloodFeastIsHealth then
               actor:alterHealthAndDieIfAppropriate(amount, nil, nil, true, false, true)
-              actor:addText("You gain {col2}" .. amount .. "{white} health from the blood.")
+              actor:addText("你從鮮血中獲得了{col2}" .. amount .. "{white}點生命。")
             end
           end
         end
@@ -5053,8 +5053,8 @@ function CActions.tunnelingShot(act, actor, target)
   local weapon_data = tools.deepcopy(actor:getRangedWeaponData())
   if weapon_data == nil then
     if actor.isPlayer then
-      actor.actorManager.game:addText("You need a ranged weapon!")
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No ranged weapon!", colourList[WHITE])
+      actor.actorManager.game:addText("你需要遠程武器！")
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有遠程武器！", colourList[WHITE])
       G_playSFXRSound("error")
       return 0,0,0,1
     end
@@ -5064,8 +5064,8 @@ function CActions.tunnelingShot(act, actor, target)
   if actor.isPlayer then
     local ammo = actor:getAmmoForCurrentRangedWeapon()
     if ammo == nil or ammo <= 0 then
-      actor.actorManager.game:addText("You need ammunition for your ranged weapon!")
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No ammunition!", colourList[WHITE])
+      actor.actorManager.game:addText("你需要遠程武器的彈藥！")
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有彈藥！", colourList[WHITE])
       G_playSFXRSound("error")
       return
     else
@@ -5075,7 +5075,7 @@ function CActions.tunnelingShot(act, actor, target)
 
   if actor:getShieldData() ~= nil then actor.shieldCooldownTime = G_Globals.timeToHideShieldAfterBowFiring end
   local time, cooldown = CActions.performGenericRangedShot(act, actor, target, nil, 0, weapon_data, "rangedDamage", "tunneling_shot", "fire")
-  if time == nil and actor.isPlayer then CActions.game:addRisingTextToActorWithID(actor.ID, "Illegal target position!", colourList[WHITE]); G_playSFXRSound("error"); return nil end
+  if time == nil and actor.isPlayer then CActions.game:addRisingTextToActorWithID(actor.ID, "目標位置無效！", colourList[WHITE]); G_playSFXRSound("error"); return nil end
 
 --  if actor.isPlayer then
 --    weapon_data.durability = math.max(0, weapon_data.durability - weapon_data.rotPerUse) -- Diminish the weapon quality
@@ -5092,15 +5092,15 @@ function CActions.starShot(act, actor, target_array)
   local wd = tools.deepcopy(actor:getRangedWeaponData())
   if wd == nil then
     if actor.isPlayer then
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No ranged weapon!", colourList[WHITE])
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有遠程武器！", colourList[WHITE])
     end
     G_playSFXRSound("error")
     return 0,0,0,1
   end
 
   if actor.isPlayer and actor:getAmmoForCurrentRangedWeapon() < 8 then
-    CActions.game:addText("You need more ammo for this!")
-    actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "Need 8 ammo!", colourList[WHITE])
+    CActions.game:addText("你需要更多彈藥！")
+    actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "需要 8 發彈藥！", colourList[WHITE])
     G_playSFXRSound("error")
     return 0,0,0,1
   end
@@ -5131,8 +5131,8 @@ function CActions.curse(act, actor, target_array)
 
   if #effects == 0 then
     if actor.isPlayer then
-      actor:addText("No status changes to power " .. act.name);
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No status changes!", colourList[WHITE])
+      actor:addText("沒有可用於啟動" .. act.name .. "的狀態變化。");
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有狀態變化！", colourList[WHITE])
       G_playSFXRSound("spell_fails")
     end
     return 0,0,0,1
@@ -5142,7 +5142,7 @@ function CActions.curse(act, actor, target_array)
 
   if not enemies or #enemies == 0 then
     if actor.isPlayer then
-      actor:addText("No target to " .. act.name);
+      actor:addText("沒有可用於" .. act.name .. "的目標。");
       G_playSFXRSound("spell_fails")
     end
     return 0,0,0,1
@@ -5173,9 +5173,9 @@ function CActions.sacrifice(act, actor, target_array)
 
   if actor.isPlayer then
     if health == 0 then
-      actor:addText("Your sacrifice is insufficient for the Lady to notice.")
+      actor:addText("你的奉獻不足，猩紅之月聖女並未察覺。")
     else
-      CActions.game:addText("Your offering of blood is accepted.")
+      CActions.game:addText("你獻上的鮮血已被接受。")
     end
   end
 
@@ -5292,8 +5292,8 @@ function CActions.conversion(act, actor, target_array)
 
   if #effects == 0 then
     if actor.isPlayer then
-      actor:addText("No status changes to power " .. act.name);
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No status changes!", colourList[WHITE])
+      actor:addText("沒有可用於啟動" .. act.name .. "的狀態變化。");
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有狀態變化！", colourList[WHITE])
       G_playSFXRSound("spell_fails")
     end
     return 0,0,0,1
@@ -5314,12 +5314,12 @@ function CActions.conversion(act, actor, target_array)
 
   actor:alterHealthAndDieIfAppropriate(heal_value, actor, nil, ignore_poise, no_death, no_energy)
 
-  actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "+" .. heal_value .. " health!", {0,1,0,1})
+  actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "+" .. heal_value .. " 生命！", {0,1,0,1})
 
   if actor.isPlayer then
-    CActions.game:addText("Your afflictions heal you for {col1}" .. heal_value .. "{white}!")
+    CActions.game:addText("你的苦痛為你恢復了{col1}" .. heal_value .. "{white}點生命！")
   else
-    CActions.game:addText(actor:getCapitalisedDisplayName() .. "'s afflictions heal it for  {col1}" .. power .. " {white}!")
+    CActions.game:addText(actor:getCapitalisedDisplayName() .. "的苦痛為其恢復了{col1}" .. power .. "{white}點生命！")
   end
   actor.actorManager.game.particleManager:addParticleEffect("healing", actor.position, 0, actor)
   local volume = CActions.actorManager:getVolumeOfSoundFromActor(actor)
@@ -5448,7 +5448,7 @@ function CActions.summonAngel(act, actor, target_array)
   local x, y = actor.actorManager:findNearbyWorldXYForCreatureWithName(creature_name, actor.position.x, actor.position.y)
   if x == nil or y == nil then
     if actor and actor.isPlayer then
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No room to summon!", colourList[WHITE])
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有空間可召喚！", colourList[WHITE])
       G_playSFXRSound("error")
       return 0,0,0,1
     end
@@ -5722,8 +5722,8 @@ function CActions.gaze(actor, label, look, length)
   if target == nil or not actor.canSeeTarget then return false end
 
   if not CActions.game:isWorldOutside() then
-    if target.isPlayer then CActions.game:addText("The " .. actor:getCapitalisedDisplayName() .. " {col1}stares {white}at you!")
-    else CActions.game:addText("The " .. actor:getCapitalisedDisplayName() .. " {col1}stares {white}at " .. target:getCapitalisedDisplayName() .. "!") end
+    if target.isPlayer then CActions.game:addText(actor:getCapitalisedDisplayName() .. "{col1}凝視著{white}你！")
+    else CActions.game:addText(actor:getCapitalisedDisplayName() .. "{col1}凝視著{white}" .. target:getCapitalisedDisplayName() .. "！") end
   end
 
   local max_length = length or 5
@@ -6044,7 +6044,7 @@ function CActions.summonMinorConstruct(act, actor, target_array)
   local creature_name = "minor_construct_ally"
   local x, y = actor.actorManager:findNearbyWorldXYForCreatureWithName(creature_name, actor.position.x, actor.position.y)
   if x == nil or y == nil then
-    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "No room!", colourList[WHITE]) end
+    if actor then actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "沒有空間！", colourList[WHITE]) end
     G_playSFXRSound("error")
   end
 
@@ -6063,7 +6063,7 @@ function CActions.dust(act, actor, target_array)
 
   local closed_doors_block = true
   if actor:canSeeXY(pos_x, pos_y) == false or actor:canTraverseWorldXY(pos_x, pos_y, closed_doors_block) == false then
-     CActions.game:addText("No room at target position!"); G_playSFXRSound("error");
+     CActions.game:addText("目標位置沒有空間！"); G_playSFXRSound("error");
     return
   end
 
@@ -6178,7 +6178,7 @@ function CActions.swapItem(act, actor, id, other_item)
     local new_name = CActions.game:getModifiedObjectName(new_item)
     local indefinite_article = "a"
     if tools.isFirstLetterVowel(new_name) then indefinite_article = "an" end
-    CActions.game:openAlertBox("The " .. CActions.game:getModifiedObjectName(data) .. " becomes " ..  indefinite_article.. " " .. new_name .. ".")
+    CActions.game:openAlertBox(CActions.game:getModifiedObjectName(data) .. "變成了" .. new_name .. "。")
   end
 
   actor.actorManager.game.forceFOVRecalculation = true
@@ -6191,13 +6191,13 @@ function CActions.use(act, actor, id)
   local action_performed = false
 
   if data.reqID and not CActions.game:isObjectDataIdentified(data) then
-    CActions.game:openAlertBox("You need to use a {col1}Rosetta{white} to divine this item's use!", nil, nil, 300)
+    CActions.game:openAlertBox("你需要使用一枚{col1}羅塞塔譯石{white}來鑑定此物品！", nil, nil, 300)
     G_playSFXRSound("error")
     return
   end
 
   if data.durability <= 0 then
-    CActions.game:addRisingTextToActorWithID(actor.ID, "Item is broken!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(actor.ID, "物品已損壞！", colourList[WHITE])
     G_playSFXRSound("error")
     return
   end
@@ -6213,15 +6213,15 @@ function CActions.use(act, actor, id)
   end
   ---------------
   if data.use == "base" then
-    actor:addText("You drink the {col2}" .. CActions.game:getInventoryObjectName(data.ID) .. "{white}.")
+    actor:addText("你喝下了{col2}" .. CActions.game:getInventoryObjectName(data.ID) .. "{white}。")
   elseif data.use == "dry" then
-    actor:addText("You wipe yourself off.")
+    actor:addText("你擦乾了自己。")
   elseif data.use then
     local link = " the "
     if not data.isDefiniteArticle then
       link = " "
     end
-    actor:addText("You " .. data.use .. link .. "{col2}" .. CActions.game:getInventoryObjectName(data.ID) .. "{white}.")
+    actor:addText("你" .. data.use .. link .. "{col2}" .. CActions.game:getInventoryObjectName(data.ID) .. "{white}。")
   end
   --Deal with identification
   local process_identification = true
@@ -6320,10 +6320,10 @@ function CActions.use(act, actor, id)
   if data.useFX1 == "poison"  then actor:poisonMe() elseif data.useFX1 == "feed" and data.useFX2 == "poison" then
     if CActions.game:isDedicatedToGod("ladyOfTheSanguineMoon") then
       actor:say("Yummy!")
-      CActions.game:addText("It tastes great!")
+      CActions.game:addText("味道很棒！")
     else
       actor:say("Bleargh!")
-      CActions.game:addText("It's disgusting!")
+      CActions.game:addText("噁心極了！")
       actor:poisonMe()
     end
   end
@@ -6338,9 +6338,9 @@ function CActions.use(act, actor, id)
     -- Deal with cure_all
     if data.useFX1 == "cure_all" then
       if actor:cureAll() then
-        actor:addText("You are cured of all afflictions!")
+        actor:addText("你所有的異常狀態都已治癒！")
       else
-        actor:addText("The " .. data.category .. " has no effect.")
+        actor:addText("{col1}" .. data.category .. "{white}沒有任何效果。")
         process_identification = false
       end
     end
@@ -6348,7 +6348,7 @@ function CActions.use(act, actor, id)
   -- Deal with all curative items
     if G_Globals.cureText[data.useFX1] then
       if actor:cureEffect(data.useFX1) == false then
-        actor:addText("The " .. data.category .. " has no effect.")
+        actor:addText("{col1}" .. data.category .. "{white}沒有任何效果。")
         process_identification = false
       end
     elseif data.use == "drink" or data.use == "apply" then
@@ -6383,7 +6383,7 @@ function CActions.use(act, actor, id)
       local d = CActions.actorManager.actionClass:getActionDataWithName(data.useFX1)
       if d then
         if not d.canUseInOverworld and CActions.game:isWorldOutside() then
-          CActions.game.alertBox:setActive("You cannot use this in the Overworld Map!", nil, nil, 380)
+          CActions.game.alertBox:setActive("無法在大地圖上使用此能力！", nil, nil, 380)
           return
         end
 
@@ -6427,7 +6427,7 @@ function CActions.unlockLockedChests()
       if root == "chestLocked" then
         map:setCellRootAndNeighboursAtMapXYZeroIndexed(x, y, "chestClosed")
         G_playSFXRSound("unlock")
-        CActions.game:addText("You hear a chest unlock nearby!")
+        CActions.game:addText("你聽見附近傳來寶箱解鎖聲！")
       end
     end
   end
@@ -6468,14 +6468,14 @@ function CActions.combatZoom(act, actor, target)
       if target then
         if target.actorType == "ship_player"  then
           if target.isBeingBoarded ~= true then
-            actor:addText("Pirates board your unoccupied ship!")
+            actor:addText("海盜登上了你的無人船！")
             target.isBeingBoarded = true
             actor.fleeFraction = 1
           end
           -- Flag the player ship as 'boarded but docked'.
           -- The next time they move into it, they will zoom and be given random combat with pirates
 --[[          print("SHIP STOLEN!")
-          actor:addText("Pirates commandeer your abandoned ship!")
+          actor:addText("海盜奪走了你棄置的船隻！")
           target:copyFromActor(actor) -- Copy the actor's details from another actor
           return 0, 24, 0
         elseif target.actorType == "ship_trader" then
@@ -6617,7 +6617,7 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
   local is_visible_to_player = target:getIsVisibleToPlayer()
 
   if target.magicShieldType then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Invulnerable!", colourList[WHITE], nil, nil, nil, "magicShield")
+    CActions.game:addRisingTextToActorWithID(target.ID, "無敵！", colourList[WHITE], nil, nil, nil, "magicShield")
 
     if actor and actor.isPlayer and target:getIsVisibleToPlayer() then
       CActions.game:addText("{col1}" .. target:getCapitalisedDisplayName() .. "{white}處於{col2}無敵{white}狀態！")
@@ -6640,7 +6640,7 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
   end
 
   if target_consecrated_particle and target.isPlayer then
-    CActions.game:addRisingTextToActorWithID(target.ID, "Invulnerable!", colourList[WHITE], nil, nil, nil, "consecrate")
+    CActions.game:addRisingTextToActorWithID(target.ID, "無敵！", colourList[WHITE], nil, nil, nil, "consecrate")
 
     if target and target.isPlayer then
       CActions.game:addText("無效傷害！{col1}你{white}正處於{col2}祝聖{white}之地上！")
@@ -6770,7 +6770,7 @@ function CActions.generalDamage(actor, target, damage, crit_chance, rot, madness
       G_PreRandomFunctionName = "generalDamage: crit chance"
       local result = tools.random()
       if result < crit_chance then
-        CActions.game:addRisingTextToActorWithID(target.ID, "CRITICAL HIT!", G_Globals.hitDamageColour)
+        CActions.game:addRisingTextToActorWithID(target.ID, "致命一擊！", G_Globals.hitDamageColour)
         damage = damage * G_Globals.critDamageMultiplier
         retribution_damage = retribution_damage * G_Globals.critDamageMultiplier
       end
@@ -6789,11 +6789,11 @@ if target.isSailing and CActions.game:isWorldOutside() then
     end
 
     if actor and attacker_is_rotting then
-      actor:addText(actor_name_capital .. "'s {col1}rot{white} weakens its attack.")
+      actor:addText(actor_name_capital .. "的{col1}腐敗{white}削弱了這次攻擊。")
     end
 
     if actor and actor.actorData.isMachine and actor.isWet then
-      actor:addText("{col1}Water damage{white} weakens the " .. actor_name_capital .. "'s attack.")
+      actor:addText("{col1}浸水受損{white}削弱了" .. actor_name_capital .. "的攻擊。")
     end
   -----------------------------------------------------------------------
   else -- The player is not involved in this fight
@@ -6823,7 +6823,7 @@ if target.isSailing and CActions.game:isWorldOutside() then
         end
 
         if actor.isRotting then
-          actor:addText("{col1}腐朽{white}削弱了這次攻擊。")
+          actor:addText("{col1}腐敗{white}削弱了這次攻擊。")
         end
 
         if actor.actorData.isMachine and actor.isWet then
@@ -7717,7 +7717,7 @@ end
 function CActions.offer(act, target, item)
   if CActions.game.speechArea.properties["killed_tether"] then
     G_playSFXRSound("error")
-    CActions.game:addText("No effect.")
+    CActions.game:addText("無效果。")
     return false
   end
 
@@ -7773,7 +7773,7 @@ function CActions.reaperdrain(actor, target, damage, crit, rot, madness, stun, t
   end
 
   if actor.actorType ~= "reaper" then return end
-  CActions.game:addRisingTextToActorWithID(target.ID, "drained!", colourList[RED])
+  CActions.game:addRisingTextToActorWithID(target.ID, "已汲取！", colourList[RED])
   actor:alterHealthAndDieIfAppropriate(damage, nil, nil, true, false, true)
 end
 

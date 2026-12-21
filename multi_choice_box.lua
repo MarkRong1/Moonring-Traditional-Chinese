@@ -44,7 +44,7 @@ function CMultiChoiceBox:setActive(id, text, choice_array, choice_function, choi
   self.width = width or 400
 
   if include_default_close then
-    table.insert(self.choices, "Close")
+    table.insert(self.choices, "關閉")
     self.isLastChoiceClose = true
   end
 

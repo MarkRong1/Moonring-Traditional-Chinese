@@ -15,22 +15,22 @@ local cellOrder = {
 }
 
 local skillTileData = {}
-skillTileData["faction_5"]        = {tileIndex = "faction_4",   stat = nil, title = "巨林之狼",                   description = "每項神賜都會提升力量，讓你能夠使用更兇殘的武器。\n神賜著重於戰鬥與狩獵的樂趣。\n信徒們兇猛、公正，且熱愛荒野生活。\n\n據點：    冬肖爾（Wintersholl）\n屬性：    " .. G_Globals.godData["greatForestWolf"].stat        .. "\n恩惠：    " .. G_Globals.godData["greatForestWolf"].boon              .. "\n禁忌：    怯懦（在被鎖定時離開地點）\n箴言：    「各取所需，萬物歸於森林。」",                 ox = -4, oy = -4}
-skillTileData["faction_4"]        = {tileIndex = "faction_5",   stat = nil, title = "死亡丑角",                   description = "每項神賜都會提升靈巧，讓你能夠使用更鋒利的細劍、別針與匕首。\n神賜著重於欺瞞與詭計。\n信徒們有著黑暗的幽默感，沉溺於享樂主義與殘酷的機鋒。\n\n據點：    哈羅杜斯（Harrowdus）\n屬性：    "     .. G_Globals.godData["deathsHarlequin"].stat        .. "\n恩惠：    " .. G_Globals.godData["deathsHarlequin"].boon              .. "\n禁忌：    野蠻（使用斧、劍、棍棒、釘頭錘或鐮刀）\n箴言：    「死亡終將降臨於眾人，但我們可以選擇迎接祂的方式。」",  ox = -4, oy = -4}
-skillTileData["faction_2"]        = {tileIndex = "faction_3",   stat = nil, title = "猩紅之月聖母",               description = "每項神賜都會提升感知，讓你能夠使用更強力的遠程武器並提高草藥採集量。\n神賜著重於透過鮮血轉移能量。\n信徒們高傲、冷漠，且精通藥水煉製。\n\n據點：    猩紅林地（The Red Grove）\n屬性：    "                .. G_Globals.godData["ladyOfTheSanguineMoon"].stat  .. "\n恩惠：    " .. G_Globals.godData["ladyOfTheSanguineMoon"].boon        .. "\n禁忌：    暴食（進食鮮血以外的任何東西）\n箴言：    「鮮血即是一切，我們別無所求。」",                           ox = -4, oy = -2}
-skillTileData["faction_1"]        = {tileIndex = "faction_2",   stat = nil, title = "盲眼天使之道",               description = "每項神賜都會提升耐力，讓你能夠穿戴更沉重的護甲與武器。\n神賜著重於防禦、超感官知覺與空間轉移。\n信徒們富於自我犧牲精神、愛評斷他人，且不信任自己的雙眼。\n\n據點：    爐港（Hearthaven）\n屬性：    "      .. G_Globals.godData["blindAngels"].stat            .. "\n恩惠：    " .. G_Globals.godData["blindAngels"].boon                  .. "\n禁忌：    不義（攻擊盟友或毫無防備之人）\n箴言：    「光芒照耀之處，正義便得以興盛。」",                            ox = -4, oy = -2}
-skillTileData["faction_3"]        = {tileIndex = "faction_6",   stat = nil, title = "塵埃領主",                   description = "每項神賜都會提升智力，讓你能夠使用更多魔法武器。\n神賜著重於修復與使用古代希巴倫（Sibaroon）神器。\n信徒們周遊世界，尋找隱藏的科技密藏。\n\n據點：    巴羅林（Barrow-Linn）\n屬性：    "              .. G_Globals.godData["lordsOfDust"].stat            .. "\n恩惠：    " .. G_Globals.godData["lordsOfDust"].boon                  .. "\n禁忌：    巫術（使用藥水／藥膏）\n箴言：    「無知只是尚未抵達的知識。」",                        ox = 0, oy = -4}
+skillTileData["faction_5"]        = {tileIndex = "faction_4",   stat = nil, title = "森之巨狼",                   description = "每項神賜都會提升力量，讓你能夠使用更兇殘的武器。\n神賜著重於戰鬥與狩獵的樂趣。\n信徒們兇猛、公正，且熱愛荒野生活。\n\n據點：    溫特肖爾\n屬性：    " .. G_Globals.godData["greatForestWolf"].stat        .. "\n神恩：    " .. G_Globals.godData["greatForestWolf"].boon              .. "\n禁忌：    怯懦（被鎖定時離開地點）\n箴言：    「各取所需，萬物歸於森林。」",                 ox = -4, oy = -4}
+skillTileData["faction_4"]        = {tileIndex = "faction_5",   stat = nil, title = "死亡丑角",                   description = "每項神賜都會提升靈巧，讓你能夠使用更鋒利的細劍、別針與匕首。\n神賜著重於欺瞞與詭計。\n信徒們有著黑暗的幽默感，沉溺於享樂主義與殘酷的機鋒。\n\n據點：    哈羅杜斯\n屬性：    "     .. G_Globals.godData["deathsHarlequin"].stat        .. "\n神恩：    " .. G_Globals.godData["deathsHarlequin"].boon              .. "\n禁忌：    野蠻（使用斧、劍、棍棒、釘頭錘或鐮刀）\n箴言：    「死亡終將降臨於眾人，但我們可以選擇迎接祂的方式。」",  ox = -4, oy = -4}
+skillTileData["faction_2"]        = {tileIndex = "faction_3",   stat = nil, title = "猩紅之月聖女",               description = "每項神賜都會提升感知，讓你能夠使用更強力的遠程武器並提高草藥採集量。\n神賜著重於透過鮮血轉移能量。\n信徒們高傲、冷漠，且精通藥水煉製。\n\n據點：    猩紅林地\n屬性：    "                .. G_Globals.godData["ladyOfTheSanguineMoon"].stat  .. "\n神恩：    " .. G_Globals.godData["ladyOfTheSanguineMoon"].boon        .. "\n禁忌：    暴食（以鮮血以外的食物填飽肚子）\n箴言：    「鮮血即是一切，我們別無所求。」",                           ox = -4, oy = -2}
+skillTileData["faction_1"]        = {tileIndex = "faction_2",   stat = nil, title = "盲眼天使之道",               description = "每項神賜都會提升耐力，讓你能夠穿戴更沉重的護甲與武器。\n神賜著重於防禦、超感官知覺與空間轉移。\n信徒們富於自我犧牲精神、愛評斷他人，且不信任自己的雙眼。\n\n據點：    爐港\n屬性：    "      .. G_Globals.godData["blindAngels"].stat            .. "\n神恩：    " .. G_Globals.godData["blindAngels"].boon                  .. "\n禁忌：    不義（攻擊盟友或毫無防備之人）\n箴言：    「光芒照耀之處，正義便得以興盛。」",                            ox = -4, oy = -2}
+skillTileData["faction_3"]        = {tileIndex = "faction_6",   stat = nil, title = "塵埃領主",                   description = "每項神賜都會提升智力，讓你能夠使用更多魔法武器。\n神賜著重於修復與使用古代西巴倫神器。\n信徒們周遊世界，尋找隱藏的科技密藏。\n\n據點：    巴羅林\n屬性：    "              .. G_Globals.godData["lordsOfDust"].stat            .. "\n神恩：    " .. G_Globals.godData["lordsOfDust"].boon                  .. "\n禁忌：    巫術（使用藥水／藥膏）\n箴言：    「無知只是尚未抵達的知識。」",                        ox = 0, oy = -4}
 
-skillTileData["healthMin"]        = {tileIndex = "lu_health_min",  stat = "health",    amount = G_Globals.statIncreaseAmount,    title = "Health + " .. G_Globals.statIncreaseAmount,        description = "Increase maximum Health by " .. G_Globals.statIncreaseAmount .. "."}
-skillTileData["energyMin"]        = {tileIndex = "lu_energy_min",  stat = "energy",    amount = G_Globals.statIncreaseAmount,    title = "Energy + " .. G_Globals.statIncreaseAmount,        description = "Increase maximum Energy by " .. G_Globals.statIncreaseAmount .. "."}
-skillTileData["health"]           = {tileIndex = "lu_health",      stat = "health",    amount = G_Globals.healthIncreaseAmount,  title = "Health + " .. G_Globals.healthIncreaseAmount,      description = "Increase maximum Health by " .. G_Globals.healthIncreaseAmount .. "."}
-skillTileData["energy"]           = {tileIndex = "lu_energy",      stat = "energy",    amount = G_Globals.energyIncreaseAmount,  title = "Energy + " .. G_Globals.energyIncreaseAmount,      description = "Increase maximum Energy by " .. G_Globals.energyIncreaseAmount .. "."}
+skillTileData["healthMin"]        = {tileIndex = "lu_health_min",  stat = "health",    amount = G_Globals.statIncreaseAmount,    title = "生命 +" .. G_Globals.statIncreaseAmount,        description = "最大生命值增加 " .. G_Globals.statIncreaseAmount .. " 點。"}
+skillTileData["energyMin"]        = {tileIndex = "lu_energy_min",  stat = "energy",    amount = G_Globals.statIncreaseAmount,    title = "能量 +" .. G_Globals.statIncreaseAmount,        description = "最大能量增加 " .. G_Globals.statIncreaseAmount .. " 點。"}
+skillTileData["health"]           = {tileIndex = "lu_health",      stat = "health",    amount = G_Globals.healthIncreaseAmount,  title = "生命 +" .. G_Globals.healthIncreaseAmount,      description = "最大生命值增加 " .. G_Globals.healthIncreaseAmount .. " 點。"}
+skillTileData["energy"]           = {tileIndex = "lu_energy",      stat = "energy",    amount = G_Globals.energyIncreaseAmount,  title = "能量 +" .. G_Globals.energyIncreaseAmount,      description = "最大能量增加 " .. G_Globals.energyIncreaseAmount .. " 點。"}
 
-skillTileData["ach1"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "Devotional Tasks",   description = nil}
-skillTileData["ach2"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "Devotional Tasks",   description = nil}
-skillTileData["ach3"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "Devotional Tasks",   description = nil}
-skillTileData["ach4"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "Devotional Tasks",   description = nil}
-skillTileData["ach5"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "Devotional Tasks",   description = nil}
+skillTileData["ach1"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "虔誠任務",   description = nil}
+skillTileData["ach2"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "虔誠任務",   description = nil}
+skillTileData["ach3"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "虔誠任務",   description = nil}
+skillTileData["ach4"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "虔誠任務",   description = nil}
+skillTileData["ach5"]              = {tileIndex = "lu_scroll",      stat = nil,   title = "虔誠任務",   description = nil}
 -- Actually 'Luck'
 
 -- All abilities add up to the same for each God: 17
@@ -294,7 +294,7 @@ function CSkillTree:activateTileAtCursor()
   local god = G_Globals.skillFactions[self.cursorPos.y + 1] -- If you are on the furthest left position on the grid, choose a god to follow or beg for favour from
 
   if self.game:isCursedByGod(god) then
-    self.game.alertBox:setActive("你正受此神明詛咒！", nil, nil, 400)
+    self.game.alertBox:setActive("你正受此神祇詛咒！", nil, nil, 400)
     G_playSFXRSound("error")
     return false
   end
@@ -304,7 +304,7 @@ function CSkillTree:activateTileAtCursor()
 
 --[[     if not self.game:isCursedByGod(god) then
        if not self.game:isWorldOutside() and self.game:isEnemyPresent() then
-         self.game.alertBox:setActive("附近有敵人時，你的神明無視了你的求援！", nil, nil, 400)
+         self.game.alertBox:setActive("附近有敵人時，你的神祇無視了你的求援！", nil, nil, 400)
          G_playSFXRSound("error")
          return true
        else
@@ -325,7 +325,7 @@ function CSkillTree:activateTileAtCursor()
      end]]
 
      if self.game:isDedicatedToGod(god) then
-       self.game.confirmBox:setActive("要向 {col1}" .. name .. "{white} 祈求救贖嗎？\n（你的生命值、飽食度與平衡值將會重置，\n但這將被視為一項{col1}重罪{white}！）", "是", "否", self.game.pray, self.game, god, 400)
+       self.game.confirmBox:setActive("要向 {col1}" .. name .. "{white} 祈求救贖嗎？\n（你的生命值、飽食度與架勢將會重置，\n但這將被視為一項{col1}重罪{white}！）", "是", "否", self.game.pray, self.game, god, 400)
        return false
      end
 
@@ -342,7 +342,7 @@ function CSkillTree:activateTileAtCursor()
      local tile_data = skillTileData[cell.tileDataName]
      local cost = tile_data.cost
      if self.game:getDevotion(god) < cost then
-       self.game:openAlertBox("你需要更多{col1}虔誠值{white} (`) 才能購買此項！\n替神明完成{col1}虔誠任務{white}\n（查看左側的卷軸）、\n尋找隱藏的{col1}虔誠之淚{white}，\n或深入探索{col1}遺物地城{white}以獲取更多！", nil, nil, 420)
+       self.game:openAlertBox("你需要更多{col1}虔誠度{white} (`) 才能購買此項！\n替神祇完成{col1}虔誠任務{white}\n（查看左側的卷軸）、\n尋找隱藏的{col1}虔誠之淚{white}，\n或深入探索{col1}聖物地城{white}以獲取更多！", nil, nil, 420)
        G_playSFXRSound("error")
      else
        self:activateCellAtCursor()
@@ -943,20 +943,20 @@ function CSkillTree:drawTextBox(x, y)
     local moon_cost_text_offset = 60
     if god_compatibility and moon_phase_compatible then
       love.graphics.setColor(G_SecondaryColour)
-      love.graphics.printf("（獻身 + 月相消耗減免：50% 與 -10）", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
+      love.graphics.printf("（奉獻 + 月相消耗減免：50% 與 -10）", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
     elseif god_offended then
       love.graphics.setColor(G_SecondaryColour)
       love.graphics.printf("- 遭詛咒：無法使用神賜", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
 --      love.graphics.printf("- Cursed cost penalty: 200%", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
     elseif god_compatibility then
       love.graphics.setColor(G_SecondaryColour)
-      love.graphics.printf(" 獻身消耗減免：50%", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
+      love.graphics.printf(" 奉獻消耗減免：50%", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
     elseif moon_phase_compatible then
       love.graphics.setColor(G_SecondaryColour)
       love.graphics.printf(" 月相消耗減免：-10", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
     else
       love.graphics.setColor(G_SecondaryColour)
-      love.graphics.printf(" 無獻身消耗修正", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
+      love.graphics.printf(" 無奉獻消耗修正", x + moon_cost_text_offset, y2, box_w - moon_cost_text_offset, "left"); y = y + G_FontStep
     end
 
     love.graphics.setColor(G_SecondaryColour)
@@ -989,7 +989,7 @@ function CSkillTree:drawTextBox(x, y)
       if G_JoystickOn then
         local t = nil
         if G_Input.isDown(IM_INPUT.view_shortcut) then
-          t = "Choose a shortcut: " ..
+          t = "選擇快捷鍵：" ..
           G_Globals.specialStringForDrawingShortcutKey["1"] ..
           G_Globals.specialStringForDrawingShortcutKey["2"] ..
           G_Globals.specialStringForDrawingShortcutKey["3"] ..
@@ -1001,30 +1001,30 @@ function CSkillTree:drawTextBox(x, y)
           G_Globals.specialStringForDrawingShortcutKey["9"] ..
           G_Globals.specialStringForDrawingShortcutKey["0"]
         else
-          t = "Hold " .. G_Globals.specialStringForDrawingJoystickInput["AssignShortcuts"] .. " to assign a shortcut"
+          t = "按住 " .. G_Globals.specialStringForDrawingJoystickInput["AssignShortcuts"] .. " 設定快捷鍵"
         end
         love.graphics.printf(t, x, bottom_y2, box_w, "center")
       else
         -- We don't show which things to press
-        love.graphics.printf("Press 1-0 to assign to a key", x, bottom_y2, box_w, "center")
+        love.graphics.printf("按 1-0 設定快捷鍵", x, bottom_y2, box_w, "center")
       end
 
       love.graphics.setColor(colourList[WHITE])
       if (is_outside == false or action_data.canUseInOverworld) or (is_outside and self.game.actorManager.player.isSailing and action_data.canUseAsShip) then
-        self:printEnterDetails("Use Now", x, bottom_y, box_w, joystick_enter_string)
+        self:printEnterDetails("立即使用", x, bottom_y, box_w, joystick_enter_string)
       else
-        love.graphics.printf("[Cannot use here!]", x, bottom_y, box_w, "center");
+        love.graphics.printf("【此處無法使用！】", x, bottom_y, box_w, "center");
       end
 
       if binding_for_skill == nil then
         love.graphics.setColor(colourList[WHITE])
-        love.graphics.printf("Shortcut: None", x, bottom_y3, box_w, "center"); y = y + G_FontStep
+        love.graphics.printf("快捷鍵：無", x, bottom_y3, box_w, "center"); y = y + G_FontStep
       else
         local str = binding_for_skill
         if G_JoystickOn then
           str = G_Globals.specialStringForDrawingJoystickInput[binding_for_skill]
         end
-        love.graphics.printf("Shortcut key: " .. str, x, bottom_y3, box_w, "center");
+        love.graphics.printf("快捷鍵：" .. str, x, bottom_y3, box_w, "center");
       end
     else
 
@@ -1041,13 +1041,13 @@ function CSkillTree:drawTextBox(x, y)
   local god = G_Globals.skillFactions[self.cursorPos.y + 1]
   if self.cursorPos.x == 0 then
     if self.game:isDedicatedToGod(god) then
-      self:printEnterDetails("祈求救贖（你已獻身於此神祇）", x, bottom_y, box_w, joystick_enter_string)
+      self:printEnterDetails("祈求救贖（你已奉獻於此神祇）", x, bottom_y, box_w, joystick_enter_string)
     elseif self.game:isCursedByGod(god) then
       love.graphics.printf("你已遭此神祇詛咒。焚燒其聖像以解除此苦痛。", x, bottom_y, box_w, "center")
     else
-      self:printEnterDetails("獻身於此神祇（使用此神祇的神賜時精力消耗降低 50%）", x, bottom_y, box_w, joystick_enter_string)
+      self:printEnterDetails("奉獻於此神祇（使用此神祇的神賜時能量消耗降低 50%）", x, bottom_y, box_w, joystick_enter_string)
     end
-  elseif self.currentTileTitle == "Devotional Tasks" then
+  elseif self.currentTileTitle == "虔誠任務" then
     local achievements = self.game:getAchievements()
     local task_strings = achievements.getTaskStringsForGod(god)
 
@@ -1083,10 +1083,10 @@ function CSkillTree:drawTextBox(x, y)
     if cost then
       if devotion < cost then
         love.graphics.setColor(self.game.badColour)
-        love.graphics.printf("Insufficient Devotion. Cost: " ..  cost .. "` (you need " .. cost-devotion .. "` more)", x2, y3, box_w, "center")
+        love.graphics.printf("虔誠度不足。消耗：" ..  cost .. "`（還需要 " .. cost-devotion .. "`）", x2, y3, box_w, "center")
       else
         love.graphics.setColor(self.game.goodColour)
-        self:printEnterDetails("Attain for " ..  cost .. "` (you have " .. devotion .. "`)", x2, y3, box_w, joystick_enter_string)
+        self:printEnterDetails("消耗 " ..  cost .. "` 取得（擁有 " .. devotion .. "`）", x2, y3, box_w, joystick_enter_string)
       end
     end
   end

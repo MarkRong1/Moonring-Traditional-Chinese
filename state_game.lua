@@ -321,7 +321,7 @@ function G_stateGame:enter(from_state, new_player_name, test_type, permadeath)
 
   self.finalSequenceCloud                          = CFrontEndCloud(4, 927, 22, 120)
 
-  self.deathCauseString                            = "Unknown"
+  self.deathCauseString                            = "未知"
   self.moonCanvas                                  = love.graphics.newCanvas(G_MoonDisplayWidth, G_MoonDisplayHeight) -- There are going to be 16 rows of 256 chars, 8 pix wide
   self.timeUntilNextHealthLowMessage               = 0
   self.timeUntilNextNoLampMessage                  = 0
@@ -605,17 +605,17 @@ function G_stateGame:enter(from_state, new_player_name, test_type, permadeath)
   self.alternativeNames = {}
   for _, v in pairs(self.objectData) do
     if v.category == "oil" then
-      v.alternativeName = "Unknown Oil"
+      v.alternativeName = "未知油液"
     elseif v.category == "potion" then
-      v.alternativeName = "Unknown Potion"
+      v.alternativeName = "未知藥水"
     elseif v.category == "ointment" then
-      v.alternativeName = "Unknown Ointment"
+      v.alternativeName = "未知藥膏"
     elseif v.category == "scroll" then
-      v.alternativeName = "Unknown Scroll"
+      v.alternativeName = "未知卷軸"
     elseif v.category == "tool" or v.category == "wand" then
-      v.alternativeName = "Unknown Device"
+      v.alternativeName = "未知裝置"
     else
-      v.alternativeName = "Don't know"
+      v.alternativeName = "不明物品"
     end
   end
   -- End: Give each item an alternative name
@@ -921,8 +921,8 @@ function G_stateGame:newGame(new_player_name, test_type)
   local wd = worldData.getWorldDataWithName(test_type)
   if wd and wd.isTest then
     playerStats.isTestingBoss = true
-    self:openAlertBox("你正在測試頭目戰。\n系統已提供應對這場高難度戰鬥所需的裝備與能力。在開始戰鬥前，請先花費你的虔誠值（按 'G' 鍵開啟神祇／恩賜介面）、購買能力並裝備高階裝備！", nil, nil, 400)
-    self:addText("你有尚未花費的虔誠值。按 'G' 鍵購買恩賜。")
+    self:openAlertBox("你正在測試頭目戰。\n系統已提供應對這場高難度戰鬥所需的裝備與能力。在開始戰鬥前，請先花費你的虔誠度（按 'G' 鍵開啟神祇／神賜介面）、購買能力並裝備高階裝備！", nil, nil, 400)
+    self:addText("你有尚未花費的虔誠度。按 'G' 鍵購買神賜。")
   end
 
   prof.timeSection("newGame", "3")
@@ -1017,13 +1017,13 @@ function G_stateGame:testSpawnRoutines()
 end
 
 ----------------------------------------------------------------------------------------------------------------
-local gKeyAdjectives  = { "Small",      "Large",    "Tiny",       "Brittle",  "Heavy",        "Light",      "Carved",     "Simple",     "Jewelled", "Shiny",
-                          "Dull",       "Pretty",   "Strange",    "Curved",   "Oblong",       "Circular",   "Triangular", "Primitive",  "Odd",      "Bright",
-                          "Rough",      "Smooth",   "Polished",   "Huge",     "Ornate",       "Filigreed",  "Lacquered",  "Worn",       "Coiled",   "Spiked",
-                          "Unusual",    "Ancient",  "Unsettling", "Runed",    "Articulated",  "Pointed",    "Rounded",    "Old",        "Jagged",   "Sturdy"}
-local gKeyMaterials   = { "Pine",       "Glass",    "Oak",        "Maple",    "Iron",         "Steel",      "Silver",     "Bone",       "Stone",    "Lead",
-                          "Tin",        "Copper",   "Wire",       "Chitin",   "Horn",         "Metal",      "Wooden",     "Glowing",    "Nacre",    "Shell",
-                          "Fingerbone", "Snake",    "Skull",      "Eyed",     "Resin",        "Crystal",    "Pine",       "Ash",        "Enamel",   "Chrome"}
+local gKeyAdjectives  = { "小巧的", "巨大的", "微小的", "易碎的", "沉重的", "輕巧的", "雕刻的", "簡樸的", "鑲寶的", "光亮的",
+                          "黯淡的", "精美的", "奇特的", "彎曲的", "橢長的", "圓形的", "三角的", "原始的", "怪異的", "明亮的",
+                          "粗糙的", "平滑的", "磨亮的", "龐大的", "華麗的", "鏨花的", "漆面的", "陳舊的", "盤繞的", "帶刺的",
+                          "罕見的", "古老的", "不祥的", "符文的", "關節式的", "尖銳的", "圓潤的", "古舊的", "鋸齒的", "堅固的"}
+local gKeyMaterials   = { "松木", "玻璃", "橡木", "楓木", "鐵", "鋼", "白銀", "骨", "石", "鉛",
+                          "錫", "銅", "鐵絲", "甲殼", "角", "金屬", "木", "發光", "珍珠母", "貝殼",
+                          "指骨", "蛇", "顱骨", "鑲眼", "樹脂", "水晶", "松木", "梣木", "琺瑯", "鉻"}
 
 ----------------------------------------------------------------------------------------------------------------
 -- Add a bunch of unique keys to the ObjecctData
@@ -1046,7 +1046,7 @@ function G_stateGame:renameAdditionalKeysUsingNameAsSeed(name)
   local descriptions = {}
   for _, adjective in ipairs(gKeyAdjectives) do
     for _, material in ipairs(gKeyMaterials) do
-      descriptions[#descriptions + 1] = adjective .. " " .. material .. " Key"
+      descriptions[#descriptions + 1] = adjective .. material .. "鑰匙"
     end
   end
 
@@ -1059,13 +1059,10 @@ function G_stateGame:renameAdditionalKeysUsingNameAsSeed(name)
     local id = "key_dungeon_" .. (i - 1) -- Subtract 1 because there is potentially a Key 0
     lookup_dict[id] = new_name
     self.objectData[id].name = new_name
-    local pre = "A "; if tools.isFirstLetterVowel(name) then pre = "An " end
-    new_name = new_name:lower()
-
   if id == "key_dungeon_0" then
       self.objectData[id].description = "一把用來解鎖地城階梯的大型鋼製鑰匙。"
     else
-      self.objectData[id].description = "一把用來解鎖地城門扉的" .. pre .. new_name .. "。"
+      self.objectData[id].description = "一把用來解鎖地城門扉的" .. new_name .. "。"
     end
   end
 
@@ -1081,8 +1078,8 @@ function G_stateGame:renameAdditionalKeysUsingNameAsSeed(name)
 end
 
 ----------------------------------------------------------------------------------------------------------------
-local gHerbAdjectives   = {"Holy", "Widow's", "Bitter", "Brittle", "Harrow", "Blood", "Bone", "Silver", "Moon", "Grave","Hog", "Dreams", "Curse", "Angel's", "White", "Black" }
-local gHerbMaterials    = {"leaf", "root", "sap", "bane", "wort", "seed", "pod", "nectar", "oil", "berry", "needle", "cap","bark" }
+local gHerbAdjectives   = {"聖", "寡婦", "苦", "脆", "折磨", "血", "骨", "銀", "月", "墳","野豬", "夢境", "詛咒", "天使", "白", "黑" }
+local gHerbMaterials    = {"葉", "根", "汁", "剋星", "草", "籽", "莢", "蜜", "油", "莓", "針", "菌蓋","皮" }
 
 ----------------------------------------------------------------------------------------------------------------
 -- Add a bunch of unique herbs to the ObjecctData
@@ -1108,7 +1105,7 @@ function G_stateGame:renameAdditionalHerbsUsingNameAsSeed(name)
   local descriptions = {}
   for _, adjective in ipairs(gHerbAdjectives) do
     for _, material in ipairs(gHerbMaterials) do
-      descriptions[#descriptions + 1] = adjective .. "-" .. material
+      descriptions[#descriptions + 1] = adjective .. material
     end
   end
 
@@ -1872,7 +1869,7 @@ if self.currentWorldName == gOverworldName or self.currentWorldData.isTown then
     self.skillTree:updateMinCosts()
     if self:canAffordGifts() then
       local str = G_getGodsScreenGlyphString():upper()
-      self:addText("你有足夠的{col1}虔誠值{white}可以獲得{col1}恩賜{white}。\n前往{col1}神祇{white}選單購買吧（按 {col1}" .. str .. "{white} 鍵）！")
+      self:addText("你有足夠的{col1}虔誠度{white}可以獲得{col1}神賜{white}。\n前往{col1}神祇{white}選單購買吧（按 {col1}" .. str .. "{white} 鍵）！")
     end
   end
 
@@ -2253,7 +2250,7 @@ function G_stateGame:processTrackableAnimal(animal, t)
     if tools.random(100) > 90 then
       local dist = math.max(math.abs(animal.position.x - player.position.x), math.abs(animal.position.y - player.position.y))
       if self.actorManager.player and not self.actorManager.player.isSailing and dist < 2 then
-        self:addRisingTextToActorWithID(player.ID, "Prey escaped!", colourList[ORANGE], nil, nil, nil, "")
+        self:addRisingTextToActorWithID(player.ID, "獵物逃脫了！", colourList[ORANGE], nil, nil, nil, "")
         self:delayTrackableAnimalReappearance(animal)
         return
       end
@@ -2367,7 +2364,7 @@ function G_stateGame:reportAnimalMove(animal)
     local ang = vec:angle()
     while ang < 0 do ang = ang + 360 end
     local text = tools.getTextDirection8FromAngle(ang)
-    self:addRisingTextToActorWithID(player.ID, "Something is " .. text .. "!", colourList[RED], nil, nil, nil, nil)
+    self:addRisingTextToActorWithID(player.ID, "某個東西在" .. text .. "方向！", colourList[RED], nil, nil, nil, nil)
   end
 end
 
@@ -2711,7 +2708,7 @@ function G_stateGame:update(dt)
 --  G_stateGame.UICategories = { "Character", "Inventory", "Notes", "Map", "Options" }
 
 --  if self.speechArea:isPropertyNonZero("gods_panel_available") and not self:hasKilledGods() then
-    G_stateGame.UICategories = { "Character", "Inventory", "Gods", "Notes", "Map", "Options" }
+    G_stateGame.UICategories = { "角色", "背包", "神祇", "筆記", "地圖", "選項" }
 --  end
 
   -- Uncomment if players complain of frame-issues
@@ -2828,7 +2825,7 @@ function G_stateGame:update(dt)
 --[[    if false then -- G_Keyboard.isKeyPressed(G_Globals.keyPause) then
       if not self.textInputBox.isOpen and not self.numberInputBox.isOpen and not self.speechArea.isOpen and not G_Console.isOn then
         self.paused = not self.paused
-        if self.paused then self:addText("Paused.") else self:addText("Unpaused.") end
+        if self.paused then self:addText("已暫停。") else self:addText("已繼續。") end
       end
     end]]
 
@@ -3019,7 +3016,7 @@ function G_stateGame:getUIInput()
   if G_Input.isPressed(IM_INPUT.ranged) then
     if self.isTargetingLocation then
       self:stopTargetingLocation()
-      self:addText("Canceled targeting.")
+      self:addText("已取消瞄準。")
       G_playSound("button_click_80_percent")
 
       return true
@@ -3027,7 +3024,7 @@ function G_stateGame:getUIInput()
 
     if self.isTargetingDirection then
       self:stopTargetingDirection()
-      self:addText("Canceled targeting.")
+      self:addText("已取消瞄準。")
       G_playSound("button_click_80_percent")
 
       return true
@@ -3062,7 +3059,7 @@ function G_stateGame:getUIInput()
 
     if self.isTargetingLocation then
       self:stopTargetingLocation()
-      self:addText("Canceled targeting.")
+      self:addText("已取消瞄準。")
       G_playSound("button_click_80_percent")
 
       return true
@@ -3070,7 +3067,7 @@ function G_stateGame:getUIInput()
 
     if self.isTargetingDirection then
       self:stopTargetingDirection()
-      self:addText("Canceled targeting.")
+      self:addText("已取消瞄準。")
       G_playSound("button_click_80_percent")
 
       return true
@@ -3505,7 +3502,7 @@ function G_stateGame:getPlayerInput()
   if G_Keyboard.isKeyPressed("f11") or ((G_Keyboard.isKeyPressed("return") or G_Keyboard.isKeyPressed("kpenter")) and (G_Keyboard.isKeyPressed("lalt") or G_Keyboard.isKeyPressed("ralt"))) then
     self:setFullscreen(not G_Options.isFullscreen)
     -- Re-open the options screen to reflect the new changes
-    if self.multiChoiceBox.isOpen and self.multiChoiceBox.bodyText == "Options" then
+    if self.multiChoiceBox.isOpen and self.multiChoiceBox.bodyText == "選項" then
       self:openOptionsScreen()
     end
     return
@@ -3514,7 +3511,7 @@ function G_stateGame:getPlayerInput()
   if G_Keyboard.isKeyPressed("f6") then
     self:setScanlines(not G_Options.crtEmulation)
     -- Re-open the options screen to reflect the new changes
-    if self.multiChoiceBox.isOpen and self.multiChoiceBox.bodyText == "Options" then
+    if self.multiChoiceBox.isOpen and self.multiChoiceBox.bodyText == "選項" then
       self:openOptionsScreen()
     end
     return
@@ -3799,7 +3796,7 @@ function G_stateGame:getPlayerInput()
 
           if not G_SilentWait then
             local label = nil
-            self:addRisingTextToActorWithID(player.ID, "Wait", colourList[WHITE], nil,    nil,        nil,  label)
+            self:addRisingTextToActorWithID(player.ID, "等待", colourList[WHITE], nil,    nil,        nil,  label)
           end
 
           self:processAreaTriggers()
@@ -3876,10 +3873,10 @@ function G_stateGame:getPlayerInput()
           G_playSound("change_target")
         else
           if self:isWorldOutside() then
-            self:addRisingTextToActorWithID(player.ID, "No targeting in the Overworld", { 1, 1, 1, 1 })
+            self:addRisingTextToActorWithID(player.ID, "無法在大地圖瞄準", { 1, 1, 1, 1 })
             G_playSFXRSound("error")
           else
-            self:addRisingTextToActorWithID(player.ID, "Targets cleared", { 1, 1, 1, 1 })
+            self:addRisingTextToActorWithID(player.ID, "已清除目標", { 1, 1, 1, 1 })
             G_playSound("change_target_to_none")
           end
         end
@@ -4263,7 +4260,7 @@ function G_stateGame:getFiringErrors()
     if self:isSkillUsableByPlayer("playerCannon") then
       return nil
     else
-      return "Cannon still reloading"
+      return "船砲仍在裝填"
     end
   elseif self:isSkillUsableByPlayer("rangedWeapon") then
     if player.rangedInventoryID ~= 0 then
@@ -4271,18 +4268,18 @@ function G_stateGame:getFiringErrors()
       if ammo and ammo > 0 then
         return nil
       else
-        return "No ammunition!"
+        return "沒有彈藥！"
       end
     end
-    return "No ranged weapon equipped."
+    return "未裝備遠程武器。"
   end
 
   local w = player:getAmmoObjectDataForCurrentRangedWeapon()
   if self:isWorldOutside() then
-    return "Cannot use this ability in the Overworld view."
+    return "無法在大地圖視角使用此能力。"
     --    return "Cannot use this ability " .. self:getModifiedObjectName(w) .. " in the Overworld view."
   end
-  return "Still preparing " .. self:getModifiedObjectName(w, nil, nil)
+  return "正在準備" .. self:getModifiedObjectName(w, nil, nil)
 end
 
 ------------------------------------------------------------------------------------
@@ -4320,26 +4317,26 @@ function G_stateGame:checkForTrapAtMapXYZeroIndexed(x, y, guaranteed)
     if trap.data == "spikes" and root ~= "trapSpikesOn" and root ~= "trapSpikesOff" and (self:rollForPerception() or guaranteed) then
       self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(x, y, "trapSpikesOff")
       spotted_new_trap = true
-      trap_name = "a spike trap"
+      trap_name = "尖刺陷阱"
     elseif trap.data == "trapdoor" and root ~= "trapdoorOpen" and root ~= "trapdoorClosed" and (self:rollForPerception() or guaranteed) then
       self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(x, y, "trapdoorClosed")
       spotted_new_trap = true
-      trap_name = "a trapdoor"
+      trap_name = "落穴陷阱"
     elseif trap.data == "flame" and root ~= "fireTrapOff" and root ~= "fire" and root ~= "embers" and root ~= "deadEmbers" and (self:rollForPerception() or guaranteed) then
       self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(x, y, "fireTrapOff")
       spotted_new_trap = true
-      trap_name = "a fire trap"
+      trap_name = "火焰陷阱"
     elseif trap.data == "amber" and root ~= "amberTrapOn" and root ~= "amberTrapOff" and (self:rollForPerception() or guaranteed) then
       self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(x, y, "amberTrapOff")
       spotted_new_trap = true
-      trap_name = "an amber trap" -- The 'n' is to form the word
+      trap_name = "琥珀陷阱"
     else
       if root ~= "amberTrapOn" and root ~= "playerTrapOn" and root ~= "amberTrapOff" and (self:rollForPerception() or guaranteed) then
         for k, v in pairs(G_Globals.gasTrapTypeData) do
           if trap.data == k then
             self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(x, y, "amberTrapOff")
             spotted_new_trap = true
-            trap_name = "a " .. v.name .. " gas trap"
+            trap_name = v.name .. "氣體陷阱"
             break
           end
         end
@@ -4349,9 +4346,9 @@ function G_stateGame:checkForTrapAtMapXYZeroIndexed(x, y, guaranteed)
 
   if spotted_new_trap then
     local ex, ey = self.map:convertMapXYToWorldXY(x, y)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Trap spotted!", colourList[WHITE])
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "發現陷阱！", colourList[WHITE])
     self:startWhiteFlash()
-    self:addText("You spot {col1}" .. trap_name .. "{white}!")
+    self:addText("你發現了{col1}" .. trap_name .. "{white}！")
     return trap
   end
 end
@@ -4379,9 +4376,9 @@ function G_stateGame:checkForSecretDoorAtMapXYZeroIndexed(x, y, guaranteed)
       G_playSFXRSound("spotted_hidden")
       self:recordUnlockedData({location = self.currentWorldName, x = x, y = y})
 
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Secret door spotted!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "發現秘密門！", colourList[WHITE])
       self:startWhiteFlash()
-      self:addText("You spot a secret door!")
+      self:addText("你發現了一扇秘密門！")
     end
   end
 end
@@ -4502,7 +4499,7 @@ function G_stateGame:performOverworldFeatureCheck()
     end
 
     if found_ruin then
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Found Lesser Ruins!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "發現遺跡（小型）！", colourList[WHITE])
       G_playSFXRSound("spotted_hidden")
     end
 
@@ -4527,7 +4524,7 @@ function G_stateGame:performOverworldFeatureCheck()
 
     if self:isKindlingAtWorldXY(pos.x, pos.y) then
       self:tutorial("kindling_here")
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Kindling here!", colourList[WHITE])
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "這裡有引火物！", colourList[WHITE])
     elseif found_kindling then
       --      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Kindling nearby!", colourList[WHITE])
       self:tutorial("kindling_nearby")
@@ -4704,8 +4701,8 @@ function G_stateGame:processActionKeys()
       local skill = self.skillTree.skillBindings[i]
       if skill ~= nil then
         if self.actorManager.player.isNegated then
-          self:addRisingTextToActorWithID(self.actorManager.player.ID, "Negated!", colourList[WHITE])
-          self:addText("Gifts not usable while {col1}Negated{white}!")
+          self:addRisingTextToActorWithID(self.actorManager.player.ID, "無效！", colourList[WHITE])
+          self:addText("處於{col1}無效{white}狀態時無法使用神賜！")
           G_playSFXRSound("error")
           return
         else
@@ -4904,7 +4901,7 @@ function G_stateGame:processUICategoryKeys()
   end
 
   if G_Input.isPressed(IM_INPUT.confirm) or clicked_cat then
-    if G_stateGame.UICategories[self.UICategoryIndex] == "Inventory" and self.isAnimationBlocking then
+    if G_stateGame.UICategories[self.UICategoryIndex] == "背包" and self.isAnimationBlocking then
       if self.isAnimationBlocking then
         G_playSFXRSound("error")
         self:openAlertBox("你不能在戰鬥中查看背包.")
@@ -4915,26 +4912,26 @@ function G_stateGame:processUICategoryKeys()
 
       self:toggleIsTopMenuOpen()
 
-      if cat == "Character" then
+      if cat == "角色" then
         self.showCharacterPanel = true
         G_playSound("page_open")
         return true
-      elseif cat == "Inventory" then
+      elseif cat == "背包" then
         self:setIsInventoryPanelOpen(not self.inventoryPanel.isOpen)
         return true
-      elseif cat == "Notes" then
+      elseif cat == "筆記" then
         self:setIsNotePanelOpen(not self.notePanel.isOpen)
         return true
-      elseif cat == "Map" then
+      elseif cat == "地圖" then
         if not self.isMapOpen then
           self:toggleMap()
           G_playSound("page_open") -- Opening map
           return true
         end
-      elseif cat == "Gods" then
+      elseif cat == "神祇" then
         self:setIsSkillTreeOpen(true)
         return true
-      elseif cat == "Options" then
+      elseif cat == "選項" then
         self:openOptionsScreen()
         return true
       end
@@ -5026,7 +5023,7 @@ function G_stateGame:draw()
       y = 0
       w = G_Globals.screenWidth - 30
     end
-    love.graphics.printf("Slowed: " .. time, x, y, w, "center")
+    love.graphics.printf("遲緩：" .. time, x, y, w, "center")
   end
 
   self:drawRisingText(wx, wy)
@@ -5262,66 +5259,66 @@ function G_stateGame:draw()
       self.helpText = love.graphics.newText(G_Globals.mainFont, "")
 
       if self.leftHandUIFraction == 0 then
-        self.helpText:addf({G_SecondaryColour, "Gods Status", {1,1,1,1}, ": Dots are unspent ", G_SecondaryColour, "Devotion", {1,1,1,1}, ", icons fill as ", G_SecondaryColour, "Sin", {1,1,1}, " rises"}, 1280, "left", 201, 3, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Health",      {1,1,1,1}, ": You die when it reaches zero"},                                             1280, "left", 41, 43, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Poise",       {1,1,1,1}, ": protects ", G_SecondaryColour, "Health"},                                   1280, "left", 41, 68, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Energy",      {1,1,1,1}, ": spent when using ", G_SecondaryColour, "Skills"},                           1280, "left", 41, 93, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Food",        {1,1,1,1}, ": alters the speed of ", G_SecondaryColour, "Poise", {1,1,1,1}, " recharge"}, 1280, "left", 41, 118, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Oil",         {1,1,1,1}, ": Fuel for the ", G_SecondaryColour, "Amberbane Ward"},                       1280, "left", 41, 142, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Ammo",        {1,1,1,1}, ": arrows, stones etc. for your ", G_SecondaryColour, "Ranged Weapon"},        1280, "left", 41, 166, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Moon-phase", {1,1,1,1}, " and ", G_SecondaryColour, "Clock"},                                           1280, "left", 70, 192, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Current\nStatus\nChanges"},                                                                             1280, "left", 30, 392, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "神祇狀態", {1,1,1,1}, "：圓點代表未使用的", G_SecondaryColour, "虔誠度", {1,1,1,1}, "，圖示會隨", G_SecondaryColour, "罪孽", {1,1,1}, "上升而填滿"}, 1280, "left", 201, 3, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "生命", {1,1,1,1}, "：歸零時便會死亡"},                                             1280, "left", 41, 43, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "架勢", {1,1,1,1}, "：保護", G_SecondaryColour, "生命"},                              1280, "left", 41, 68, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "能量", {1,1,1,1}, "：使用", G_SecondaryColour, "技能", "時消耗"},                    1280, "left", 41, 93, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "食物", {1,1,1,1}, "：影響", G_SecondaryColour, "架勢", {1,1,1,1}, "的回復速度"},    1280, "left", 41, 118, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "油液", {1,1,1,1}, "：", G_SecondaryColour, "琥珀結界", "的燃料"},                 1280, "left", 41, 142, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "彈藥", {1,1,1,1}, "：箭矢、石塊等", G_SecondaryColour, "遠程武器", "耗材"},         1280, "left", 41, 166, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "月相", {1,1,1,1}, "與", G_SecondaryColour, "時間"},                                1280, "left", 70, 192, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "目前\n狀態\n變化"},                                                                  1280, "left", 30, 392, 0, 1, 1)
 
-        self.helpText:addf({{1,1,1,1},          "Open ", G_SecondaryColour, "Top Menu"                                  }, 400, "right", 1162-405, 1, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour,  "Wait ", {1,1,1,1}, "a turn"                                            }, 400, "right", 1162-405, 32, 0, 1, 1)
-        self.helpText:addf({{1,1,1,1},          "Fire ", G_SecondaryColour, "Ranged Weapon"                             }, 400, "right", 1162-405, 106, 0, 1, 1)
-        self.helpText:addf({{1,1,1,1},          "Toggle ", G_SecondaryColour, "Quiet Mode\n", {1,1,1,1}, "(Move slowly and stealthily)"}, 400, "right", 1162-405, 183, 0, 1, 1)
-        self.helpText:addf({{1,1,1,1},          "Cycle through ", G_SecondaryColour, "Targets"                          }, 400, "right", 1162-405, 261, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour,  "Safety\n", {1,1,1,1},"(Toggles hurting Allies)"                 }, 400, "right", 1162-405, 336, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour,  "Swap ", {1,1,1,1},"position with a neighbour"                          }, 400, "right", 1162-405, 413, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour,  "Yell ", {1,1,1,1}, "something"                                         }, 400, "right", 1162-405, 488, 0, 1, 1)
-        self.helpText:addf({{1,1,1,1},          "View the ", G_SecondaryColour, "Text Log"                              }, 400, "right", 1162-405, 566, 0, 1, 1)
-        self.helpText:addf({{1,1,1,1},          "Perform a", G_SecondaryColour, " Default Action"                        }, 400, "right", 1162-405, 644, 0, 1, 1)
-        self.helpText:addf({{1,1,1,1}, "User Defined Shortcuts"                                                         }, 272, "center", 630-136, 682, 0, 1, 1)
+        self.helpText:addf({{1,1,1,1},          "開啟", G_SecondaryColour, "頂端選單"                                  }, 400, "right", 1162-405, 1, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour,  "等待", {1,1,1,1}, "一回合"                                            }, 400, "right", 1162-405, 32, 0, 1, 1)
+        self.helpText:addf({{1,1,1,1},          "發射", G_SecondaryColour, "遠程武器"                             }, 400, "right", 1162-405, 106, 0, 1, 1)
+        self.helpText:addf({{1,1,1,1},          "切換", G_SecondaryColour, "潛行模式\n", {1,1,1,1}, "（緩慢且隱密地移動）"}, 400, "right", 1162-405, 183, 0, 1, 1)
+        self.helpText:addf({{1,1,1,1},          "循環切換", G_SecondaryColour, "目標"                          }, 400, "right", 1162-405, 261, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour,  "安全模式\n", {1,1,1,1},"（切換是否傷害友軍）"                 }, 400, "right", 1162-405, 336, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour,  "換位", {1,1,1,1},"，與鄰近角色交換位置"                          }, 400, "right", 1162-405, 413, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour,  "喊話"                                         }, 400, "right", 1162-405, 488, 0, 1, 1)
+        self.helpText:addf({{1,1,1,1},          "查看", G_SecondaryColour, "文字紀錄"                              }, 400, "right", 1162-405, 566, 0, 1, 1)
+        self.helpText:addf({{1,1,1,1},          "執行", G_SecondaryColour, "預設動作"                        }, 400, "right", 1162-405, 644, 0, 1, 1)
+        self.helpText:addf({{1,1,1,1}, "自訂快捷鍵"                                                         }, 272, "center", 630-136, 682, 0, 1, 1)
       else
-        self.helpText:addf({{1,1,1,1},          "Open ", G_SecondaryColour, "Top Menu"                                  }, 392, "right", 1162-405, 1, 0, 1, 1)
+        self.helpText:addf({{1,1,1,1},          "開啟", G_SecondaryColour, "頂端選單"                                  }, 392, "right", 1162-405, 1, 0, 1, 1)
 
-        self.helpText:addf({G_SecondaryColour, "Moon-phase", {1,1,1,1}, " and ", G_SecondaryColour, "Clock"}, 1280, "left", 148, 27, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "月相", {1,1,1,1}, "與", G_SecondaryColour, "時間"}, 1280, "left", 148, 27, 0, 1, 1)
 
-        self.helpText:addf({G_SecondaryColour, "Health"},1280, "left", 36,    58,   0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Poise"}, 1280, "left", 312,   58,   0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Energy"},1280, "left", 448,   58,   0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Food"},  1280, "left", 36,    86,   0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Oil"},   1280, "left", 174,   86,   0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Speed"}, 1280, "left", 312,   86,   0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Ammo"},  1280, "left", 448,   86,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "生命"},1280, "left", 36,    58,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "架勢"}, 1280, "left", 312,   58,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "能量"},1280, "left", 448,   58,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "食物"},  1280, "left", 36,    86,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "油液"},   1280, "left", 174,   86,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "速度"}, 1280, "left", 312,   86,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "彈藥"},  1280, "left", 448,   86,   0, 1, 1)
 
-        self.helpText:addf({G_SecondaryColour, "Guineas", {1,1,1},  ": your money"},  1280, "left", 32,   114,   0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Gods Status", {1,1,1,1}, ": Dots are unspent ", G_SecondaryColour, "Devotion", {1,1,1,1}, ",\nicons fill as ", G_SecondaryColour, "Sin", {1,1,1}, " rises"}, 1280, "left", 150, 138, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Current Status Changes"}, 1280, "left", 174, 210, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Text Log"},               1280, "left", 228, 340, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "Main Action Shortcuts"},  1280, "left", 188, 480, 0, 1, 1)
-        self.helpText:addf({G_SecondaryColour, "User Defined Shortcuts"}, 1280, "left", 184, 615, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "幾尼", {1,1,1},  "：你持有的金錢"},  1280, "left", 32,   114,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "神祇狀態", {1,1,1,1}, "：圓點代表未使用的", G_SecondaryColour, "虔誠度", {1,1,1,1}, "，\n圖示會隨", G_SecondaryColour, "罪孽", {1,1,1}, "上升而填滿"}, 1280, "left", 150, 138, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "目前狀態變化"}, 1280, "left", 174, 210, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "文字紀錄"},               1280, "left", 228, 340, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "主要動作快捷鍵"},  1280, "left", 188, 480, 0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "自訂快捷鍵"}, 1280, "left", 184, 615, 0, 1, 1)
 
         -- Left half
-        self.helpText:addf({G_SecondaryColour, "Health\nPoise\nEnergy\nFood\nOil\nSpeed\nAmmo"},80, "right", 672,   58,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "生命\n架勢\n能量\n食物\n油液\n速度\n彈藥"},80, "right", 672,   58,   0, 1, 1)
         -- Right half
-        local str = {{1,1,1}, ": you die when this reaches 0\n: protects ", G_SecondaryColour, "Health\n", {1,1,1,1},
-        ": spent when using ", G_SecondaryColour, "Skills\n", {1,1,1,1}, ": alters the speed of ", G_SecondaryColour, "Poise", {1,1,1,1}, " recharge\n",
-        ": Fuel for the ", G_SecondaryColour, "Amberbane Ward\n", {1,1,1,1}, ": how quickly you perform actions\n: Ammunition for ", G_SecondaryColour, "Ranged Weapons"}
+        local str = {{1,1,1}, "：歸零時死亡\n：保護", G_SecondaryColour, "生命\n", {1,1,1,1},
+        "：使用", G_SecondaryColour, "技能", "時消耗\n", {1,1,1,1}, "：影響", G_SecondaryColour, "架勢", {1,1,1,1}, "的回復速度\n",
+        "：", G_SecondaryColour, "琥珀結界", "的燃料\n", {1,1,1,1}, "：影響行動速度\n：", G_SecondaryColour, "遠程武器", "的彈藥"}
         self.helpText:addf(str, 2000, "left", 752, 58,   0, 1, 1)
 
         -- Left half
-        self.helpText:addf({G_SecondaryColour, "Health\nPoise\nEnergy\nFood\nOil\nSpeed\nAmmo"},80, "right", 672,   58,   0, 1, 1)
+        self.helpText:addf({G_SecondaryColour, "生命\n架勢\n能量\n食物\n油液\n速度\n彈藥"},80, "right", 672,   58,   0, 1, 1)
         -- Right half
-        local str2 = {{1,1,1}, ": you die when this reaches 0\n: protects ", G_SecondaryColour, "Health\n", {1,1,1,1},
-        ": spent when using ", G_SecondaryColour, "Skills\n", {1,1,1,1}, ": alters the speed of ", G_SecondaryColour, "Poise", {1,1,1,1}, " recharge\n",
-        ": Fuel for the ", G_SecondaryColour, "Amberbane Ward\n", {1,1,1,1}, ": how quickly you perform actions\n: Ammunition for ", G_SecondaryColour, "Ranged Weapons"}
+        local str2 = {{1,1,1}, "：歸零時死亡\n：保護", G_SecondaryColour, "生命\n", {1,1,1,1},
+        "：使用", G_SecondaryColour, "技能", "時消耗\n", {1,1,1,1}, "：影響", G_SecondaryColour, "架勢", {1,1,1,1}, "的回復速度\n",
+        "：", G_SecondaryColour, "琥珀結界", "的燃料\n", {1,1,1,1}, "：影響行動速度\n：", G_SecondaryColour, "遠程武器", "的彈藥"}
         self.helpText:addf(str2, 2000, "left", 752, 58,   0, 1, 1)
 
-        self.helpText:addf({G_SecondaryColour, "Ranged\nWait\nQuiet\nTarget\nSafety\nSwap\nYell"},180, "right", 572,   500,   0, 1, 1)
-        local str3 = {{1,1,1}, ": fire your ", G_SecondaryColour, "Ranged Weapon\n", {1,1,1}, ": do nothing for a turn\n: toggle ", G_SecondaryColour, "Quiet Mode", {1,1,1}, " for stealth\n: cycle through", G_SecondaryColour, " Targets\n", {1,1,1},
-        ": toggle ability to hurt allies\n: switch position with someone else\n: shout something out loud"}
+        self.helpText:addf({G_SecondaryColour, "遠程\n等待\n潛行\n目標\n安全\n換位\n喊話"},180, "right", 572,   500,   0, 1, 1)
+        local str3 = {{1,1,1}, "：發射", G_SecondaryColour, "遠程武器\n", {1,1,1}, "：等待一回合\n：切換", G_SecondaryColour, "潛行模式", {1,1,1}, "\n：循環切換", G_SecondaryColour, "目標\n", {1,1,1},
+        "：切換是否能傷害友軍\n：與他人交換位置\n：大聲喊話"}
         self.helpText:addf(str3, 2000, "left", 752, 500,   0, 1, 1)
       end
     end
@@ -5906,7 +5903,7 @@ function G_stateGame:drawFinalSequence()
 
         由人們自己選擇，要將這片土地化為天堂或煉獄。
 
-        新的一天已然破曉。這是沒有虔誠、恩賜與罪孽的一天。
+        新的一天已然破曉。這是沒有虔誠、神賜與罪孽的一天。
 
         而黑夜，也將帶來截然不同的夢境。
 
@@ -6203,10 +6200,10 @@ function G_stateGame:drawVictory()
     if actor_data.prize then
       local object_data = self:getObjectDataWithObjectType(actor_data.prize)
       self.actorManager.player:addObjectToInventory(actor_data.prize)
-      self:openAlertBox("You gain an artifact:\nThe " .. object_data.name, nil, nil, 460)
+      self:openAlertBox("你獲得了神器：\n" .. object_data.name, nil, nil, 460)
 --      self.alertBox:setXYOffset(3 + G_CharacterDisplayWidth / 2, -100)
       self.alertBox:setNoBackground()
-      self:addText("You gain an artifact:\n{col1}The " .. object_data.name .. "{white}!")
+      self:addText("你獲得了神器：\n{col1}" .. object_data.name .. "{white}！")
     end
   end
 
@@ -6240,14 +6237,12 @@ function G_stateGame:drawVictory()
   local actor_data = self.actorManager:getActorDataForActorType(self.victoryActorType)
 
   local name = tools.firstToUpper(actor_data.displayName)
-  local link = " is"
 
   if self.victoryActorType == "bloody_twin_one" or self.victoryActorType == "bloody_twin_two" then
-    name = "The Bloody Twins"
-    link = " are"
+    name = "血腥雙子"
   end
 
-  local str = name .. link .. " defeated!"
+  local str = name .. "已被擊敗！"
 
   local cause = str or ""
   love.graphics.printf(cause, G_WorldDisplayX, text_end_y_offset + (G_Globals.screenHeight / 2) + offset, G_WorldDisplayWidth, "center")
@@ -6684,12 +6679,12 @@ function G_stateGame:drawActorNameTag(t, x, y)
 
     -- A horrible, horrible hack
     if name == "Nevin" and not self.speechArea.properties["knowOfNevin"] then
-      name = "Shell"
+      name = "軀殼"
     end
 
     -- A horrible, horrible hack
     if name == "Roche" then
-      name = "Hermit"
+      name = "隱士"
     end
 
     local role = t:getDisplayRoleName() -- This is displayed UNDER the name of the character
@@ -6701,7 +6696,7 @@ function G_stateGame:drawActorNameTag(t, x, y)
           local r = G_Globals.actorTypeToRole[t.actorType]
           if r then role = tools.firstToUpper(r) end
         else
-          role = CEconomy.economyNames[t.villageName] or "Nowhere"
+          role = CEconomy.economyNames[t.villageName] or "無名之地"
         end
 
         if role then
@@ -7786,7 +7781,7 @@ function G_stateGame:updateFerryTime(dt)
 
       local x2, y2 = self.triggerData:findTriggerXYOnLevelWithAction(gOverworldName, self.ferryDestination)
       assert(self.ferryDestination, "No teleport trigger found for: " .. self.ferryDestination)
-      self:addText("You board the ferry and head to open sea!")
+      self:addText("你登上渡船，朝大海航去！")
 
       playerStats.postFerryX = x2
       playerStats.postFerryY = y2
@@ -7799,7 +7794,7 @@ function G_stateGame:updateFerryTime(dt)
       playerStats.postFerryX = nil
       playerStats.postFerryY = nil
 
-      self:addText("You arrive at your destination.")
+      self:addText("你抵達了目的地。")
 
       local ticks = math.floor(calendar.ticksPerDay / 3)
       self:addTicksToCalendar(ticks)
@@ -7837,7 +7832,7 @@ function G_stateGame:unlockArena()
 
   G_startScreenShakeTimeAndPower(0.5, 20)
   playerStats.arenaStage = -1
-  self:addText("Completed the {col1}Lament Gauntlet{white}: stage " .. depth .. "!")
+  self:addText("完成了{col1}哀歌試煉{white}：第 " .. depth .. " 階！")
 end
 ----------------------------------------------------------------------------------------------------------------
 function G_stateGame:checkForArenaEnd()
@@ -8260,7 +8255,7 @@ function G_stateGame:fixedUpdate()
     playerStats.currentAttributes.poise = 0
     player:setRecoilTime(G_Globals.recoilTime * 3)
     self:addCommotionXYSize(player.position.x, player.position.y, 10, player.ID) -- BANG
-    self:addText("You lose {col2}" .. health_loss .. "{white} health from the fall!")
+    self:addText("墜落使你損失了 {col2}" .. health_loss .. "{white} 點生命值！")
 
     self:breakPotions(self.actorManager.player)
 
@@ -8413,13 +8408,13 @@ function G_stateGame:fixedUpdate()
     self:performWaitUpkeep()
     self.actorManager.player:reportSlowCellsUnderfoot()
     if self:isSleathenAtWorldXY(self.actorManager.player.position.x, self.actorManager.player.position.y) then
-      self:addRisingTextToActorWithID(player.ID, "Sleathen is here!", colourList[RED], nil, nil, nil, nil)
+      self:addRisingTextToActorWithID(player.ID, "斯萊森就在這裡！", colourList[RED], nil, nil, nil, nil)
       self:addCorruptionEffect()
       G_playSFXRSound("alerted", 1, "alert")
     end
 
     if self:getCallShipPosition() then
-      self:addRisingTextToActorWithID(self.actorManager.player.ID, "Jetty here!", {0,1,0,1})
+      self:addRisingTextToActorWithID(self.actorManager.player.ID, "這裡有碼頭！", {0,1,0,1})
     end
 
     -- Check if I've detected a world event
@@ -8785,7 +8780,7 @@ local gBellEffectArray = {
 {name = "bellReaper",         totalCountdown = 14000, func = G_stateGame.bellSummonReapers,         destroyBellsOnActivation = true, warningText = "你察覺到{col2}死亡{white}正潛伏在視線之外！"},
 {name = "bellGoose",          totalCountdown = 14000, func = G_stateGame.bellSummonEvilGoose,       destroyBellsOnActivation = true, warningText = "你察覺到一股{col2}羽翼的狂怒{white}！"},
 {name = "bellDoppelganger",   totalCountdown = 14000, func = G_stateGame.bellSummonDoppelganger,    destroyBellsOnActivation = true, warningText = "你察覺到某種{col2}熟悉卻邪惡{white}的氣息！"},
-{name = "bellRaiseDead",      totalCountdown = 14000, func = G_stateGame.bellRaiseDead,             destroyBellsOnActivation = true, warningText = "你聞到了{col2}腐朽的惡臭{white}！"},
+{name = "bellRaiseDead",      totalCountdown = 14000, func = G_stateGame.bellRaiseDead,             destroyBellsOnActivation = true, warningText = "你聞到了{col2}腐敗的惡臭{white}！"},
 {name = "bellAmber",          totalCountdown = 14000, func = G_stateGame.bellAmberDungeon,          destroyBellsOnActivation = true, warningText = "你聞到了初生{col2}琥珀{white}的氣味！"},
 {name = "bellDarkness",       totalCountdown = 14000, func = G_stateGame.bellDarkenDungeon,         destroyBellsOnActivation = true, warningText = "你感覺到{col2}空氣變得越來越濃稠{white}！"},
 {name = "bellEnrage",         totalCountdown = 14000, func = G_stateGame.bellEnrageMonsters,        destroyBellsOnActivation = true, warningText = "你察覺到一股{col2}嗜血的殺意{white}！"},
@@ -8945,7 +8940,7 @@ function G_stateGame:startBadEndingSequence()
     end
 
     self.slowTextDrawer:setText("你坐在王座上。",                               x, G_WorldDisplayY + y_offset, text_time, box_width)
-    self.slowTextDrawer:setText("你，" .. playerStats.name .. "。卡萊德拉的新大主教！", x, G_WorldDisplayY + y_offset + 20, text_time, box_width)
+    self.slowTextDrawer:setText("你，" .. playerStats.name .. "。卡爾德拉的新大主教！", x, G_WorldDisplayY + y_offset + 20, text_time, box_width)
     self.slowTextDrawer:setText("但...有些事情...非常不對。",                     x, G_WorldDisplayY + y_offset + 40, text_time, box_width)
 
     self.sequencePlayer:addEvent("ENDGAME", G_stateGame.lightning, self, text_time * 6 + 1)
@@ -9104,10 +9099,10 @@ function G_stateGame:startSleepingInBed(index, choice)
   local sleep_quality_mult = 1
   playerStats.currentSleepIsIllegal = false
 
-  if choice == "Sleep sneakily (no food)" then
+  if choice == "Sleep sneakily (no food)" or choice == "偷偷睡覺（無餐點）" or choice == "偷偷睡覺" then
     sleep_quality_mult = 0.5
     playerStats.currentSleepIsIllegal = true
-  elseif choice == "Pay" then
+  elseif choice == "Pay" or choice == "付錢" then
     local price = self.economy:getNonObjectActualPrice(G_Globals.innCost)
     self:alterMoney( -price)
 --    self:alterFood(100)
@@ -9299,7 +9294,7 @@ function G_stateGame:startBrewingPotion(id)
       LogInfo("Original object type: " .. original_item.objectType .. "=" .. result_name)
 
       local result_object = self:getObjectDataWithObjectType(result_name)
-      list[i] = v .. brewingPotionInfoStartChars .. "makes " .. result_object.name .. brewingPotionInfoEndChars
+      list[i] = v .. brewingPotionInfoStartChars .. "可製成 " .. result_object.name .. brewingPotionInfoEndChars
     end
   end
 
@@ -9360,7 +9355,7 @@ function G_stateGame:finishShattering(index, item, item_id)
 
   if self:canAffordGifts() then
     local str = G_getGodsScreenGlyphString():upper()
-    self:addText("你有足夠的{col1}虔誠{white}可以獲得一項{col1}恩賜{white}。\n前往{col1}神明{white}選單購買（按 {col1}" .. str .. "{white}）！")
+    self:addText("你有足夠的{col1}虔誠度{white}可以獲得一項{col1}神賜{white}。\n前往{col1}神明{white}選單購買（按 {col1}" .. str .. "{white}）！")
   end
 end
 
@@ -9657,7 +9652,7 @@ function G_stateGame:finishUsingPotion(index, item, id)
     index = 3
   end
 
-  if item == "Discard contents?" then
+  if item == "Discard contents?" or item == "倒掉內容物？" then
     -- Check if this potion is flammable, and if not, surround the area with the appropriate effect, quenching flames
     local player = self.actorManager.player
     self:explodeTile(player.position.x, player.position.y, item.useFX1, item.useVar1)
@@ -9666,14 +9661,14 @@ function G_stateGame:finishUsingPotion(index, item, id)
 
     self:swapItemWithID(id, "empty_flask")
     G_playSFXRSound("pour_out")
-  elseif item == "Throw?" then
+  elseif item == "Throw?" or item == "投擲？" then
     self:throwItemWithID(id)
-  elseif item == "Ring?" then
+  elseif item == "Ring?" or item == "敲響？" then
     self:useItemWithInventoryIndex(id)
-  elseif item == "Apply?" or item == "Drink?" then
+  elseif item == "Apply?" or item == "Drink?" or item == "塗抹？" or item == "飲用？" then
     self:useItemWithInventoryIndex(id)
     self.actorManager.player:addObjectToInventory("empty_flask")
-  elseif item == "Pour into Ward?" then
+  elseif item == "Pour into Ward?" or item == "倒入結界中？" then
     self:useItemWithInventoryIndex(id)
     self.actorManager.player:addObjectToInventory("empty_flask")
   end
@@ -10208,7 +10203,7 @@ function G_stateGame:openOptionsScreen()
     list = { music_vol, sound_vol, scanlines_no_f6, no_ui, no_fade_shortcuts, no_edge_icons, tuts, no_strobe, jukebox, show_help, show_stats, "存檔並離開" }
   end
 
-  self.multiChoiceBox:setActive("Options", "Options", list, self.changeOptions, self, true, "no_data", 16)
+  self.multiChoiceBox:setActive("選項", "選項", list, self.changeOptions, self, true, "no_data", 16)
   self.multiChoiceBox:setCloseKey(G_Globals.keyOptions)
   self.multiChoiceBox:addCloseCallback(self, G_stateGame.saveOptions)
 end
@@ -10299,9 +10294,9 @@ function G_stateGame:showStatistics()
   str = str .. string.format("  {col2}盾牌格擋：{white}           %6d {col1}| {col2}施放法術：{white}           %6d   \n", playerStats.funStats.timesBlocked,      playerStats.funStats.spellsCast)
   str = str .. string.format("  {col2}承受傷害：{white}           %6d {col1}| {col2}造成傷害：{white}           %6d   \n", playerStats.funStats.totalDamageTaken,  playerStats.funStats.totalDamageInflicted)
   str = str .. string.format("  {col2}犯下罪行：{white}           %6d {col1}| {col2}供奉神像：{white}           %6d   \n", playerStats.funStats.sinsCommitted,     playerStats.funStats.iconsOffered)
-  str = str .. string.format("  {col2}使用恩賜：{white}           %6d {col1}| {col2}使用狼之恩賜：{white}       %6d   \n", playerStats.funStats.giftsUsed,         playerStats.funStats.wolfGiftsUsed)
-  str = str .. string.format("  {col2}使用女巫恩賜：{white}       %6d {col1}| {col2}使用丑角恩賜：{white}       %6d   \n", playerStats.funStats.witchGiftsUsed,    playerStats.funStats.harlequinGiftsUsed)
-  str = str .. string.format("  {col2}使用天使恩賜：{white}       %6d {col1}| {col2}使用塵埃恩賜：{white}       %6d   \n", playerStats.funStats.angelsGiftsUsed,   playerStats.funStats.dustGiftsUsed)
+  str = str .. string.format("  {col2}使用神賜：{white}           %6d {col1}| {col2}使用狼之神賜：{white}       %6d   \n", playerStats.funStats.giftsUsed,         playerStats.funStats.wolfGiftsUsed)
+  str = str .. string.format("  {col2}使用女巫神賜：{white}       %6d {col1}| {col2}使用丑角神賜：{white}       %6d   \n", playerStats.funStats.witchGiftsUsed,    playerStats.funStats.harlequinGiftsUsed)
+  str = str .. string.format("  {col2}使用天使神賜：{white}       %6d {col1}| {col2}使用塵埃神賜：{white}       %6d   \n", playerStats.funStats.angelsGiftsUsed,   playerStats.funStats.dustGiftsUsed)
 
   self:openAlertBox(str, nil, nil, 710, "left", G_Globals.mainMonospaceFont)
 end
@@ -10311,12 +10306,12 @@ function G_stateGame:changeOptions(index, label, data)
     self:showQuitOption()
   end
 
-  if label == "Show Help" then
+  if label == "顯示說明" then
     self.isShowingHelp = not self.isShowingHelp
     return
   end
 
-  if label == "Show Statistics" then
+  if label == "顯示統計資料" then
     self:showStatistics()
     return
   end
@@ -10406,12 +10401,12 @@ function G_stateGame:showQuitOption()
   end
   self.confirmBox:setActive("Return to the {col2}Title Screen{white}?\nYou will lose all progress since the last {col1}autosave{white}!\n(Time since last {col1}autosave{white}: " .. str .. ")", "Yes", "No", self.quitGame, G_stateGame, nil, 480)
 ]]
-  self.confirmBox:setActive("儲存並返回\n{col2}標題畫面{white}?", "Yes", "No", self.quitGame, G_stateGame, nil)
+  self.confirmBox:setActive("儲存並返回\n{col2}標題畫面{white}?", "是", "否", self.quitGame, G_stateGame, nil)
 end
 
 --------------------------------------------------------
 function G_stateGame:showLeaveRelicDungeonOption()
-  self.confirmBox:setActive("返回地表?\n{col1}(地城將會重新配置)", "Yes", "No", self.leaveRelicDungeon, G_stateGame, nil, 300)
+  self.confirmBox:setActive("返回地表？\n{col1}(地城將會重新配置)", "是", "否", self.leaveRelicDungeon, G_stateGame, nil, 300)
 end
 
 --------------------------------------------------------
@@ -11130,7 +11125,7 @@ function G_stateGame:decayInventoryItems(t)
 
     if add_name ~= "" then
       local added_id = self.actorManager.player:addObjectToInventory(add_name) -- Add the object this turns into
-      new_name = " into " .. self.actorManager.player.inventory[added_id].name
+      new_name = "並變成了" .. self.actorManager.player.inventory[added_id].name
       if self.inventoryPanel:isObjectWithIDWornOrWielded(del_id) then -- And if it was wielded, swap the thing we're planning to add
         self.inventoryPanel:equipObjectWithID(del_id) -- Toggles the current thing
         self.inventoryPanel:equipObjectWithID(added_id)
@@ -11139,7 +11134,7 @@ function G_stateGame:decayInventoryItems(t)
 
     local count = self.inventoryPanel:reduceInventoryItemWithID(del_id)
 
-    self:addText(old_name .. " decayed" .. new_name .. ".")
+    self:addText(old_name .. "腐壞了" .. new_name .. "。")
   end
 end
 
@@ -11287,7 +11282,7 @@ function G_stateGame:targetThingAtWorldXY(x, y, allowing_reclick)
     -- Let players know the one condition they can alter to make the untargetable thing targetable
     local player = self.actorManager.player
     if player:getOrthogonalDistanceToActor(v) >= G_Globals.maxTargetDistance then
-      self:addRisingTextToActorWithID(v.ID, "Too far!", G_Globals.missColour)
+      self:addRisingTextToActorWithID(v.ID, "太遠了！", G_Globals.missColour)
       G_playSFXRSound("error")
       return true
     end
@@ -12062,7 +12057,7 @@ function G_stateGame:useItemWithInventoryIndex(id)
     end
 
     if item_data.category == "tool" or item_data.category == "wand" then
-      self.confirmBox:setActive("{col1}" .. item_data.name .. "{white} 已耗盡充能，由於你並未信奉{col1}塵埃之主{white}，無法修復它。\n要丟棄嗎？", "是", "否",
+      self.confirmBox:setActive("{col1}" .. item_data.name .. "{white} 已耗盡充能，由於你並未信奉{col1}塵埃領主{white}，無法修復它。\n要丟棄嗎？", "是", "否",
           self.discardObjectWithID, self, item_data.ID, 450)
       self:addRisingTextToActorWithID(self.actorManager.player.ID, "已耗盡！", colourList[WHITE])
     else
@@ -12140,7 +12135,7 @@ function G_stateGame:rant()
   end
   self:addCommotionXYSize(player.position.x, player.position.y, G_Globals.madnessCommotionRadius, player.ID)
 
-  self:openAlertBox("You are too Amber-addled to speak coherently.", nil, nil, 500)
+  self:openAlertBox("你受琥珀影響過深，無法清楚說話。", nil, nil, 500)
 --  self.alertBox:setXYOffset(3 + G_CharacterDisplayWidth / 2, -100)
   self.alertBox:setNoBackground()
 end
@@ -12155,7 +12150,7 @@ function G_stateGame:speakTo(t)
   end
 
   if player.isDeaf then
-    self:openAlertBox("You cannot converse. You are deaf!")
+    self:openAlertBox("你無法交談，因為你正處於沉默狀態！")
     return
   end
 
@@ -12178,7 +12173,7 @@ function G_stateGame:alterFood(t, no_torpor)
     self.actorManager.player:alterStatusEffectFractionAndReturnIfAffected("torpor", G_Globals.torporPerFoodUnit * t)
 
     if not old_torpid and self.actorManager.player["isTorpid"] then
-     self:addText("(You ate too much)")
+     self:addText("（你吃得太多了）")
     end
   end
 
@@ -12686,7 +12681,7 @@ function G_stateGame:payFineInOverworld()
   if fine > 0 then
     self:alterMoney( -fine)
     self.villageSim:setFine(town, 0)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Fine paid!", colourList[WHITE]) --, 20)
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "罰金已繳！", colourList[WHITE]) --, 20)
   end
 end
 
@@ -12756,8 +12751,8 @@ end
 function G_stateGame:attemptToPayForMercenary()
   local price = G_Globals.mercenaryCost
 
-  local currency = "Guineas"
-  if price == 1 then currency = "Guinea" end
+  local currency = "幾尼"
+  if price == 1 then currency = "幾尼" end
 
   if self:canAfford(price) then
     self.multiChoiceBox:setActive("傭兵", "要以每小時 {col1}" .. price .. " {white}" .. currency .. " 僱用{col2}傭兵{white}嗎？" .. self:getMoneyAsString(), { "僱用" }, G_stateGame.attemptToHireTarget, self, true)
@@ -12776,8 +12771,8 @@ function G_stateGame:attemptToPayFerryman()
     price = 0
   end
 
-  local currency = "Guineas"
-  if price == 1 then currency = "Guinea" end
+  local currency = "幾尼"
+  if price == 1 then currency = "幾尼" end
 
   local destination = "Barrow-Linn"
   if self.currentWorldName == "Barrow-Linn-Ferry" then
@@ -12799,8 +12794,8 @@ end
 function G_stateGame:attemptToPayForHostel()
   local price = self.economy:getNonObjectActualPrice(G_Globals.innCost)
 
-  local currency = "Guineas"
-  if price == 1 then currency = "Guinea" end
+  local currency = "幾尼"
+  if price == 1 then currency = "幾尼" end
 
    if self:canAfford(price) then
     self.multiChoiceBox:setActive("旅店", "想要一張床和一頓飯嗎？\n這會花費你 {col1}" .. price .. " {white}" .. currency .. "。" .. self:getMoneyAsString(), { "休息？" }, G_stateGame.attemptToRestAtInn, self, true)
@@ -12898,11 +12893,11 @@ end
 --------------------------------------------------------
 function G_stateGame:openBarmanScreen(barkeep)
   if not self:canAfford(G_Globals.barmanTownStandingCost) then
-    self:openAlertBox(" {col2}酒保{white}對你沒有 {col1}" .. G_Globals.barmanTownStandingCost .. " {white}Guineas 來支付服務費感到失望。" .. self:getMoneyAsString(), nil, nil, 450)
+    self:openAlertBox(" {col2}酒保{white}對你沒有 {col1}" .. G_Globals.barmanTownStandingCost .. " {white}幾尼來支付服務費感到失望。" .. self:getMoneyAsString(), nil, nil, 450)
     return
   end
 
-  local str = "要買 {col2}飲料{white} 和 {col2}提示{white} 嗎？\n(你有 {col1}" .. playerStats.money .. "{white} Guineas)"
+  local str = "要買 {col2}飲料{white} 和 {col2}提示{white} 嗎？\n(你有 {col1}" .. playerStats.money .. "{white} 幾尼)"
 
   self:animalCrossingSpeech(str, barkeep.gender == "male", barkeep.ID)
 
@@ -12913,9 +12908,9 @@ function G_stateGame:openBarmanScreen(barkeep)
   end
 
   if #options > 0 then
-    self.multiChoiceBox:setActive("Barkeep", str, options, G_stateGame.barmanOptions, self, true)
+    self.multiChoiceBox:setActive("酒保", str, options, G_stateGame.barmanOptions, self, true)
   else
-    self:addRisingTextToActorWithID(barkeep.ID, "(Busy!)", colourList[WHITE])
+    self:addRisingTextToActorWithID(barkeep.ID, "（忙碌中！）", colourList[WHITE])
   end
 end
 
@@ -12940,9 +12935,9 @@ function G_stateGame:openGuardScreen(guard)
   end
 
   if #options > 0 then
-    self.multiChoiceBox:setActive("Guard", str, options, G_stateGame.guardOptions, self, true)
+    self.multiChoiceBox:setActive("衛兵", str, options, G_stateGame.guardOptions, self, true)
   else
-    self:addRisingTextToActorWithID(guard.ID, "(On Duty!)", colourList[WHITE])
+    self:addRisingTextToActorWithID(guard.ID, "（值勤中！）", colourList[WHITE])
   end
 end
 
@@ -13062,11 +13057,11 @@ function G_stateGame:openNonFollowerScreen(follower)
   local tab = self:getFollowerStatTable(follower)
 
   local str = "{col1}" .. follower:getDisplayName() .. "{white}正在跟隨你。"
-  if follower.actorType ~= "mercenary" then str = "The " .. str end
+  if follower.actorType ~= "mercenary" then str = "這位" .. str end
   str = str .. tab.str
 
-  local options = self:addOptionsBasedOnTable({ "Ask to follow" }, tab)
-  self.multiChoiceBox:setActive("Merc", str, options, CActor.nonFollowerOptionsFunction, follower, true)
+  local options = self:addOptionsBasedOnTable({ "請求跟隨" }, tab)
+  self.multiChoiceBox:setActive("傭兵", str, options, CActor.nonFollowerOptionsFunction, follower, true)
 end
 
 ------------------------------------------------------------
@@ -13074,12 +13069,12 @@ function G_stateGame:openFollowerScreen(follower)
   local tab = self:getFollowerStatTable(follower)
   local str = "{col1}" .. follower:getDisplayName() .. "{white}正在跟隨你。"
 
-  if follower.actorType ~= "mercenary" then str = "The " .. str end
+  if follower.actorType ~= "mercenary" then str = "這位" .. str end
 
   str = str .. tab.str
 
-  local options = self:addOptionsBasedOnTable({ "Send away" }, tab)
-  self.multiChoiceBox:setActive("Merc", str, options, CActor.followerOptionsFunction, follower, true)
+  local options = self:addOptionsBasedOnTable({ "請求離開" }, tab)
+  self.multiChoiceBox:setActive("傭兵", str, options, CActor.followerOptionsFunction, follower, true)
 end
 
 ------------------------------------------------------------------
@@ -13087,13 +13082,13 @@ function G_stateGame:openMercenaryScreen(merc)
   local price = G_Globals.mercenaryCost --self.economy:getNonObjectActualPrice(gGlobals.mercenaryCost)
   local tab = self:getFollowerStatTable(merc)
 
-  local currency = "Guineas"
-  if price == 1 then currency = "Guinea" end
+  local currency = "幾尼"
+  if price == 1 then currency = "幾尼" end
 
   local str = "這名{col2}傭兵{white}每小時收費 {col1}" .. price .. " {white}" .. currency .. "。" .. self:getMoneyAsString() .. tab.str
 
-  local options = self:addOptionsBasedOnTable({ "Fire Sellsword" }, tab)
-  self.multiChoiceBox:setActive("Merc", str, options, CActor.mercenaryOptionsFunction, merc, true)
+  local options = self:addOptionsBasedOnTable({ "解僱傭兵" }, tab)
+  self.multiChoiceBox:setActive("傭兵", str, options, CActor.mercenaryOptionsFunction, merc, true)
 end
 
 ------------------------------------------------------------------
@@ -13222,7 +13217,7 @@ end
 function G_stateGame:addObjectToInventory(id, count)
   count = count or 1
   local data = self:getObjectDataWithObjectType(id)
-  self:addText("You got " .. count .. "x " .. data.name .. ".")
+  self:addText("你獲得了 " .. count .. " 個" .. data.name .. "。")
   self.actorManager.player:addObjectToInventory(id, count)
   self:updateAttributesAfterEquipmentAndStatusAlteration()
 end
@@ -13244,7 +13239,7 @@ function G_stateGame:startWarp()
     table.insert(levels, v.name)
   end
 
-  self.multiChoiceBox:setActive("LevelChoice", "Choose area to edit:", levels, G_stateGame.chooseLevel, self, true)
+  self.multiChoiceBox:setActive("選擇區域", "選擇要前往的區域：", levels, G_stateGame.chooseLevel, self, true)
 end
 
 --------------------------------------------------------
@@ -13334,13 +13329,13 @@ function G_stateGame:reportFormerPrisonersLeaving()
 
   local str = nil
   if visible_rescued == 1 and invisible_rescued == 0 then
-    str = "As you leave the level the prisoner you rescued presses something into your hand and walks away."
+    str = "你離開此層時，獲救的囚犯將某樣東西塞進你手中，隨即離去。"
   elseif visible_rescued > 1 then
-    str = "As you leave the level the prisoners you rescued press something into your hand and walk away."
+    str = "你離開此層時，獲救的囚犯們將某樣東西塞進你手中，隨即離去。"
   elseif invisible_rescued > 0 then
-    str = "As you leave the level you feel someone press something into your hand and hear them walk away."
+    str = "你離開此層時，感到有人將某樣東西塞進你手中，接著聽見離去的腳步聲。"
   elseif enemies_rescued > 0 then
-    str = "As you leave the level you hear cursing as the prisoner you rescued vanishes into the gloom."
+    str = "你離開此層時，聽見獲救的囚犯咒罵一聲，消失在黑暗之中。"
     self.alertBox:setActive(str, nil, nil, 350)
     self:addText(str)
     return
@@ -13358,7 +13353,7 @@ function G_stateGame:reportFormerPrisonersLeaving()
     local object_data = self:getObjectDataWithObjectType(name)
     local display_name = self:getModifiedObjectName(object_data)
 
-    str = str .. "\n\nYou received:\n{col2}" .. display_name .. "{white}!"
+    str = str .. "\n\n你獲得了：\n{col2}" .. display_name .. "{white}！"
     self.alertBox:setActive(str, nil, nil, 350)
     self:addText(str)
   end
@@ -13374,7 +13369,7 @@ function G_stateGame:changeDungeonLevelShallower(name)
   playerStats.bellTicks[current_world_data.name] = 0
 
   if playerStats.isTestingBoss then
-    self:openAlertBox("Thanks for testing this boss! Please use the Top Menu to quit this dungeon, delete your save and try another!", G_stateGame.resetGame, self, 450)
+    self:openAlertBox("感謝測試此頭目！請使用頂端選單離開地城、刪除存檔，並嘗試其他頭目！", G_stateGame.resetGame, self, 450)
     return
   end
 
@@ -13483,7 +13478,7 @@ function G_stateGame:changeDungeonLevelDeeper(name)
   end
 
   if self.triggerData:findTriggerXYOnLevelWithActionAndData(self.currentWorldName, "hidden_creature", "sack_goblin") then
-    self:addText("You sense a {col1}mischievous presence{white}!")
+    self:addText("你感覺到一股{col1}頑皮的氣息{white}！")
     G_playSound(tools.getRandomMemberUsingNormalRandom({"giggle1", "giggle2"}), 1, 0.8)
   end
 end
@@ -13580,9 +13575,9 @@ function G_stateGame:leaveRelicDungeon()
   G_playSFXRSound("zoom_out")
 
   if just_killed_tether_and_left_dungeon then
-    self:openAlertBox("As you emerge from the gloom, you notice the Amber has gone.\nAnd something strange and bright hangs upon the horizon.", nil, nil, 400)
+    self:openAlertBox("當你從幽暗中走出時，發現琥珀已經消失。\n地平線上懸著某種奇異而明亮的東西。", nil, nil, 400)
     self.alertBox:delay(2)
-    self:openAlertBox("Could this be the 'Sun' of ancient times?\nYou wonder what else might have changed in the world!", nil, nil, 400)
+    self:openAlertBox("這會是古時傳說中的「太陽」嗎？\n你不禁思索，這世界還發生了哪些變化！", nil, nil, 400)
   else
     self:updatePlayerStatsFromPlayerActor()
     self.alertBox:delay(2)
@@ -13678,7 +13673,7 @@ end
 --------------------------------------------------------
 function G_stateGame:fnRise()
   if self.currentWorldData.dungeonType == nil then
-    self:addText("For some reason the scroll has no effect. Could it be your location?")
+    self:addText("這張卷軸不知為何毫無效果。難道是位置不對？")
     return
   end
 
@@ -13738,13 +13733,13 @@ function G_stateGame:fnMap()
   if self.currentWorldName == gOverworldName then
     self.map:revealWorldAreaAtXYWithRadius(self.actorManager.player.position.x, self.actorManager.player.position.y, 10)
     self.forceFOVRecalculation = true
-    self:addText("The local area has been revealed!")
+    self:addText("附近區域已顯露！")
     return
   end
 
   self.map:revealWorldAreaAtXYWithRadius(self.actorManager.player.position.x, self.actorManager.player.position.y, 15)
   self.forceFOVRecalculation = true
-  self:addText("The area has been revealed!")
+  self:addText("此區域已顯露！")
 end
 
 ------------------------------------------------------------
@@ -13811,7 +13806,7 @@ function G_stateGame:revealTallThingsOnMap(pos, r)
   if self.currentWorldName == gOverworldName then
     self.map:revealWorldAreaOverHeightAtXYWithRadius(pos.x, pos.y, min_height, r)
     self.forceFOVRecalculation = true
-    self:addText("You peer into the ship's {col1}Lens{white}.")
+    self:addText("你望向船上的{col1}透鏡{white}。")
     return
   end
 end
@@ -13989,7 +13984,7 @@ function G_stateGame:fnUnlockWithPlate(data, actor)
 
   if not lock_exists then
     if not actor.isDeaf then
-      self:addText("You hear gears grind, but nothing more.")
+      self:addText("你聽見齒輪磨動的聲音，但沒有其他反應。")
     end
     return
   end
@@ -13998,13 +13993,13 @@ function G_stateGame:fnUnlockWithPlate(data, actor)
     if unlock_tile_data then
       self:addText(unlock_tile_data.text)
     else
-      self:addText("You feel gears turn beneath the floor.")
+      self:addText("你感覺齒輪在地板下轉動。")
     end
   elseif actor:getIsVisibleToPlayer() then
-    self:addText("YOu feel gears turn beneath the floor.")
+    self:addText("你感覺齒輪在地板下轉動。")
   end
 
-  actor:sayWithoutQuotes("<Clank!>") -- +1 on the countdown because we want it to go 3, 2, 1, and not 2, 1, 0
+  actor:sayWithoutQuotes("<喀噠！>") -- +1 on the countdown because we want it to go 3, 2, 1, and not 2, 1, 0
 
   G_playSFXRSound("door")
 end
@@ -14139,9 +14134,9 @@ function G_stateGame:fnTrap(data, actor, trigger, cannot_avoid)
     is_avoided = is_avoided or actor:didAvoidTrap()
     if is_avoided and not cannot_avoid then
       if actor.isPlayer then
-        self:addText("You narrowly avoid {col1}" .. trap_name .. "{white}!")
+        self:addText("你勉強避開了{col1}" .. trap_name .. "{white}！")
       elseif actor:getIsVisibleToPlayer() then
-        self:addText(actor:getCapitalisedDisplayName() .. " narrowly avoids {col1}" .. trap_name .. "{white}!")
+        self:addText(actor:getCapitalisedDisplayName() .. "勉強避開了{col1}" .. trap_name .. "{white}！")
       end
       G_playSFXRSound("miss", self.actorManager:getVolumeOfSoundFromActor(actor))
       return
@@ -14154,11 +14149,11 @@ function G_stateGame:fnTrap(data, actor, trigger, cannot_avoid)
     self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(mx, my, "trapSpikesOn")
     if not is_avoided then
       if actor.isPlayer then
-        self:addText("You trigger a {col1}spike trap{white}!")
+        self:addText("你觸發了{col1}尖刺陷阱{white}！")
       elseif actor:getIsVisibleToPlayer() then
-        self:addText(actor:getCapitalisedDisplayName() ..  " triggers a {col1}spike trap{white}!")
+        self:addText(actor:getCapitalisedDisplayName() .. "觸發了{col1}尖刺陷阱{white}！")
       elseif not self.actorManager.player.isDeaf then
-        self:addText("You hear a distant click")
+        self:addText("你聽見遠處傳來喀答聲。")
       end
       self.triggerData:deleteTriggerOnLevelWithID(self.currentWorldName, trigger.ID)
       self.activeTrapXYDictionary[mx .. ":" .. my] = nil
@@ -14172,11 +14167,11 @@ function G_stateGame:fnTrap(data, actor, trigger, cannot_avoid)
     G_playSFXRSound("door", self.actorManager:getVolumeOfSoundFromActor(actor))
     if actor.fallingTime == 0 then
       if actor.isPlayer then
-        self:addText("You fall through a trapdoor!")
+        self:addText("你掉進了落穴！")
       elseif actor:getIsVisibleToPlayer() then
-        self:addText(actor:getCapitalisedDisplayName() ..  " falls through a {col1}trapdoor{white}!")
+        self:addText(actor:getCapitalisedDisplayName() .. "掉進了{col1}落穴{white}！")
       elseif not self.actorManager.player.isDeaf then
-        self:addText("You hear a distant whoosh of air")
+        self:addText("你聽見遠處傳來一陣呼嘯氣聲。")
       end
 
       self.triggerData:deleteTriggerOnLevelWithID(self.currentWorldName, trigger.ID)
@@ -14194,11 +14189,11 @@ function G_stateGame:fnTrap(data, actor, trigger, cannot_avoid)
     if not is_avoided then
       self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(mx, my, "fire")
       if actor.isPlayer then
-        self:addText("You trigger {col1}a flame trap{white}!")
+        self:addText("你觸發了{col1}火焰陷阱{white}！")
       elseif actor:getIsVisibleToPlayer() then
-        self:addText(actor:getCapitalisedDisplayName() ..  " triggers a {col1}flame trap{white}!")
+        self:addText(actor:getCapitalisedDisplayName() .. "觸發了{col1}火焰陷阱{white}！")
       elseif not self.actorManager.player.isDeaf then
-        self:addText("You hear a distant whoosh of flame")
+        self:addText("你聽見遠處傳來火焰呼嘯聲。")
       end
       self.triggerData:deleteTriggerOnLevelWithID(self.currentWorldName, trigger.ID)
       self.activeTrapXYDictionary[mx .. ":" .. my] = nil
@@ -14213,11 +14208,11 @@ function G_stateGame:fnTrap(data, actor, trigger, cannot_avoid)
     self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(mx, my, "amberTrapOn")
     if not is_avoided then
       if actor.isPlayer then
-        self:addText("You trigger {col1}an amber trap{white}!")
+        self:addText("你觸發了{col1}琥珀陷阱{white}！")
       elseif actor:getIsVisibleToPlayer() then
-        self:addText(actor:getCapitalisedDisplayName() ..  " triggers an {col1}amber trap{white}!")
+        self:addText(actor:getCapitalisedDisplayName() .. "觸發了{col1}琥珀陷阱{white}！")
       elseif not self.actorManager.player.isDeaf then
-        self:addText("You hear a distant hiss of gas")
+        self:addText("你聽見遠處傳來氣體嘶聲。")
       end
       self.triggerData:deleteTriggerOnLevelWithID(self.currentWorldName, trigger.ID)
       self.activeTrapXYDictionary[mx .. ":" .. my] = nil
@@ -14230,11 +14225,11 @@ function G_stateGame:fnTrap(data, actor, trigger, cannot_avoid)
     self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(mx, my, "amberTrapOn")
     if not is_avoided then
       if actor.isPlayer then
-        self:addText("You trigger {col1}a poison trap{white}!")
+        self:addText("你觸發了{col1}劇毒陷阱{white}！")
       elseif actor:getIsVisibleToPlayer() then
-        self:addText(actor:getCapitalisedDisplayName() ..  " triggers a {col1}poison trap{white}!")
+        self:addText(actor:getCapitalisedDisplayName() .. "觸發了{col1}劇毒陷阱{white}！")
       elseif not self.actorManager.player.isDeaf then
-        self:addText("You hear a distant hiss of gas")
+        self:addText("你聽見遠處傳來氣體嘶聲。")
       end
 
       self.triggerData:deleteTriggerOnLevelWithID(self.currentWorldName, trigger.ID)
@@ -14311,7 +14306,7 @@ function G_stateGame:updateStatueClocksNearXY(tick)
         end
 
         if t.data >= G_Globals.ticksUntilStatueAwakens then
-          self:addText("The statue comes to life!")
+          self:addText("雕像活了過來！")
           self.map:setCellAndNavigationAtWorldPositionXYIfPossible(t.x, t.y, "deadEmbers")
           self.map:setVisibilityAtWorldXYZeroIndexed(t.x, t.y, true)
           actor.isAway = false
@@ -14356,7 +14351,7 @@ function G_stateGame:revealHiddenCreatureFromTriggerAtXY(wx, wy, id)
     if id and id == 0 then
       G_playSFXRSound("surprise")
       self:startWhiteFlash()
-      self:addText("Something bursts out of the container!")
+      self:addText("有東西從容器中竄了出來！")
     end
 
     return true
@@ -14559,7 +14554,7 @@ function G_stateGame:unlockWithBoss()
   end
 
   if unlocked_things then
-    self:addText("You hear something unlock nearby!")
+    self:addText("你聽見附近有東西解鎖了！")
     G_playSFXRSound("door")
   end
 end
@@ -14620,7 +14615,7 @@ function G_stateGame:parkShip()
       if playerStats.shipHealth < playerStats.shipMaxHealth then
         ship.health = ship.actorData.health
         playerStats.shipHealth = playerStats.shipMaxHealth
-        self:addText("Your ship will be repaired while docked here.")
+        self:addText("船隻停靠於此時會進行修復。")
       else
   --      self:addText("Your ship is docked.")
       end
@@ -14718,13 +14713,13 @@ function G_stateGame:rescueShip()
   end
 
   if playerStats.lastShipPositions ~= nil and #playerStats.lastShipPositions > 0 then -- No parked ships
-    self.postDeathMessage = "You died with an anchored ship.\nShip locations may be found by checking your {col1}Map{white}, or reset to a dock by entering a coastal {col1}Town{white}."
+    self.postDeathMessage = "你死亡時有一艘已停泊的船。\n你可以查看{col1}地圖{white}尋找船隻，或進入海岸{col1}城鎮{white}將其重設至碼頭。"
   end
 
   if not do_it then return false end
 
   if playerStats.lastShipPositions == nil or #playerStats.lastShipPositions == 0 then -- No parked ships
-    self.postDeathMessage = "Your ship may have drifted after your defeat!\nYou can find it by checking your {col1}Map{white} for a ship icon, using {col1}Call{white} at a {col1}Jetty{white}, or {col1}Exiting a town{white}."
+    self.postDeathMessage = "你戰敗後船隻可能隨波漂走了！\n你可以查看{col1}地圖{white}上的船隻圖示、在{col1}碼頭{white}使用{col1}召喚{white}，或{col1}離開城鎮{white}來尋回它。"
   end
 
   local trig = self:getNearestValidParkTrigger(x, y)
@@ -14774,7 +14769,7 @@ function G_stateGame:zoomIn(silent)
       else
         -- A dungeon, so leave amber alone
         if self.currentWorldData.canReturn == false then
-          self:addText("The dungeon entrance locks behind you.")
+          self:addText("地城入口在你身後鎖上了。")
         end
       end
     end
@@ -14817,7 +14812,7 @@ function G_stateGame:zoomIn(silent)
       if not self:spawnEnemiesOnZoomedInMap() then
         if not self.actorManager.player.isSailing and not ruin_exists and not self.actorManager.player:isNearPath() and tools.random() < G_Globals.wanderingMonsterChance then
           self:createWanderingMonsters()
-          self:addText("Ambushed!")
+          self:addText("遭到伏擊！")
           G_playSFXRSound("surprise")
         end
       end
@@ -15157,7 +15152,7 @@ function G_stateGame:spawnFishOnZoomedInMap()
       playerStats.fishPositionX = position.x
       playerStats.fishPositionY = position.y
 
-      self:addText("You hear splishing somewhere nearby")
+      self:addText("你聽見附近傳來潑濺水聲。")
       G_playSFXRSound("water_droplet", 1)
     end
   end
@@ -15188,7 +15183,7 @@ function G_stateGame:updateFish(t)
           playerStats.fishPositionY = y2
 
           if self:isXYInFleeZone(x2, y2) then
-            self:addText("You can no longer hear splishing. Any fish have left!")
+            self:addText("你再也聽不見潑濺聲，魚都離開了！")
             self:clearFish()
           end
 
@@ -15490,7 +15485,7 @@ function G_stateGame:zoomOut()
   if self.currentWorldData and self.currentWorldData.isZoom and not self.currentWorldData.isTown then
     local list = self.actorManager:getAllCreaturesOfType("trader")
     if list and #list > 0 then
-      self:openAlertBox("The trader goes on their way.", nil, nil, 300)
+      self:openAlertBox("商人繼續踏上旅途。", nil, nil, 300)
     end
   end
 
@@ -15559,9 +15554,9 @@ function G_stateGame:zoomOut()
   if playerStats.lastEnemyCombatActorType == "ship_enemy_1" then
     -- Also drop stuff
     local particle = self.particleManager:addParticleEffect("ship_sink", CVector(playerStats.lastEnemyCombatZoomX, playerStats.lastEnemyCombatZoomY - 0.5))
-    self:addText("You scupper the enemy ship!")
+    self:addText("你擊沉了敵船！")
     if tools.random() < G_Globals.chanceOfHullPatch then
-      self:addText("You find materials you can use to repair the hull!")
+      self:addText("你找到可用來修補船身的材料！")
       self.actorManager.player:addObjectToInventory("hull_patch", 1)
     end
   end
@@ -15627,8 +15622,8 @@ function G_stateGame:processTriggersAtActorPosition(actor)
               if v.data2 == "herb" then
                 local index = self:getIndexCodeFromZoomPosition()
                 playerStats.herbPositionsPicked[index] = true
-                self:addRisingTextToActorWithID(self.actorManager.player.ID, "All herbs found!", colourList[WHITE])
-                self:addText("All herbs found.")
+                self:addRisingTextToActorWithID(self.actorManager.player.ID, "已採完所有藥草！", colourList[WHITE])
+                self:addText("已採完所有藥草。")
                 self:increasePlayerFunStat("herbsFound", count)
                 picked_up = true
               end
@@ -15637,8 +15632,8 @@ function G_stateGame:processTriggersAtActorPosition(actor)
                 local index = self:getIndexCodeFromZoomPosition()
                 playerStats.berryPositionsPicked[index] = true
 
-                self:addRisingTextToActorWithID(self.actorManager.player.ID, "All berries found!", colourList[WHITE])
-                self:addText("All berries found.")
+                self:addRisingTextToActorWithID(self.actorManager.player.ID, "已採完所有漿果！", colourList[WHITE])
+                self:addText("已採完所有漿果。")
                 self:increasePlayerFunStat("berriesFound", 1)
                 picked_up = true
               end
@@ -15649,8 +15644,8 @@ function G_stateGame:processTriggersAtActorPosition(actor)
 
                 local objects = self.triggerData:findTriggersXYOnLevelWithActionAndData(self.currentWorldName, "object", "kindling")
                 if objects and #objects == 1 then
-                  self:addRisingTextToActorWithID(self.actorManager.player.ID, "All kindling found!", colourList[WHITE])
-                  self:addText("All kindling found.")
+                  self:addRisingTextToActorWithID(self.actorManager.player.ID, "已收集所有引火物！", colourList[WHITE])
+                  self:addText("已收集所有引火物。")
                   self:increasePlayerFunStat("kindlingFound", 1)
                   picked_up = true
                 end
@@ -15876,7 +15871,7 @@ function G_stateGame:collectPickupAtXY(x, y, data, count, extra_data) -- Extra_d
 
   -- 'Lore' entries are fragmented, and thus do not really warrant recording for posterity
   if data == "lore" then
-    s = "You briefly make out words upon the parchment before it crumbles to dust:\n\n{col2}" .. tools.decayString(tools.getRandomArrayEntryUsingToolRandom(s), 0.1)
+    s = "羊皮紙化作塵土前，你勉強辨認出其中的文字：\n\n{col2}" .. tools.decayString(tools.getRandomArrayEntryUsingToolRandom(s), 0.1)
   end
 
   if data == "spell" then
@@ -15950,7 +15945,7 @@ if G_Globals.moneyToMinMax[data] then
   end
 
   if data == "max_health" then
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Max Health Up!", colourList[WHITE], nil, nil, nil, nil)
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "最大生命值提升！", colourList[WHITE], nil, nil, nil, nil)
     playerStats.currentAttributes.maxHealth = playerStats.currentAttributes.maxHealth + G_Globals.maxHealthIncrease
     playerStats.maxHealth                   = playerStats.maxHealth + G_Globals.maxHealthIncrease
     player.maxHealth                        = player.maxHealth + G_Globals.maxHealthIncrease
@@ -15964,7 +15959,7 @@ if G_Globals.moneyToMinMax[data] then
   end
 
   if data == "max_energy" then
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Max Energy Up!", colourList[WHITE], nil, nil, nil, nil)
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "最大能量提升！", colourList[WHITE], nil, nil, nil, nil)
     playerStats.currentAttributes.maxEnergy = playerStats.currentAttributes.maxEnergy + G_Globals.maxEnergyIncrease
     playerStats.maxEnergy                   = playerStats.maxEnergy + G_Globals.maxEnergyIncrease
     player.maxEnergy                        = player.maxEnergy + G_Globals.maxEnergyIncrease
@@ -15981,8 +15976,8 @@ if G_Globals.moneyToMinMax[data] then
     local lookup = G_Globals.devotionToMinMax[data]
     local min, max = lookup[1], lookup[2]
     local num = math.floor(f * (max - min) + min)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, num .. " Devotion", colourList[WHITE], nil, nil, nil, nil)
-    self:addText("{col1}拾取：{white}" .. num .. " Devotion")
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, num .. " 點虔誠度", colourList[WHITE], nil, nil, nil, nil)
+    self:addText("{col1}拾取：{white}" .. num .. " 點虔誠度")
     self:alterXP(num)
     return
   end
@@ -17011,7 +17006,7 @@ function G_stateGame:loadGame()
 
   self.permadeath = playerStats.permadeath
   if self.permadeath then
-    self:addText("*** PERMADEATH MODE ***")
+    self:addText("*** 永久死亡模式 ***")
   end
 
   self:createAllRandomisedSpellsUsingSeed(tools.createNumericCodeFromString(playerStats.name))
@@ -17476,9 +17471,9 @@ function G_stateGame:startTargetingLocation(distance)
 
   self.actorManager.player.targetedOffset:set(x, y)
   if G_JoystickOn then
-    self:addText("Use {col1}" .. G_JoystickToGlyph("Stick") .. "{white} to choose a location. Press {col1}" .. G_JoystickToGlyph("Enter/E") .. "{white} to commit, or {col1}" .. G_JoystickToGlyph("Escape") .. "{white} to cancel.")
+    self:addText("使用{col1}" .. G_JoystickToGlyph("Stick") .. "{white}選擇位置。按{col1}" .. G_JoystickToGlyph("Enter/E") .. "{white}確認，或按{col1}" .. G_JoystickToGlyph("Escape") .. "{white}取消。")
   else
-    self:addText("Use the {col1}Cursor keys{white} or {col1}Mouse{white} to choose a location. Press {col1}Enter{white}/{col1}" .. G_JoystickToGlyph("LMB") .. "{white} to commit, or {col1}Esc{white}/{col1}" .. G_JoystickToGlyph("RMB") .. "{white} to cancel.")
+    self:addText("使用{col1}方向鍵{white}或{col1}滑鼠{white}選擇位置。按{col1}Enter{white}/{col1}" .. G_JoystickToGlyph("LMB") .. "{white}確認，或按{col1}Esc{white}/{col1}" .. G_JoystickToGlyph("RMB") .. "{white}取消。")
   end
 end
 --------------------------------------------------------
@@ -17487,9 +17482,9 @@ function G_stateGame:startTargetingDirection()
   self.isTargetingLocation = false
   self.actorManager.player.targetDirection:set(0, 0)
   if G_JoystickOn then
-    self:addText("Use {col1}" .. G_JoystickToGlyph("Stick") .. "{white} to choose a direction, or {col1}" .. G_JoystickToGlyph("Escape") .. "{white} to cancel.")
+    self:addText("使用{col1}" .. G_JoystickToGlyph("Stick") .. "{white}選擇方向，或按{col1}" .. G_JoystickToGlyph("Escape") .. "{white}取消。")
   else
-    self:addText("Use the {col1}Cursor keys{white}/{col1}" .. G_JoystickToGlyph("LMB") .. "{white} to choose a direction, or {col1}Esc{white}/{col1}" .. G_JoystickToGlyph("RMB") .. "{white} to cancel.")
+    self:addText("使用{col1}方向鍵{white}/{col1}" .. G_JoystickToGlyph("LMB") .. "{white}選擇方向，或按{col1}Esc{white}/{col1}" .. G_JoystickToGlyph("RMB") .. "{white}取消。")
   end
 end
 
@@ -17611,7 +17606,7 @@ function G_stateGame:getIdealMusicName()
   local name = nil
   if G_jukeboxTrack and G_jukeboxTrack > 0 then
     name = G_Globals.musicFiles[G_jukeboxTrack]
-    self:addText("Playing: " .. name)
+    self:addText("正在播放：" .. name)
   else
     local wd = self.currentWorldData
     if playerStats.currentZoomRawWorldName then
@@ -17811,7 +17806,7 @@ end
 ---@param with_count number | nil
 ---@return string
 function G_stateGame:getModifiedObjectName(data, with_id_percentage, with_count)
-  if data == nil then return "Unknown" end
+  if data == nil then return "未知" end
   local str = data.alternativeName
 
   if not self:isObjectDataIdentified(data) then
@@ -17844,7 +17839,7 @@ function G_stateGame:getModifiedObjectDescription(data)
 
   if not self:isObjectDataIdentified(data) then
     local description = tools.replaceString(data.unknownDescription, "\\n", "\n")
-    return description or "Unknown", true
+    return description or "未知", true
   end
 
   local description = data.description
@@ -17855,7 +17850,7 @@ function G_stateGame:getModifiedObjectDescription(data)
   if recipe then
     local recipe_result = self:getObjectDataWithObjectType(recipe)
     if recipe_result then
-      description = "A herb used to brew " .. recipe_result.name .. "."
+      description = "用來釀造" .. recipe_result.name .. "的藥草。"
     end
   end
 
@@ -18097,7 +18092,7 @@ end
 --------------------------------------------------------
 function G_stateGame:discardObjectWithID(id)
   local item = self.actorManager.player:getInventoryItemWithID(id)
-  local str = "You discard the " .. item.name .. "."
+  local str = "你丟棄了" .. item.name .. "。"
   self.alertBox:setActive(str, nil, nil, 400)
   self:addText(str)
   self.inventoryPanel:reduceInventoryItemWithID(id, 1)
@@ -18152,7 +18147,7 @@ end
 ----------------------------------------------------------------------------------------------------------------
 function G_stateGame:console_hint()
   local hints = help.getCurrentHintTableUsingProperies(self.speechArea.properties, playerStats, self.notePanel:getTagsAsDictionaryOfValues())
-  local str = "Hints:"
+  local str = "提示："
   for _, v in ipairs(hints) do
     str = str .. "\n" .. v[1] .. " = " .. v[2]
   end
@@ -18162,7 +18157,7 @@ end
 ----------------------------------------------------------------------------------------------------------------
 function G_stateGame:console_toggle_ui()
   G_Options.isLeftHandUIOpen = not G_Options.isLeftHandUIOpen
-  return "Left hand UI Open: " .. tostring(G_Options.isLeftHandUIOpen)
+  return "左側介面開啟：" .. tostring(G_Options.isLeftHandUIOpen)
 end
 
 ----------------------------------------------------------------------------------------------------------------
@@ -18194,7 +18189,7 @@ function G_stateGame:console_cast(name)
     end
   end
 
-  return "Spell must be one of: Raise, Mutate, Cool, Firewater, Dampen, Firewall, Destruction, Mist, Mirror, Bounty, Sluggish, Enshroud, Apostasy, Kindle, Avian, Shake"
+  return "法術必須是以下其中之一：Raise、Mutate、Cool、Firewater、Dampen、Firewall、Destruction、Mist、Mirror、Bounty、Sluggish、Enshroud、Apostasy、Kindle、Avian、Shake"
 end
 
 --------------------------------------------------------
@@ -18227,7 +18222,7 @@ function G_stateGame:console_wang()
 
 --  self:console_map()
 --  self:console_teleport(40, 40)
-  return "wanged"
+  return "已生成 Wang 地城"
 end
 
 local test_ruin_data = {}
@@ -18255,7 +18250,7 @@ function G_stateGame:console_ruin()
   self:createChunkDungeonLevel(test_ruin_data, nil, nil, difficulty, seed)
   self:console_map()
 --  self:console_teleport(40, 40)
-  return "ruined"
+  return "已生成遺跡"
 end
 
 
@@ -18276,9 +18271,9 @@ function G_stateGame:console_checkpoint(name, x, y)
     x = tonumber(x)
     y = tonumber(y)
     self:setCheckpoint(name, x, y)
-    return "checkpoint set"
+    return "已設定檢查點"
   end
-  return "Need name, x and y for this command"
+  return "此指令需要名稱、x 與 y 座標"
 end
 --------------------------------------------------------
 function G_stateGame:console_dotask(name)
@@ -18306,10 +18301,10 @@ function G_stateGame:console_dotask(name)
       self:processAchievement(var, tonumber(val))
     end
 
-    return "Performed: " .. name .. ": " .. var .. " = " .. val
+    return "已執行：" .. name .. "：" .. var .. " = " .. val
   end
 
-  return "No task with label: " .. name
+  return "找不到名稱為 " .. name .. " 的任務"
 end
 --------------------------------------------------------
 function G_stateGame:console_minireset()
@@ -18318,11 +18313,11 @@ end
 --------------------------------------------------------
 function G_stateGame:console_end()
   self:startFinalSequence()
-  return "Ending"
+  return "進入結局"
 end
 --------------------------------------------------------
 function G_stateGame:console_uniquedead()
-  if playerStats.uniqueEnemiesKilled == nil then return "No unique enemies killed" end
+  if playerStats.uniqueEnemiesKilled == nil then return "尚未擊殺任何特殊敵人" end
   local t = ""
   for location, enemies in pairs(playerStats.uniqueEnemiesKilled) do
     for e, v in pairs(enemies) do
@@ -18330,13 +18325,13 @@ function G_stateGame:console_uniquedead()
     end
   end
 
-  return "Enemies killed: " .. t
+  return "已擊殺敵人：" .. t
 end
 
 --------------------------------------------------------
 function G_stateGame:console_wizardmode()
   G_WizardModeOn = not G_WizardModeOn
-  return "WizardMode: " .. tostring(G_WizardModeOn)
+  return "巫師模式：" .. tostring(G_WizardModeOn)
 end
 --------------------------------------------------------
 function G_stateGame:console_alltuts()
@@ -18385,7 +18380,7 @@ function G_stateGame:console_rt()
     "已新增筆記。",
     "你原地等待。",
     "你開始感覺好多了。",
-    "你不再{col1}失明{white}了。",
+    "你不再{col1}致盲{white}了。",
     "你不再{col1}瘋狂{white}了。",
     "你不再{col1}流血{white}了。",
     "你不再{col1}暈眩{white}了。",
@@ -18404,14 +18399,14 @@ function G_stateGame:console_rt()
 end
 --------------------------------------------------------
 function G_stateGame:console_sin(god_number)
-  if god_number == nil then return "Needs a god number" end
+  if god_number == nil then return "需要神祇編號" end
   god_number = tonumber(god_number)
-  if god_number == nil then return "Needs a god *number*, not a string!" end
+  if god_number == nil then return "需要神祇「數字」編號，而非文字！" end
 
   local faction = G_Globals.skillFactions[god_number]
-  if faction == nil then return "Not a valid faction number: " .. god_number end
+  if faction == nil then return "無效的神祇編號：" .. god_number end
   self:alterSin(faction, 1)
-  return "Sinned against: " .. faction
+  return "冒犯了神祇：" .. faction
 end
 --------------------------------------------------------
 function G_stateGame:console_walkable(limiter) -- The Limiter is the number of cells we give up on checking if they are walkable
@@ -18442,7 +18437,7 @@ function G_stateGame:console_givenotes()
   for k, v in pairs(tutorials.data) do
     self.notePanel:addNote("Tutorial", self.currentWorldData.displayName, v.text, v.title)
   end
-  return "Done"
+  return "完成"
 end
 --------------------------------------------------------
 function G_stateGame:console_givespell(x)
@@ -18451,22 +18446,22 @@ function G_stateGame:console_givespell(x)
   if r ~= nil then
     return r[3] .. ":" .. r[1]
   else
-    return "Nothing"
+    return "無"
   end
 end
 
 --------------------------------------------------------
 function G_stateGame:console_enrage()
-  if self.actorManager.player.target == nil then return "Needs a target!" end
+  if self.actorManager.player.target == nil then return "需要指定目標！" end
   self.actorManager.player.target:startEnrage(100)
-  return "Target enraged"
+  return "目標已狂怒"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_colour(h1, h2, h3, sat)
   if h1 and h2 == nil then
     local set = G_Globals.colourSets[h1]
-    if set == nil then return "No colour set with name: " .. h1 end
+    if set == nil then return "找不到名為 " .. h1 .. " 的色彩配置" end
 
     h1 = set.hue1
     h2 = set.hue2
@@ -18507,13 +18502,13 @@ function G_stateGame:console_colour(h1, h2, h3, sat)
   G_DebugHue3 = h3
   G_DebugSaturation = sat
 
-  return "Colour: " .. h1 .. "," .. h2 .. "," .. h3 .. "," .. sat
+  return "色彩：" .. h1 .. "," .. h2 .. "," .. h3 .. "," .. sat
 end
 --------------------------------------------------------
 function G_stateGame:console_dumpmap()
   self:createMassiveOverworldMap()
 --  self:dumpMap()
-  return "Dumped map to WholeMap.png"
+  return "地圖已輸出至 WholeMap.png"
 end
 --------------------------------------------------------
 function G_stateGame:console_fix()
@@ -18599,26 +18594,26 @@ end
 
 --------------------------------------------------------
 function G_stateGame:console_discard(x, n)
-  if not x then return "Need an item to discard" end
+  if not x then return "需要指定要丟棄的物品" end
   n = n or 1
   local data = self:getObjectDataWithObjectType(x)
-  if not data then return "Cannot discard an item that does not exist" end
+  if not data then return "無法丟棄不存在的物品" end
   local item = self.actorManager.player:getInventoryItemWithObjectType(x)
-  if not item then return "You are not holding any '" .. x .. "'!" end
+  if not item then return "你沒有持有「" .. x .. "」！" end
   self.inventoryPanel:reduceInventoryItemWithID(item.ID, n)
-  return "Discarded " .. x
+  return "已丟棄 " .. x
 end
 
 --------------------------------------------------------
 function G_stateGame:console_rebuild(level)
-  if self.currentWorldData.dungeonType then return "Cannot reset dungeon while you are in one!" end
+  if self.currentWorldData.dungeonType then return "身處地城時無法重設地城！" end
 
   if level then
     if worldData.getWorldDataWithName(level) then
       self:deleteDungeonWithRootName(level)
-      return "Okay"
+      return "完成"
     else
-      return "No world found with name: " .. level
+      return "找不到名為 " .. level .. " 的世界區域"
     end
   end
 
@@ -18632,17 +18627,17 @@ function G_stateGame:console_rebuild(level)
     end
   end
 
-  return "Overworld reloaded and Dungeons rebuilt"
+  return "已重載大地圖並重建地城"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_recipes()
   local str = ""
-  if not playerStats.recipesKnown then return "No recipe list" end
+  if not playerStats.recipesKnown then return "沒有已知配方" end
   for k, v in pairs(playerStats.recipesKnown) do
     str = str .. k .. " = " .. v .. ", "
   end
-  return "Recipes known: " .. str
+  return "已知配方：" .. str
 end
 
 --------------------------------------------------------
@@ -18719,27 +18714,27 @@ function G_stateGame:console_tile(tile, x, y)
   if CCellData.getCellDataWithName(tile) then
     local cx, cy = self.map:convertWorldXYToMapXYZeroIndexed(px + x, py + y)
     self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(cx, cy, tile)
-    return "Placed"
+    return "已放置"
   end
 
-  return "No cell type with name: " .. tile
+  return "找不到名為 " .. tile .. " 的地格類型"
 end
 --------------------------------------------------------
 
 function G_stateGame:console_ships()
-  if not playerStats.lastShipPositions then return "No ship locations" end
+  if not playerStats.lastShipPositions then return "沒有船隻位置紀錄" end
   local str = ""
   for _, v in ipairs(playerStats.lastShipPositions) do
     str = str .. v.x .. " " .. v.y .. "\n"
   end
 
-  if str == "" then return "No anchored ships" end
+  if str == "" then return "沒有停泊的船隻" end
   return str
 end
 --------------------------------------------------------
 function G_stateGame:console_nodraw()
   G_NoDraw = not G_NoDraw
-  return "G_NoDraw: " .. tostring(G_NoDraw)
+  return "停用繪圖：" .. tostring(G_NoDraw)
 end
 --------------------------------------------------------
 function G_stateGame:console_auto()
@@ -18748,13 +18743,13 @@ function G_stateGame:console_auto()
   self:console_god()
 --  G_NoDraw = true
 
-  return "AutoPlay: " .. tostring(G_AutoPlay)
+  return "自動遊玩：" .. tostring(G_AutoPlay)
 end
 --------------------------------------------------------
 function G_stateGame:console_subchunks()
   G_DebugTurnOffActorSubChunkArraySpeedup = not G_DebugTurnOffActorSubChunkArraySpeedup
-  if G_DebugTurnOffActorSubChunkArraySpeedup then return "No sub-chunks: processing entire ActorManager.actorArray" end
-  return "Using sub-chunks instead of the whole CActorManager.actorArray"
+  if G_DebugTurnOffActorSubChunkArraySpeedup then return "未使用子區塊：正在處理完整的角色陣列" end
+  return "使用子區塊取代完整角色陣列"
 end
 --------------------------------------------------------
 function G_stateGame:console_forgetship()
@@ -18763,7 +18758,7 @@ end
 
 --------------------------------------------------------
 function G_stateGame:console_reveal(x)
-  if not x then return "Needs a location" end
+  if not x then return "需要指定地點" end
   self.speechArea:revealLocation({ x })
   return "revealed ", x
 end
@@ -18771,33 +18766,33 @@ end
 --------------------------------------------------------
 function G_stateGame:console_carrying()
   local t = self.actorManager.player.target
-  if not t then return "No target" end
+  if not t then return "沒有目標" end
 
-  if t.carryingObject then return t.carryingObject else return "Carrying nothing" end
+  if t.carryingObject then return t.carryingObject else return "未攜帶任何物品" end
 end
 
 --------------------------------------------------------
 function G_stateGame:console_clearships()
   playerStats.lastShipPositions = {}
-  return "Cleared ship position records"
+  return "已清除船隻位置紀錄"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_runs()
-  if not self:isDungeonName(self.currentWorldName) then return "Not a dungeon" end
+  if not self:isDungeonName(self.currentWorldName) then return "目前不在地城中" end
 
   local success = self:getSuccessfulRunCount() or "None"
   local runs    = self:getRunCount() or "None"
 
-  return "Runs: " .. runs .. " Successes:" .. success
+  return "嘗試次數：" .. runs .. "　成功次數：" .. success
 end
 
 --------------------------------------------------------
 function G_stateGame:console_park()
   if self:parkShip() then
-    return "Ship parked"
+    return "船隻已停泊"
   end
-  return "No ship to park, or no location to park it"
+  return "沒有可停泊的船隻，或附近沒有停泊點"
 end
 
 --------------------------------------------------------
@@ -18807,15 +18802,15 @@ function G_stateGame:console_curse(n)
     --    end
     self:becomeCursed(v, true)
   end -- remove Deaths Harlequin from the list
-  return "Cursed by all gods"
+  return "已遭所有神祇詛咒"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_setproperty(p, q)
-  if p == nil then return ("Needs a property name.") end
-  if q ~= nil and tonumber(q) == nil then return ("The parameter should be a value") end
+  if p == nil then return "需要屬性名稱。" end
+  if q ~= nil and tonumber(q) == nil then return "參數必須是數值" end
   self.speechArea.properties[p] = q
-  return "Property: " .. p .. " set."
+  return "屬性 " .. p .. " 已設定。"
 end
 
 --------------------------------------------------------
@@ -18828,7 +18823,7 @@ function G_stateGame:console_books()
 
       for _, v in ipairs(triggers) do
         LogInfo("Book: " .. v.data)
-        if G_Strings[v.data] == nil then return "No book for trigger: " .. v.data .. " in " .. w.name end
+        if G_Strings[v.data] == nil then return "找不到觸發器 " .. v.data .. " 在 " .. w.name .. " 對應的書籍" end
 
         self:readItem(v.data)
       end
@@ -18843,21 +18838,21 @@ end
 --------------------------------------------------------
 function G_stateGame:console_cleartuts()
   tutorials.seen = {}
-  return "Tutorial history cleared"
+  return "已清除教學紀錄"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_engageslow()
   G_EngagementReducesSpeed       = true
   G_EngagementStopsPoiseRecharge = false
-  return "Being next to enemies now slows you"
+  return "接近敵人時會使你遲緩"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_engagepoise()
   G_EngagementReducesSpeed       = false
   G_EngagementStopsPoiseRecharge = true
-  return "Being next to enemies now stops poise rechage"
+  return "接近敵人時會停止架勢回復"
 end
 
 --------------------------------------------------------
@@ -18865,22 +18860,22 @@ function G_stateGame:console_drop(item, x, y)
   x = tonumber(x or 0)
   y = tonumber(y or 0)
 
-  if item == nil then return "You need to pass in an item name" end
+  if item == nil then return "需要指定物品名稱" end
   local data = self:getObjectDataWithObjectType(item)
   if data == nil then
-    return "No such object as " .. item
+    return "找不到名為 " .. item .. " 的物件"
   end
 
   x = self.actorManager.player.position.x + x
   y = self.actorManager.player.position.y + y
   self.triggerData:addToLevel(self.currentWorldName, x, y, 0, "object", item, 1)
 
-  return "Being next to enemies now stops poise rechage"
+  return "接近敵人時會停止架勢回復"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_count(actor_type)
-  if actor_type == nil then return "You need to pass in an actorType: e.g. beetle" end
+  if actor_type == nil then return "需要指定角色類型，例如 beetle" end
   local count = 0
   for _, v in ipairs(self.actorManager.actorArray) do -- Console command checks ALL actors
     if v.actorType == actor_type then
@@ -18888,7 +18883,7 @@ function G_stateGame:console_count(actor_type)
     end
   end
 
-  return "Found " .. count .. " of " .. actor_type
+  return "找到 " .. count .. " 個 " .. actor_type
 end
 
 --------------------------------------------------------
@@ -18902,14 +18897,14 @@ function G_stateGame:console_speech(town, actor, tag)
     for k, v in pairs(self.speechArea.speakerDialogueSets) do
       towns = towns .. ", " .. k
     end
-    return "You need to pass in a town: e.g. " .. towns
+    return "需要指定城鎮，例如：" .. towns
   end
 
-  if actor == nil then return "You need to pass in an actor: e.g. villager1" end
+  if actor == nil then return "需要指定角色，例如 villager1" end
 
   local lines = self.speechArea.speakerDialogueSets[town]
-  if lines == nil then return "No dialogue found for town: " .. town end
-  if lines[actor] == nil then return "No dialogue found for actor: " .. actor .. " in town: " .. town end
+  if lines == nil then return "找不到城鎮 " .. town .. " 的對話" end
+  if lines[actor] == nil then return "找不到城鎮 " .. town .. " 中角色 " .. actor .. " 的對話" end
   local count = tools.getLengthOfTable(lines[actor])
 
   local town_data = self.speechArea.speakerKeywords[town]
@@ -18920,14 +18915,14 @@ function G_stateGame:console_speech(town, actor, tag)
   local tags = ""
   for i, v in ipairs(actor_data) do
     tags = v .. ", " .. tags
-    if v == tag then return "Found keyword!" end
+    if v == tag then return "找到關鍵字！" end
   end
 
   if tag == nil then
-    return "Found tags: " .. tags .. " for " .. actor .. " in " .. town
+    return "在 " .. town .. " 找到 " .. actor .. " 的標籤：" .. tags
   end
 
-  return "Could not find keyword: " .. tag .. " for speaker " .. actor .. " in town " .. town
+  return "在城鎮 " .. town .. " 找不到說話者 " .. actor .. " 的關鍵字 " .. tag
 end
 
 --------------------------------------------------------
@@ -18942,7 +18937,7 @@ end
 
 --------------------------------------------------------
 function G_stateGame:console_warp(city, a, b, c, d, e, f)
-  if not self:isWorldOutside() then return "warp command only works in the Overworld" end
+  if not self:isWorldOutside() then return "warp 指令只能在大地圖使用" end
 
   if city == nil then city = "Moon-upon-Thoss" end
 
@@ -18976,25 +18971,25 @@ end
 
 --------------------------------------------------------
 function G_stateGame:console_wind(dir)
-  if not dir then return "Needs a wind direction in letter form" end
+  if not dir then return "需要以字母指定風向" end
   local num_dir = tools.NESWToDirection[dir]
-  if not num_dir then return "Needs a wind direction in letter form" end
+  if not num_dir then return "需要以字母指定風向" end
   self.weather:forceWindDirection(num_dir)
-  return "Set wind to: " .. dir
+  return "已將風向設為：" .. dir
 end
 
 --------------------------------------------------------
 function G_stateGame:console_heal()
-  if not self.actorManager.player.target then return "Heal needs a target" end
+  if not self.actorManager.player.target then return "治療需要指定目標" end
 
   self.actorManager.player.target:setHealth(self.actorManager.player.target.maxHealth)
-  return "Healed"
+  return "已治療"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_starve()
   playerStats.food = 0
-  return "Starving"
+  return "飢餓值已耗盡"
 end
 
 --------------------------------------------------------
@@ -19006,28 +19001,28 @@ end
 --------------------------------------------------------
 function G_stateGame:console_pkill()
   self.particleManager:clear()
-  return "All particles killed!"
+  return "已清除所有粒子效果！"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_killme()
   self.actorManager.player:reduceHealthAndDieIfAppropriate(100000, nil, true)
-  return "Dead"
+  return "已死亡"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_kill(id)
-  if id == nil then return "Kill requires and ID. Find it by pressing '//'." end
+  if id == nil then return "擊殺指令需要 ID。按「//」可查詢。" end
 
   local live_count = 0
   local dead_count = 0
   for _, v in ipairs(self.actorManager.actorArray) do -- Console command checks ALL actors
     if v.ID == tonumber(id) then
       v:kill()
-      return "Removed creature: " .. id
+      return "已移除生物：" .. id
     end
   end
-  return "No creatures found with ID: " .. id
+  return "找不到 ID 為 " .. id .. " 的生物"
 end
 
 --------------------------------------------------------
@@ -19047,7 +19042,7 @@ function G_stateGame:console_killa(n)
       end
     end
   end
-  return live_count .. " live creatures killed. " .. dead_count .. " dead creatures cleared."
+  return "已擊殺 " .. live_count .. " 個活體生物，清除 " .. dead_count .. " 具屍體。"
 end
 
 --------------------------------------------------------
@@ -19067,7 +19062,7 @@ function G_stateGame:console_kille(n)
       end
     end
   end
-  return live_count .. " live creatures killed. " .. dead_count .. " dead creatures cleared."
+  return "已擊殺 " .. live_count .. " 個活體生物，清除 " .. dead_count .. " 具屍體。"
 end
 
 --------------------------------------------------------
@@ -19083,7 +19078,7 @@ function G_stateGame:console_killtype(t)
     end
     v:kill()
   end
-  return live_count .. " live creatures killed. " .. dead_count .. " dead creatures cleared."
+  return "已擊殺 " .. live_count .. " 個活體生物，清除 " .. dead_count .. " 具屍體。"
 end
 
 --------------------------------------------------------
@@ -19100,7 +19095,7 @@ function G_stateGame:console_killu()
         v:kill()
     end
   end
-  return live_count .. " live creatures killed. " .. dead_count .. " dead creatures cleared."
+  return "已擊殺 " .. live_count .. " 個活體生物，清除 " .. dead_count .. " 具屍體。"
 end
 
 --------------------------------------------------------
@@ -19115,12 +19110,12 @@ function G_stateGame:console_skills()
       skills_added = skills_added .. ", "
     end
   end
-  return "Added Skills: " .. skills_added
+  return "已新增技能：" .. skills_added
 end
 
 --------------------------------------------------------
 function G_stateGame:console_mon(mon, offset_x, offset_y, item)
-  if mon == nil then return "'mon' needs a monster name" end
+  if mon == nil then return "「mon」指令需要怪物名稱" end
 
   offset_x = tonumber(offset_x) or 0
   offset_y = tonumber(offset_y) or 0
@@ -19133,34 +19128,34 @@ end
 
 --------------------------------------------------------
 function G_stateGame:console_group(group_name)
-  if group_name == nil then return "'group' needs a monster group name" end
+  if group_name == nil then return "「group」指令需要怪物群組名稱" end
 
   local group_data = self.actorManager:getMonsterGroupWithName(group_name)
-  if group_data == nil then return "Monster Group name: " .. group_name .. " does not exist." end
+  if group_data == nil then return "怪物群組 " .. group_name .. " 不存在。" end
 
   self.actorManager:spawnGroupWithNameDirectionAndStatuses(group_name, 1)
-  return "Created: " .. group_name
+  return "已生成：" .. group_name
 end
 
 --------------------------------------------------------
 function G_stateGame:console_addtext(t)
-  if t == nil then return "You need to say what you want added to the text box!" end
+  if t == nil then return "需要輸入要加入文字框的內容！" end
   self:addText(t)
-  return "Added text"
+  return "已加入文字"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_removetext(t)
   self:removeText()
-  return "Removed the most recent line of text"
+  return "已移除最近一行文字"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_moveby(id, x, y)
-  if id == nil or x == nil or y == nil then return "Needs a creature ID, plus x and y movement" end
+  if id == nil or x == nil or y == nil then return "需要生物 ID，以及 x、y 位移" end
 
   id = tonumber(id)
-  if id == nil or x == nil or y == nil then return "Needs a creature ID, plus x and y movement" end
+  if id == nil or x == nil or y == nil then return "需要生物 ID，以及 x、y 位移" end
 
   x = tonumber(x)
   y = tonumber(y)
@@ -19169,12 +19164,12 @@ function G_stateGame:console_moveby(id, x, y)
   if actor == nil then
     self.actorManager:getActorWithUniqueName(id)
     if actor == nil then
-      return "No actor with ID or Unique Name: " .. id
+      return "找不到 ID 或獨特名稱為 " .. id .. " 的角色"
     end
   end
 
   actor:teleportTo(actor.position.x + x, actor.position.y + y)
-  return "Moved creature"
+  return "已移動生物"
 end
 
 --------------------------------------------------------
@@ -19204,7 +19199,7 @@ end
 function G_stateGame:createCreatureAtXYWithItem(mon, x, y, item)
   if self.currentWorldName == gOverworldName then
     if mon ~= "trader_outside" and mon ~= "ship_player" and mon ~= "sea_monster" and self.actorManager:getMonsterGroup(mon) == nil then
-      return "No such monster group as: '" .. mon .. "!"
+      return "找不到怪物群組「" .. mon .. "」！"
     end
   else
     if self.actorManager.actorData[mon] == nil then
@@ -19218,37 +19213,37 @@ function G_stateGame:createCreatureAtXYWithItem(mon, x, y, item)
         end
       end
 
-      return "No such monster as: '" .. mon .. "'!\nValid monsters are:" .. monster_names
+      return "找不到怪物「" .. mon .. "」！\n有效怪物為：" .. monster_names
     end
   end
 
   if self.currentWorldName == gOverworldName and mon ~= "trader_outside" and mon ~= "ship_player" and mon ~= "sea_monster" then
     local cell_data = self.actorManager.map:getCellDataAtWorldXYZeroIndexed(x, y)
     --    x, y, _ = self.actorManager:findNearbyWorldXYForCreatureWithName("overworld_enemy", x, y)
-    if x == nil then return "No room for monster: " .. mon end
+    if x == nil then return "沒有空位生成怪物：" .. mon end
 
     self.actorManager:spawnSpecificOutsideEnemy(mon, x, y)
-    return "Spawned outside enemy"
+    return "已在外部生成敵人"
   end
 
   x, y, _ = self.actorManager:findNearbyWorldXYForCreatureWithName(mon, x, y)
 
-  if x == nil then return "No room for monster: " .. mon end
+  if x == nil then return "沒有空位生成怪物：" .. mon end
 
   local actor = self.actorManager:addActor(mon, x, y, nil, nil)
   if actor == nil then
-    return "Could not create monster: " .. mon
+    return "無法生成怪物：" .. mon
   end
 
   if item and item ~= "" then
     if self:getObjectDataWithObjectType(item) then
       actor.carryingObject = item
     else
-      return "No item named: " .. item
+      return "找不到名為 " .. item .. " 的物品"
     end
   end
 
-  return "Created: " .. mon
+  return "已生成：" .. mon
 end
 
 --------------------------------------------------------
@@ -19315,33 +19310,33 @@ end
 
 --------------------------------------------------------
 function G_stateGame:console_where(name)
-  if name == nil then return "'Where' needs a name." end
+  if name == nil then return "「where」指令需要名稱。" end
 
   local thing = self.actorManager:getActorWithUniqueName(name)
   if thing == nil then
     thing = self.actorManager:getActorWithDisplayName(name)
   end
 
-  if thing then return name .. " is at: " .. thing.position.x .. ", " .. thing.position.y end
+  if thing then return name .. " 位於：" .. thing.position.x .. ", " .. thing.position.y end
 
   for _, v in ipairs(self.actorManager.actorArray) do
     if v.actorType == name then
-      return name .. " at " .. v.position.x .. ", " .. v.position.y
+      return name .. " 位於 " .. v.position.x .. ", " .. v.position.y
     end
 
     if v.carryingObject == name then
-      return name .. " being carried by " .. v.actorType .. " at " .. v.position.x .. ", " .. v.position.y
+      return name .. " 由 " .. v.actorType .. " 攜帶，位置為 " .. v.position.x .. ", " .. v.position.y
     end
   end
 
   for _, v in pairs(self.triggerData.data[self.currentWorldName]) do
     if v.data == name then
       if v.action == "object" then
-        return name .. " is on the floor at " .. v.x .. ", " .. v.y
+        return name .. " 位於地面座標 " .. v.x .. ", " .. v.y
       end
 
       if v.action == "container" then
-        return name .. " is in a container at " .. v.x .. ", " .. v.y
+        return name .. " 位於容器座標 " .. v.x .. ", " .. v.y
       end
     end
   end
@@ -19356,12 +19351,12 @@ function G_stateGame:console_where(name)
     return str
   end
 
-  return name .. " not found!"
+  return "找不到 " .. name .. "！"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_reveallocation(h)
-  if not h then return "Need a location" end
+  if not h then return "需要指定地點" end
   self.speechArea:revealLocation({h})
   return
 end
@@ -19369,7 +19364,7 @@ end
 --------------------------------------------------------
 function G_stateGame:console_shiphealth(h)
   playerStats.shipHealth = tonumber(h) or playerStats.shipMaxHealth
-  return "Set ship health"
+  return "已設定船隻耐久"
 end
 --------------------------------------------------------
 
@@ -19380,7 +19375,7 @@ function G_stateGame:console_shroom(offset_x, offset_y)
   local wx,wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y,
       "mushrooms")
-  return "Added mushrooms"
+  return "已新增磨菇"
 end
 
 --------------------------------------------------------
@@ -19391,7 +19386,7 @@ function G_stateGame:console_grass(offset_x, offset_y)
   local wx,wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y,
       "longGrass")
-  return "Added grass"
+  return "已新增草地"
 end
 --------------------------------------------------------
 function G_stateGame:console_set_tile(tile, offset_x, offset_y)
@@ -19416,7 +19411,7 @@ function G_stateGame:console_noman(offset_x, offset_y)
   local a = self.actorManager:addActor("noman", player.position.x + offset_x, player.position.y + offset_y)
   a.isAway = true
 
-  return "Added Noman"
+  return "已新增無名者"
 end
 
 --------------------------------------------------------
@@ -19427,7 +19422,7 @@ function G_stateGame:console_lava(offset_x, offset_y)
 
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "lava")
-  return "Added lava"
+  return "已新增熔岩"
 end
 
 --------------------------------------------------------
@@ -19437,7 +19432,7 @@ function G_stateGame:console_pot(offset_x, offset_y)
   local player = self.actorManager.player
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "potClosed")
-  return "Added pot"
+  return "已新增甕"
 end
 
 --------------------------------------------------------
@@ -19447,7 +19442,7 @@ function G_stateGame:console_web(offset_x, offset_y)
   local player = self.actorManager.player
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "web")
-  return "Added web"
+  return "已新增蛛網"
 end
 
 --------------------------------------------------------
@@ -19457,7 +19452,7 @@ function G_stateGame:console_wall(offset_x, offset_y)
   local player = self.actorManager.player
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "wall")
-  return "Added wall"
+  return "已新增牆壁"
 end
 
 --------------------------------------------------------
@@ -19467,7 +19462,7 @@ function G_stateGame:console_sea(offset_x, offset_y)
   local player = self.actorManager.player
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "sea")
-  return "Added sea"
+  return "已新增海域"
 end
 
 --------------------------------------------------------
@@ -19477,7 +19472,7 @@ function G_stateGame:console_junk(offset_x, offset_y)
   local player = self.actorManager.player
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "junk2")
-  return "Added junk"
+  return "已新增雜物"
 end
 --------------------------------------------------------
 function G_stateGame:console_oil(offset_x, offset_y)
@@ -19486,7 +19481,7 @@ function G_stateGame:console_oil(offset_x, offset_y)
   local player = self.actorManager.player
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "puddle")
-  return "Added oil puddle"
+  return "已新增油灘"
 end
 
 --------------------------------------------------------
@@ -19496,7 +19491,7 @@ function G_stateGame:console_fire(offset_x, offset_y)
   local player = self.actorManager.player
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "fire")
-  return "Added wall"
+  return "已新增牆壁"
 end
 
 --------------------------------------------------------
@@ -19506,7 +19501,7 @@ function G_stateGame:console_box(offset_x, offset_y)
   local player = self.actorManager.player
   local wx, wy = self.map:convertWorldXYToMapXYZeroIndexed(player.position.x, player.position.y)
   self.map:setCellRootAndNeighboursAtMapXYZeroIndexed(wx + offset_x, wy + offset_y, "crateOpen")
-  return "Added crate"
+  return "已新增木箱"
 end
 
 --------------------------------------------------------
@@ -19518,13 +19513,13 @@ function G_stateGame:console_flame()
         v:updateStatusEffects(0)
       end
     end
-    return "Ignited all creatures"
+    return "已點燃所有生物"
   end
 
   self.actorManager.player.target:alterStatusEffectFractionAndReturnIfAffected("flame", 1)
   self.actorManager.player.target:updateStatusEffects(0)
 
-  return "Ignited target"
+  return "已點燃目標"
 end
 
 --------------------------------------------------------
@@ -19536,13 +19531,13 @@ function G_stateGame:console_wet()
         v:updateStatusEffects(0)
       end
     end
-    return "Moistened all creatures"
+    return "已使所有生物潮濕"
   end
 
   self.actorManager.player.target:alterStatusEffectFractionAndReturnIfAffected("wet", 1)
   self.actorManager.player.target:updateStatusEffects(0)
 
-  return "Wet target"
+  return "已使目標潮濕"
 end
 
 --------------------------------------------------------
@@ -19554,24 +19549,24 @@ function G_stateGame:console_oily()
         v:updateStatusEffects(0)
       end
     end
-    return "Oiled all creatures"
+    return "已使所有生物油膩"
   end
 
   self.actorManager.player.target:alterStatusEffectFractionAndReturnIfAffected("oily", 1)
   self.actorManager.player.target:updateStatusEffects(0)
 
-  return "Oiled target"
+  return "已使目標油膩"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_destroy(x)
-  if x == nil then return "Need an item name to destroy" end
+  if x == nil then return "需要指定要摧毀的物品名稱" end
 
   local item = self.inventoryPanel:getObjectFromObjectType(x)
-  if not item then return "No such item as: " .. x .. " in your inventory." end
+  if not item then return "背包中沒有名為 " .. x .. " 的物品。" end
 
   self.inventoryPanel:removeInventoryItemWithID(item.ID)
-  return "Removed " .. x
+  return "已移除 " .. x
 end
 
 --------------------------------------------------------
@@ -19584,12 +19579,12 @@ function G_stateGame:console_sleep()
         v.targetDistance = 999999
       end
     end
-    return "Slept all creatures"
+    return "已使所有生物睡眠"
   end
 
   self.actorManager.player.target.sleepTime = G_Globals.maxMonsterSleepTime
 
-  return "Slept target"
+  return "已使目標睡眠"
 end
 
 --------------------------------------------------------
@@ -19600,11 +19595,11 @@ function G_stateGame:console_away()
         v.isAway = true
       end
     end
-    return "sent all creatures Away"
+    return "已讓所有生物遠離"
   end
 
   self.actorManager.player.target.isAway = true
-  return "Sent target Away"
+  return "已讓目標遠離"
 end
 
 --------------------------------------------------------
@@ -19614,7 +19609,7 @@ function G_stateGame:console_back()
       v.isAway = false
     end
   end
-  return "Sent target Back"
+  return "已將目標召回"
 end
 
 --------------------------------------------------------
@@ -19626,7 +19621,7 @@ function G_stateGame:console_statusme(s)
     end
 
 
-    return "Added all status effects to player"
+    return "已為玩家加入所有狀態效果"
   end
 
 
@@ -19648,22 +19643,22 @@ end
 function G_stateGame:console_push()
   if G_AlwaysPushOnAttack then
     G_AlwaysPushOnAttack = false
-    return "Pushing stopped."
+    return "已停止推擊。"
   end
 
   G_AlwaysPushOnAttack = true
-  return "Each attack will now push."
+  return "攻擊現在會產生推擊。"
 end
 
 --------------------------------------------------------
 function G_stateGame:console_give(item)
-  if item == nil then return "You need to pass in an item name" end
+  if item == nil then return "需要指定物品名稱" end
   local data = self:getObjectDataWithObjectType(item)
   if data == nil then
-    return "No such object as " .. item
+    return "找不到名為 " .. item .. " 的物件"
   end
   self.actorManager.player:addObjectToInventory(item)
-  return "You got: " .. data.name
+  return "已獲得：" .. data.name
 end
 
 --------------------------------------------------------
@@ -20357,7 +20352,7 @@ function G_stateGame:reportUseOfMedicine()
   LogInfo(">>>>>>>>>>>>>>> Reporting Use of Medicines")
   local god = "lordsOfDust"
   if self:getPlayerStats().currentlyFollowingGods[god] then
-    self:addText("{col1}塵埃之主{white}對你{col1}使用藥物{white}之舉感到冒犯。")
+    self:addText("{col1}塵埃領主{white}對你{col1}使用藥物{white}之舉感到冒犯。")
     self:addText("罪孽增加了。")
     self:alterSin(god, .25)
     self:addRisingTextToActorWithID(self.actorManager.player.ID, "觸犯禁忌！", colourList[WHITE])
@@ -20374,7 +20369,7 @@ function G_stateGame:reportUseOfFood()
 
   local god = "ladyOfTheSanguineMoon"
   if self:getPlayerStats().currentlyFollowingGods[god] then
-    self:addText("{col1}血月女士{white}對你{col1}進食{white}之舉感到冒犯。")
+    self:addText("{col1}猩紅之月聖女{white}對你{col1}進食{white}之舉感到冒犯。")
     self:addText("罪孽增加了。")
     self:alterSin(god, .25)
     self:addRisingTextToActorWithID(self.actorManager.player.ID, "觸犯禁忌！", colourList[WHITE])
@@ -20389,10 +20384,10 @@ function G_stateGame:reportUseOfTechnology()
   LogInfo(">>>>>>>>>>>>>>> Reporting Use of Technology")
   local god = "ladyOfTheSanguineMoon"
   if self:getPlayerStats().currentlyFollowingGods[god] then
-    self:addText("The {col1}Lady of the Sanguine Moon{white} is offended by your {col1}use of technology{white}.")
-    self:addText("Sin increased.")
+    self:addText("{col1}猩紅之月聖女{white}對你{col1}使用科技{white}之舉感到冒犯。")
+    self:addText("罪孽增加了。")
     self:alterSin(god, .25)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Taboo!", colourList[WHITE])
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "觸犯禁忌！", colourList[WHITE])
     G_playSFXRSound("sin")
     G_startScreenShakeTimeAndPower(0.5, 5)
   end
@@ -20404,10 +20399,10 @@ function G_stateGame:reportCowardice()
   LogInfo(">>>>>>>>>>>>>>> Reporting Cowardice")
   local god = "greatForestWolf"
   if self:getPlayerStats().currentlyFollowingGods[god] then
-    self:addText("The {col1}Great Forest Wolf{white} is offended by your {col1}cowardice{white}.")
-    self:addText("Sin increased.")
+    self:addText("{col1}森之巨狼{white}對你的{col1}懦弱{white}感到冒犯。")
+    self:addText("罪孽增加了。")
     self:alterSin(god, .1)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Taboo!", colourList[WHITE])
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "觸犯禁忌！", colourList[WHITE])
     G_playSFXRSound("sin")
     G_startScreenShakeTimeAndPower(0.5, 5)
   end
@@ -20420,10 +20415,10 @@ function G_stateGame:reportInjustice()
   LogInfo(">>>>>>>>>>>>>>> Reporting Injustice")
   local god = "blindAngels"
   if self:getPlayerStats().currentlyFollowingGods[god] then
-    self:addText("The {col1}Blind Angels{white} are offended by your {col1}act of injustice{white}.")
-    self:addText("Sin increased.")
+    self:addText("{col1}盲眼天使之道{white}對你{col1}行不義之事{white}感到冒犯。")
+    self:addText("罪孽增加了。")
     self:alterSin(god, .1)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Taboo!", colourList[WHITE])
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "觸犯禁忌！", colourList[WHITE])
     G_playSFXRSound("sin")
     G_startScreenShakeTimeAndPower(0.5, 5)
   end
@@ -20436,10 +20431,10 @@ function G_stateGame:reportUseOfHeavyWeapon()
   LogInfo(">>>>>>>>>>>>>>> Reporting Use of Heavy Weapons")
   local god = "deathsHarlequin"
   if self:getPlayerStats().currentlyFollowingGods[god] then
-    self:addText("{col1}Death's Harlequin{white} is offended by your {col1}use of an inelegant weapon{white}.")
-    self:addText("Sin increased.")
+    self:addText("{col1}死亡丑角{white}對你{col1}使用不優雅的武器{white}之舉感到冒犯。")
+    self:addText("罪孽增加了。")
     self:alterSin(god, .25)
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Taboo!", colourList[WHITE])
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "觸犯禁忌！", colourList[WHITE])
     G_playSFXRSound("sin")
     G_startScreenShakeTimeAndPower(0.5, 5)
   end
@@ -20472,10 +20467,10 @@ function G_stateGame:becomeCursed(v, sinned)
     end
   end
 
-  local str2 = "\nYou are now {col1}Cursed{white} by {col1}" .. G_Globals.godData[v].name .. "{white}.\nThis god's {col1}Gifts{white} are no longer available."
-  local str = "Forsaking your old god is sacrilege." .. str2
+  local str2 = "\n你如今受到{col1}" .. G_Globals.godData[v].name .. "{white}的{col1}詛咒{white}。\n此神祇的{col1}神賜{white}已無法使用。"
+  local str = "背棄信奉的神祇乃是褻瀆之舉。" .. str2
   if sinned then
-    str = "You have {col1}Sinned{white} too many times. This is sacrilege!" .. str2
+    str = "你累積的{col1}罪孽{white}過多，已構成褻瀆！" .. str2
   end
 
   self:processAchievement(v, 1) -- Add a stat for 'deathsHarlequin' etc.
@@ -20499,10 +20494,10 @@ function G_stateGame:removeCurse(v)
   self:getPlayerStats().cursedByGods[v] = false
 
   -- For a singular god, like 'The Great Forest Wolf'
-  local str = G_Globals.godData[v].name .. " absolves you of your Sins.\nYou may now re-dedicate yourself, and all their Gifts are available to use."
+  local str = G_Globals.godData[v].name .. "赦免了你的罪孽。\n你現在可以重新奉獻，並使用其所有神賜。"
 
   -- Some gods are plurals, like 'The Blind Angels'!
-  if v == "lordsOfDust" or v == "blindAngels" then str = G_Globals.godData[v].name .. " absolve you of your Sins.\nYou may now re-dedicate yourself, and all their Gifts are available to use." end
+  if v == "lordsOfDust" or v == "blindAngels" then str = G_Globals.godData[v].name .. "赦免了你的罪孽。\n你現在可以重新奉獻，並使用其所有神賜。" end
 
   self:openAlertBox(str, nil, nil, 550)
   G_playSFXRSound("level_up")
@@ -20526,9 +20521,9 @@ function G_stateGame:increaseIdentification(data, override)
     if override then id_status = math.min(id_status + override, 1) end
     playerStats.discoveries[data.objectType] = id_status
     if id_status == 1 then
-      self:addText("Identified: {col2}" .. data.name .. "{white}!")
+      self:addText("鑑定完成：{col2}" .. data.name .. "{white}！")
     else
-      self:addText("Understanding of {col2}" .. self:getInventoryObjectName(data.ID) .. "{white} increases from {col1}" .. old_percentage .. "%{white} to {col1}" .. math.floor(id_status * 100) .. "%{white}.")
+      self:addText("對{col2}" .. self:getInventoryObjectName(data.ID) .. "{white}的了解從{col1}" .. old_percentage .. "%{white}提升至{col1}" .. math.floor(id_status * 100) .. "%{white}。")
     end
   end
 end
@@ -20589,7 +20584,7 @@ function G_stateGame:begForMercy(god)
   end
 
   G_playSFXRSound("potion_failure")
-  self:openAlertBox("Your backpack is lighter!", nil, nil)
+  self:openAlertBox("你的背包變輕了！", nil, nil)
   self:setIsSkillTreeOpen(false)
   G_playSound("page_close")
 end
@@ -20608,7 +20603,7 @@ function G_stateGame:sacrificeGoldForMercy(god)
 
   self:setIsSkillTreeOpen(false)
   G_playSound("page_close")
-  self:openAlertBox("All your gold has vanished!", nil, nil)
+  self:openAlertBox("你所有的金錢都消失了！", nil, nil)
 end
 
 ------------------------------------------------
@@ -20631,7 +20626,7 @@ end
 ------------------------------------------------
 function G_stateGame:devoteToGod(god)
   if self:isCursedByGod(god) then
-    self:openAlertBox("You cannot Dedicate to a god who abhors you")
+    self:openAlertBox("你無法向憎恨你的神祇奉獻。")
     return
   end
 
@@ -20640,14 +20635,14 @@ function G_stateGame:devoteToGod(god)
   local current_god = self:getCurrentGod()
   if current_god ~= nil and current_god ~= god then
     self.confirmBox:setActive(
-        "Forsake your old god for another?\n(You will be cursed, but your new deity will reward you with health, food and poise)",
-        "Yes", "No", self.commitApostasy, G_stateGame, god, 400)
+        "要背棄舊神、改奉他神嗎？\n（你會遭受詛咒，但新神會回復你的生命、食物與架勢。）",
+        "是", "否", self.commitApostasy, G_stateGame, god, 400)
     return
   end
 
   self.confirmBox:setActive(
-      "Dedicate yourself to{col1}\n" .. name .. "\n{white}and abstain from:\n{col2}" .. taboo .. "{white}?\n(As a gift for your dedication, your health, food and poise will reset)",
-      "Yes", "No", self.actuallyDedicateToGod, G_stateGame, god, 400)
+      "你要向{col1}\n" .. name .. "\n{white}奉獻自己，並戒絕：\n{col2}" .. taboo .. "{white}？\n（作為奉獻的回禮，你的生命、食物與架勢將回滿。）",
+      "是", "否", self.actuallyDedicateToGod, G_stateGame, god, 400)
 end
 
 ------------------------------------------------
@@ -20660,7 +20655,7 @@ end
 function G_stateGame:commitApostasy(god)
   local name  = G_Globals.godData[god].name
   local taboo = G_Globals.godData[god].restrictions
-  self.confirmBox:setActive("Dedicate yourself to\n{col1}" .. name .. "\n{white}and abstain from {col2}\n" .. taboo .. "{white}?", "Yes", "No",self.actuallyDedicateToGod, G_stateGame, god, 400)
+  self.confirmBox:setActive("你要向\n{col1}" .. name .. "\n{white}奉獻自己，並戒絕：{col2}\n" .. taboo .. "{white}？", "是", "否",self.actuallyDedicateToGod, G_stateGame, god, 400)
 end
 
 ------------------------------------------------
@@ -20681,14 +20676,14 @@ function G_stateGame:actuallyDedicateToGod(god)
   if self:getPlayerStats().currentlyFollowingGods[god] ~= true then
     self:setDevotionGod(god, true)
     self:openAlertBox(
-        "You vow to Dedicate yourself to{col1}\n" ..
+        "你發誓向{col1}\n" ..
         G_Globals.godData[god].name ..
-        "{white}.\nThis god's Gifts are now " ..
+        "{white}奉獻自己。\n此神祇的神賜能量消耗降低" ..
         percent ..
-        "% cheaper to use.\nBoon: " ..
-        G_Globals.godData[god].boon .. ".\n" .. G_Globals.godData[god].restrictions .. " is now a {col2}Sin{white}!", nil, nil, 550)
+        "%。\n神恩：" ..
+        G_Globals.godData[god].boon .. "。\n" .. G_Globals.godData[god].restrictions .. "如今會構成{col2}罪孽{white}！", nil, nil, 550)
   else
-    self:openAlertBox("You renew your Dedication to:\n" .. G_Globals.godData[god].name)
+    self:openAlertBox("你重申了對以下神祇的奉獻：\n" .. G_Globals.godData[god].name)
   end
 
   --  self:getPlayerStats().currentDevotion[god] = gGlobals.godInitialXPGift
@@ -20778,8 +20773,8 @@ function G_stateGame:removeOverworldCreaturesThatWereRemovedDuringZoomIn()
   for _, v in ipairs(self.zoomOutUniqueNameKillList) do
     local a = self.actorManager:getActorWithUniqueName(v)
     if a then
-      self:addText("{col1}" .. a:getCapitalisedDisplayName() .. "{white} is killed!")
-      self:addText("The {col1}Economy{white} shifts!")
+      self:addText("{col1}" .. a:getCapitalisedDisplayName() .. "{white}被擊殺了！")
+      self:addText("{col1}經濟{white}發生了變動！")
 
       self.particleManager:addParticleEffect("skull_and_crossbones", a.position)
       self.actorManager:removeActorWithUniqueName(v)
@@ -21836,7 +21831,7 @@ function G_stateGame:processCorpseOnBones(actor)
     local volume = self.actorManager:getVolumeOfSoundFromActor(actor)
     G_startScreenShakeTimeAndPower(0.5, 20 * volume)
     if actor:getIsVisibleToPlayer() then
-      self:addText("The corpse reacts with the bones, raising a wrathful spirit!")
+      self:addText("屍骸與骸骨產生反應，喚起了一縷怨魂！")
     end
     actor:kill()
   end
@@ -21972,7 +21967,7 @@ end
 -------------------------------------------------------
 function G_stateGame:showMajorCollectionAlert(name, y_offset)
   y_offset = y_offset or -100
-  local str = "You received:\n{col1}" .. name .. "{white}!"
+  local str = "你獲得了：\n{col1}" .. name .. "{white}！"
   self.alertBox:setActive(str)
 --  self.alertBox:setXYOffset(3 + G_CharacterDisplayWidth / 2, y_offset)
   self.alertBox:setNoBackground()
@@ -21995,9 +21990,9 @@ function G_stateGame:processAchievement(tag, value)
     G_playSFXRSound("max_stat_up_drone")
 
     self:openAlertBox(
-        "You completed a Devotional Task:\n-{col1} " .. v.text .. "{white} -" ..
-        "\nYour actions please " .. G_Globals.godData[v.god].name .. "!" ..
-        "\nReward: {col1}" .. v.reward .. " Devotion{white}!", nil, nil, 460)
+        "你完成了虔誠任務：\n—{col1} " .. v.text .. "{white} —" ..
+        "\n你的行動取悅了" .. G_Globals.godData[v.god].name .. "！" ..
+        "\n獎勵：{col1}" .. v.reward .. " 點虔誠度{white}！", nil, nil, 460)
     self.alertBox:setNoBackground()
     if v.delay then
 --      self.alertBox:delay(v.delay)
@@ -22014,7 +22009,7 @@ end
 
 -------------------------------------------------------
 function G_stateGame:showSpellAlertBox(data)
-  self.alertBox:setActive("You learn about the spell '{col1}" .. data[3] .. "{white}':\n" .. "{col2}" .. data[1] .. "{white}", nil, nil, 400)
+  self.alertBox:setActive("你得知了法術「{col1}" .. data[3] .. "{white}」：\n" .. "{col2}" .. data[1] .. "{white}", nil, nil, 400)
 end
 -------------------------------------------------------
 function G_stateGame:readItem(tag, delay)
@@ -22037,8 +22032,8 @@ function G_stateGame:readItem(tag, delay)
           self.alertBox:setActive(data[1], nil, nil, 400)
         end
         --        gStrings["key"]         = {"text", "Speaker", "Tag"}
-        self:addNote(data[2] or "Book", self.currentWorldName, data[1], data[3])
-        self:addText("New Note added with tag:\n- {col2}" .. data[3] .. "{white}.")
+        self:addNote(data[2] or "書籍", self.currentWorldName, data[1], data[3])
+        self:addText("已新增筆記，標題：\n— {col2}" .. data[3] .. "{white}。")
         alert_box = true
 
         if data[4] == "revealLocation" and data[5] then
@@ -22068,7 +22063,7 @@ function G_stateGame:fnShout(data)
   self.textInputBox:setInactive()
 
   local player = self.actorManager.player
-  self:addText('You yell: "' .. data .. '"')
+  self:addText('你大喊：「' .. data .. '」')
 
   self:addCommotionXYSize(player.position.x, player.position.y, G_Globals.commotionSizeScream, player.ID)
   self.speechArea:setProperty("yellString", tools.stripString(data:lower()))
@@ -22108,7 +22103,7 @@ function G_stateGame:fnYellUnlock(phrase, responding_trigger, success)
 
   if trigger then
     if trigger.data then
-      self:openAlertBox("The lock responds to the words!", nil, nil, 320)
+      self:openAlertBox("鎖對這段話語產生了反應！", nil, nil, 320)
       self.particleManager:addParticleEffect("revealed", CVector(responding_trigger.x, responding_trigger.y))
       G_playSFXRSound("spotted_hidden")
       G_playSFXRSound("unlock")
@@ -22136,7 +22131,7 @@ function G_stateGame:fnYellDouseAltar(phrase, responding_trigger, success)
 
   local dist = (boss.position - self.actorManager.player.position):magnitude()
   if dist > 5 then
-    self:addText("Your foe hears you shout!")
+    self:addText("你的敵人聽見了你的吶喊！")
     boss:bossTeleportToXY(responding_trigger.x, responding_trigger.y)
   end
 
@@ -22146,14 +22141,14 @@ function G_stateGame:fnYellDouseAltar(phrase, responding_trigger, success)
     self.particleManager:addParticleEffect("burn_up_non_step_time", CVector(responding_trigger.x, responding_trigger.y))
     self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(responding_trigger.x, responding_trigger.y, "altarDead")
     G_playSFXRSound("dust")
-    self:addRisingTextToActorWithID(self.actorManager.player.ID, "Success!", colourList[WHITE])
-    self:addText("The altar goes dark! Your foe weakens.")
+    self:addRisingTextToActorWithID(self.actorManager.player.ID, "成功！", colourList[WHITE])
+    self:addText("祭壇失去光芒！你的敵人變虛弱了。")
     return
   end
 
   -- Failure means something BAD happens
-  self:addText("Nothing happens. The incantation must have been incorrect.")
-  self.actorManager.player:say("Oh no!")
+  self:addText("什麼也沒發生，咒文一定說錯了。")
+  self.actorManager.player:say("糟了！")
 end
 
 ------------------------------------------------
@@ -22161,7 +22156,7 @@ end
 function G_stateGame:fnYellRemove(phrase, responding_trigger, success)
   if not success then return end
 
-  self:openAlertBox("The wall responds to the words!", nil, nil, 320)
+  self:openAlertBox("牆壁對這段話語產生了反應！", nil, nil, 320)
   self.particleManager:addParticleEffect("revealed", CVector(responding_trigger.x, responding_trigger.y))
   G_playSFXRSound("spotted_hidden")
   G_playSFXRSound("unlock")
@@ -22243,10 +22238,9 @@ end
 function G_stateGame:donateMoney(amount)
   amount = tonumber(amount) or 0
   if amount > playerStats.money then
-    local currency = "Guineas"
-    if amount == 1 then currency = "Guinea" end
+    local currency = "幾尼"
 
-    self:openAlertBox("{col2}You do not have {white}" .. amount .. " {col2}" .. currency .. "{white}!" .. self:getMoneyAsString(), nil, nil, 450)
+    self:openAlertBox("{col2}你沒有 {white}" .. amount .. " {col2}" .. currency .. "{white}！" .. self:getMoneyAsString(), nil, nil, 450)
     return
   end
 
@@ -22262,10 +22256,10 @@ function G_stateGame:donateMoney(amount)
     local faction_standing = self.villageSim:getFactionStanding(self.currentWorldName)
     if faction_standing then
       if faction_standing == 1 then
-        self:openAlertBox("Though your generosity is appreciated, your {col1}Reputation{white} here is already at maximum!", nil, nil, 400)
+        self:openAlertBox("雖然感謝你的慷慨，但你在此地的{col1}聲望{white}已經達到最高！", nil, nil, 400)
       else
         local new = self.villageSim:increaseFactionStandingToNextLevel(self.currentWorldName)
-        self:openAlertBox("Your new {col1}Reputation{white} here is " .. self.villageSim:getSpecificFactionStandingAsText(new), nil, nil, 450)
+        self:openAlertBox("你在此地的新{col1}聲望{white}為：" .. self.villageSim:getSpecificFactionStandingAsText(new), nil, nil, 450)
       end
     end
 
@@ -22332,7 +22326,7 @@ function G_stateGame:ringGodfinderBell()
   or self.actorManager:actorExistsWithType("forlorn_spirit_2")
   or self.actorManager:actorExistsWithType("forlorn_spirit_3")
   or self.actorManager:actorExistsWithType("forlorn_spirit_4") then
-    self:addRisingTextToActorWithID(player.ID, "The bell is silent", colourList[WHITE])
+    self:addRisingTextToActorWithID(player.ID, "鈴鐺毫無聲響。", colourList[WHITE])
     return
   end
 
@@ -22423,7 +22417,7 @@ function G_stateGame:ringGodfinderBell()
   local max_dist = 256
 
   if min >= max_dist or self.currentWorldData.dungeonType then
-    self:addRisingTextToActorWithID(player.ID, "The bell is silent.", colourList[WHITE])
+    self:addRisingTextToActorWithID(player.ID, "鈴鐺毫無聲響。", colourList[WHITE])
     return
   end
 
@@ -22446,51 +22440,51 @@ function G_stateGame:ringGodfinderBell()
       self.tileScreenManager:addGeometricEffect("godfinder_very_close", player_pos.x, player_pos.y)
       self.tileScreenManager:addGeometricEffect("small_circle", effect_pos.x, effect_pos.y)
 
-      self:addRisingTextToActorWithID(player.ID, "The bell shakes! Something is here!", colourList[WHITE])
-      self:addText("A spirit is at this spot! Zoom in!")
+      self:addRisingTextToActorWithID(player.ID, "鈴鐺劇烈搖晃！這裡有東西！", colourList[WHITE])
+      self:addText("此處有魂魄！放大查看！")
     else
       if min < 10 / same_level_divisor then
         self.tileScreenManager:addGeometricEffect("godfinder_very_close", player_pos.x, player_pos.y)
         self.tileScreenManager:addGeometricEffect("small_circle", effect_pos.x, effect_pos.y)
-        self:addRisingTextToActorWithID(player.ID, "The bell vibrates strongly.", colourList[WHITE])
-        self:addText("A spirit manifests!")
+        self:addRisingTextToActorWithID(player.ID, "鈴鐺強烈震顫。", colourList[WHITE])
+        self:addText("一縷魂魄現身了！")
         assert(spirit_to_summon, "We somewhow got here without a spirit to summon!")
         self.actorManager:addActor(spirit_to_summon, spirit_x, spirit_y)
       else
         self.tileScreenManager:addGeometricEffect("godfinder_very_close", player_pos.x, player_pos.y)
         self.tileScreenManager:addGeometricEffect("small_circle", effect_pos.x, effect_pos.y)
-        self:addRisingTextToActorWithID(player.ID, "The bell vibrates.", colourList[WHITE])
-        self:addText("You sense a {col1}presence{white} nearby.")
+        self:addRisingTextToActorWithID(player.ID, "鈴鐺正在震顫。", colourList[WHITE])
+        self:addText("你感覺到附近有某種{col1}氣息{white}。")
       end
     end
   elseif min < 5 then
     self.tileScreenManager:addGeometricEffect("godfinder_close", player_pos.x, player_pos.y)
     self.tileScreenManager:addGeometricEffect("small_circle", effect_pos.x, effect_pos.y)
-    local str = "The bell rings loudly!"
+    local str = "鈴聲響亮！"
     self:addText(str)
     self:addRisingTextToActorWithID(player.ID, str, colourList[WHITE])
-    self:addText("A spirit is somewhere nearby!")
+    self:addText("附近某處有魂魄！")
   elseif min < 25 then
     self.tileScreenManager:addGeometricEffect("godfinder_medium", player_pos.x, player_pos.y)
     self.tileScreenManager:addGeometricEffect("small_circle", effect_pos.x, effect_pos.y)
-    local str = "The bell rings"
+    local str = "鈴鐺作響"
     self:addText(str .. ".")
     self:addRisingTextToActorWithID(player.ID, str, colourList[WHITE])
-    self:addText("A spirit is not too far away.")
+    self:addText("魂魄離這裡不遠。")
   elseif min < 50 then
-    local str = "The bell rings weakly"
+    local str = "鈴聲微弱"
     self:addText(str .. ".")
     self.tileScreenManager:addGeometricEffect("godfinder_far", player_pos.x, player_pos.y)
     self.tileScreenManager:addGeometricEffect("small_circle", effect_pos.x, effect_pos.y)
     self:addRisingTextToActorWithID(player.ID, str, colourList[WHITE])
   elseif min < max_dist then
-    local str = "The bell is barely audible"
+    local str = "鈴聲幾不可聞"
     self:addText(str .. ".")
     self.tileScreenManager:addGeometricEffect("godfinder_far", player_pos.x, player_pos.y)
     self.tileScreenManager:addGeometricEffect("small_circle", effect_pos.x, effect_pos.y)
     self:addRisingTextToActorWithID(player.ID, str, colourList[WHITE])
   else
-    local str = "The bell is silent"
+    local str = "鈴鐺毫無聲響"
     self:addText(str .. ".")
     self:addRisingTextToActorWithID(player.ID, str, colourList[WHITE])
   end
@@ -22507,7 +22501,7 @@ function G_stateGame:revealHenge()
 
   local name = worldData.getWorldDataWithName("henge7").displayName
 
-  self:openAlertBox("As the Locus Device shatters, you see a vision of a place named '" .. name .. "'. You know where it lies, and quickly mark the location on your map as the {col1}Locus Box{white} shatters.", nil, nil, 600)
+  self:openAlertBox("定位裝置碎裂時，你望見一處名為「" .. name .. "」的地方。就在{col1}定位匣{white}碎裂的瞬間，你明白它的方位，並迅速標記在地圖上。", nil, nil, 600)
   self.alertBox:delay(1.5)
 
   if self.currentWorldName == "henge1" then
@@ -22593,7 +22587,7 @@ function G_stateGame:overflowMonsterSummoningFeedbackAtXY(x, y)
   local vec = self.actorManager.player.position - CVector(x, y)
   local deadzone = 20
   local mag = math.max(1, 20 - (vec:magnitude() - deadzone))
-  self:addText("You sense a {col1}new presence{white} in the dungeon.")
+  self:addText("你感覺到地城中出現了新的{col1}氣息{white}。")
   G_startScreenShakeTimeAndPower(0.5, mag)
   G_playSFXRSound("huge_creature_moves", 0.2)
 end
@@ -23461,7 +23455,7 @@ function G_stateGame:callShipToXY(x, y)
   end
   G_playSound("horn")
   self:setLastShipPosition(x, y)
-  self:addText("Your ship is summoned.")
+  self:addText("你的船已被召喚。")
 end
 ---------------------------------------------------------------------------------
 function G_stateGame:getPlayerHelpedInBattle()

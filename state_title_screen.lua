@@ -167,10 +167,10 @@ function G_stateTitleScreen:enter(from_state, kill_saves)
     end
   end
 
-  G_Console.addCommand("record", G_stateTitleScreen, self, "Record inputs")
-  G_Console.addCommand("stop", G_stateTitleScreen, self,   "Stop recording inputs")
-  G_Console.addCommand("dev", G_stateTitleScreen, self, "Allow dev tools")
-  G_Console.addCommand("wizardmode", G_stateTitleScreen, self, "Allow more dev tools")
+  G_Console.addCommand("record", G_stateTitleScreen, self, "開始記錄操作輸入")
+  G_Console.addCommand("stop", G_stateTitleScreen, self,   "停止記錄操作輸入")
+  G_Console.addCommand("dev", G_stateTitleScreen, self, "啟用開發者工具")
+  G_Console.addCommand("wizardmode", G_stateTitleScreen, self, "啟用巫師模式工具")
 
 --  gConsole.addCommand("play",   stateTitleScreen, self, "Play back inputs")
 
@@ -196,7 +196,7 @@ function G_stateTitleScreen:processKeyPresses()
   if G_Keyboard.isKeyPressed("f11") or ((G_Keyboard.isKeyPressed("return") or G_Keyboard.isKeyPressed("kpenter")) and (G_Keyboard.isKeyPressed(("lalt") or G_Keyboard.isKeyPressed("ralt")))) then
     self:setFullscreen(not G_Options.isFullscreen)
     -- Re-open the options screen to reflect the new changes
-    if self.multiChoiceBox.isOpen and self.multiChoiceBox.bodyText == "Options" then
+    if self.multiChoiceBox.isOpen and self.multiChoiceBox.bodyText == "選項" then
       self:openOptionsScreen()
     end
     return
@@ -205,7 +205,7 @@ function G_stateTitleScreen:processKeyPresses()
   if G_Keyboard.isKeyPressed("f6") then
     self:setScanlines(not G_Options.crtEmulation)
     -- Re-open the options screen to reflect the new changes
-    if self.multiChoiceBox.isOpen and self.multiChoiceBox.bodyText == "Options" then
+    if self.multiChoiceBox.isOpen and self.multiChoiceBox.bodyText == "選項" then
       self:openOptionsScreen()
     end
     return
@@ -236,8 +236,8 @@ function G_stateTitleScreen:processKeyPresses()
 
   if G_Keyboard.isKeyPressed("d") and not G_DoNotAllowDevMode then -- Don't show this to non-developers!
 --    local list = {"Run 1000 Dungeons", "Editor", "Build Textures", "Recolour Art", "New Boss Test", "New Dungeon Test", "Play KeyLog"}
-    local list = {"Editor", "Build Textures", "Recolour Art", "New Boss Test", "New Dungeon Test", "Play KeyLog"}
-    self.multiChoiceBox:setActive(nil, "Developer Menu", list, self.developerMenuOptionChosen, self, true, "no_data")
+    local list = {"編輯器", "建立材質", "重新著色美術", "新 Boss 測試", "新地城測試", "播放按鍵紀錄"}
+    self.multiChoiceBox:setActive(nil, "開發者選單", list, self.developerMenuOptionChosen, self, true, "no_data")
     return
   end
 
@@ -444,9 +444,9 @@ function G_stateTitleScreen:draw()
 
   love.graphics.setColor(G_TertiaryColour)
   if G_isDXVersion then
-    love.graphics.printf("DX V" .. VERSION .. " Build: " .. build_number, 0, 0, G_Globals.screenWidth, "center")
+    love.graphics.printf("DX V" .. VERSION .. " 建置：" .. build_number, 0, 0, G_Globals.screenWidth, "center")
   else
-    love.graphics.printf("V" .. VERSION .. " Build: " .. build_number, 0, 0, G_Globals.screenWidth, "center")
+    love.graphics.printf("V" .. VERSION .. " 建置：" .. build_number, 0, 0, G_Globals.screenWidth, "center")
   end
 
   love.graphics.setColor(1,1,1,1)
@@ -490,31 +490,31 @@ function G_stateTitleScreen:openOptionsScreen()
   local scanlines           = {text = "CRT掃描線特效",                 leftRightFunction = self.setScanlines}
   local scanlines_no_f6       = {text = "CRT掃描線特效",                 leftRightFunction = self.setScanlines }
 
-  local fullscreen          = {text = "全瑩幕",                 leftRightFunction = self.setFullscreen}
+  local fullscreen          = {text = "全螢幕",                 leftRightFunction = self.setFullscreen}
   local tuts                = {text = "教學",                  leftRightFunction = self.setTutorials}
   local invert_scroll       = {text = "反向捲動",              leftRightFunction = self.setInvertScroll}
   local show_keyboard       = {text = "永遠顯示鍵盤",       leftRightFunction = self.setAlwaysShowKeyboard}
   local no_strobe           = {text = "光敏感減緩", leftRightFunction = self.setPhotosensitivity}
   local no_fade_shortcuts   = {text = "圖示不透明",      leftRightFunction = self.setDoNotFadeShortcuts}
-  local no_edge_icons       = {text = "沒有圖示",          leftRightFunction = self.setNoEdgeIcons}
+  local no_edge_icons       = {text = "隱藏邊緣圖示",          leftRightFunction = self.setNoEdgeIcons}
 
   local list = nil
 
   if G_PlatformType == PLATFORM_TYPE.switch then
     if self.saveGameExists then
-      list = {"繼續", "刪除進度", music_vol, sound_vol, scanlines_no_f6, no_fade_shortcuts, no_edge_icons, tuts, no_strobe, "Credits"}
+      list = {"繼續", "刪除進度", music_vol, sound_vol, scanlines_no_f6, no_fade_shortcuts, no_edge_icons, tuts, no_strobe, "製作人員"}
     else
-      list = {"新遊戲", "全新遊戲", music_vol, sound_vol, scanlines_no_f6, no_fade_shortcuts, no_edge_icons, tuts, no_strobe, "Credits"}
+      list = {"新遊戲", "全新遊戲", music_vol, sound_vol, scanlines_no_f6, no_fade_shortcuts, no_edge_icons, tuts, no_strobe, "製作人員"}
     end
   else
     if self.saveGameExists then
-      list = {"繼續", "刪除進度", music_vol, sound_vol, scanlines, fullscreen, no_fade_shortcuts, no_edge_icons, tuts, invert_scroll, show_keyboard, no_strobe, "Credits", "離開遊戲"}
+      list = {"繼續", "刪除進度", music_vol, sound_vol, scanlines, fullscreen, no_fade_shortcuts, no_edge_icons, tuts, invert_scroll, show_keyboard, no_strobe, "製作人員", "離開遊戲"}
     else
-      list = {"新遊戲", "全新遊戲", music_vol, sound_vol, scanlines, fullscreen, no_fade_shortcuts, no_edge_icons, tuts, invert_scroll, show_keyboard, no_strobe, "Credits", "離開遊戲"}
+      list = {"新遊戲", "全新遊戲", music_vol, sound_vol, scanlines, fullscreen, no_fade_shortcuts, no_edge_icons, tuts, invert_scroll, show_keyboard, no_strobe, "製作人員", "離開遊戲"}
     end
   end
 
-  self.multiChoiceBox:setActive(nil, "Options", list, self.changeOptions, self, true, "no_data", 16)
+  self.multiChoiceBox:setActive(nil, "選項", list, self.changeOptions, self, true, "no_data", 16)
   self.multiChoiceBox:forceChoice(1)
   self.multiChoiceBox:addCloseCallback(self, G_stateTitleScreen.saveOptions)
 end
@@ -525,11 +525,11 @@ function G_stateTitleScreen:saveOptions()
 end
 ------------------------------------------------------------------------------------
 function G_stateTitleScreen:developerMenuOptionChosen(index, label, data)
-  if label == "Editor" then
+  if label == "編輯器" then
     G_playSound("page_open")
     self.edit = true
     return
-  elseif label == "Build Textures" then
+  elseif label == "建立材質" then
     G_playSFXRSound("pickup")
     texturePacker.run()
 
@@ -545,18 +545,18 @@ function G_stateTitleScreen:developerMenuOptionChosen(index, label, data)
     end
 
     G_playSFXRSound("last_rites")
-  elseif label == "Recolour Art" then
+  elseif label == "重新著色美術" then
     colourConvert.convertDirectory("RawArt", "ConvertedRawArt")
     G_playSFXRSound("pickup")
-  elseif label == "New Boss Test" then
+  elseif label == "新 Boss 測試" then
     self:openBossTestOptions()
     return
-  elseif label == "New Dungeon Test" then
+  elseif label == "新地城測試" then
     self.doDungeonTest = true
     self:openStartOptions()
-  elseif label == "Play KeyLog" then
+  elseif label == "播放按鍵紀錄" then
     if not love.filesystem.getInfo("keylog") then
-      self:openAlertBox("No keylog, so the log is not valid", nil, nil, 400, "center")
+      self:openAlertBox("找不到按鍵紀錄，因此紀錄無效", nil, nil, 400, "center")
     else
       self.doStartGame = true
       self.playKeyLog = true
@@ -574,7 +574,7 @@ end
 ------------------------------------------------------------------------------------
 function G_stateTitleScreen:openStartOptions()
   if not self.saveGameExists then
-    self.textInputBox:setActive("What would you like to call yourself?", self.startFreshGame, self, 19)
+    self.textInputBox:setActive("你想使用什麼名稱？", self.startFreshGame, self, 19)
 
 --    self.blockTextInput = true
   else
@@ -590,9 +590,9 @@ function G_stateTitleScreen:changeOptions(index, label, data)
   self.doBossTest = false
 
   if label == "刪除進度" then
-    self.confirmBox:setActive("刪除進度?", "Yes", "No", self.deleteSaveWithSound, self, nil)
+    self.confirmBox:setActive("要刪除進度嗎？", "是", "否", self.deleteSaveWithSound, self, nil)
   elseif label == "離開遊戲" then
-    self.confirmBox:setActive("離開遊戲?", "Yes", "No", self.quitGame, self, nil)
+    self.confirmBox:setActive("要離開遊戲嗎？", "是", "否", self.quitGame, self, nil)
   elseif label == "繼續" then
     self.permadeath = false
     self:openStartOptions()
@@ -602,7 +602,7 @@ function G_stateTitleScreen:changeOptions(index, label, data)
   elseif label == "全新遊戲" then
     self.permadeath = true
     self:openStartOptions()
-  elseif label == "Credits" then
+  elseif label == "製作人員" then
     self.showCredits = true
     return
   end
@@ -614,7 +614,7 @@ function G_stateTitleScreen:openBossTestOptions()
   --    self.doBossTest = true
     local list = self:getAllBossLevelNames()
     assert(list and #list > 0, "No boss levels to test!")
-    self.multiChoiceBox:setActive(nil, "Boss Levels", list, G_stateTitleScreen.chooseBossTestLevel, self, true, "no_data")
+    self.multiChoiceBox:setActive(nil, "Boss 關卡", list, G_stateTitleScreen.chooseBossTestLevel, self, true, "no_data")
 end
 
 ------------------------------------------------------------------------------------
@@ -731,7 +731,7 @@ end
 function G_stateTitleScreen:startFreshGame(name)
   name = tools.stripString(name)
   if name == "" then
-    self:openAlertBox("The name must contain a letter or number!", nil, nil, 400, "center")
+    self:openAlertBox("名稱必須包含字母或數字！", nil, nil, 400, "center")
     return
   end
   LogInfo("Starting fresh game")
@@ -831,19 +831,19 @@ end
 --------------------------------------------------------
 function G_stateTitleScreen:console_record()
   self.recordKeyLog = true
-  return "Game will record when you start the game."
+  return "遊戲將在開始後記錄操作。"
 end
 
 --------------------------------------------------------
 function G_stateTitleScreen:console_stop()
   self.recordKeyLog = false
-  return "Game will NOT record when you start the game."
+  return "遊戲將不會在開始後記錄操作。"
 end
 
 function G_stateTitleScreen:console_dev()
   if G_DoNotAllowDevMode == nil then G_DoNotAllowDevMode = false end
   G_DoNotAllowDevMode = not G_DoNotAllowDevMode
-  return "Dev tools enabled: " .. tostring(not G_DoNotAllowDevMode)
+  return "開發者工具已啟用：" .. tostring(not G_DoNotAllowDevMode)
 end
 
 
@@ -875,5 +875,5 @@ end
 ------------------------------------------------------------------------------------------------
 function G_stateTitleScreen:console_wizardmode()
   G_WizardModeOn = not G_WizardModeOn
-  return "WizardMode: " .. tostring(G_WizardModeOn)
+  return "巫師模式：" .. tostring(G_WizardModeOn)
 end

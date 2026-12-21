@@ -1229,51 +1229,50 @@ function love.load()
 
   G_Globals.helpTextKeyboard = [[
     {col2}-----------------------------------------------------{white}
-    Tips:
-    1) Fill the {col1}Amberbane Ward{white} to dispel {col1}Amber Fog{white}
-    2) Bump the walls beside open doors to close them
-    3) Access {col1}C{white}haracter, {col1}I{white}nventory, {col1}N{white}otes, {col1}M{white}ap, {col1}G{white}ods and
-       {col1} O{white}ptions screens via the {col1}Top Menu{white} (or initial key shortcuts)
-    4) {col1}]] .. G_Globals.keyTopMenu:upper() .. [[{white} = Open {col1}Top Menu{white}/Close window
-    5) {col1}]] .. G_Globals.keyHelp:upper() .. [[{white} to show this screen
+    提示：
+    1）在琥珀結界中灌入燃料，以驅散琥珀迷霧
+    2）對著開啟門旁的牆壁撞擊，可關閉門扉
+    3）可透過頂部選單開啟角色、背包、筆記、大地圖、神祇與選項畫面
+       （也可使用初始快捷鍵）
+    4）{col1}]] .. G_Globals.keyTopMenu:upper() .. [[{white} = 開啟頂部選單／關閉視窗
+    5）{col1}]] .. G_Globals.keyHelp:upper() .. [[{white} 顯示此畫面
     {col2}-----------------------------------------------------{white}
     ]]
 
   G_Globals.helpTextMouse = [[
     {col2}-----------------------------------------------------{white}
-    Tips:
-    1) Fill the {col1}Amberbane Ward{white} to dispel {col1}Amber Fog{white}
-    2) Bump the walls beside open doors to close them
-    3) Access {col1}C{white}haracter, {col1}I{white}nventory, {col1}N{white}otes, {col1}M{white}ap, {col1}G{white}ods and
-       {col1} O{white}ptions screens via the {col1}Top Menu{white} (or initial key shortcuts)
-    4) {col1}]] .. G_Globals.specialStringForDrawingJoystickInput["RMB"] .. [[{white} = Open {col1}Top Menu{white}/Close window
-    5) {col1}]] .. G_Globals.keyHelp:upper() .. [[{white} to show this screen
+    提示：
+    1）在琥珀結界中灌入燃料，以驅散琥珀迷霧
+    2）對著開啟門旁的牆壁撞擊，可關閉門扉
+    3）可透過頂部選單開啟角色、背包、筆記、大地圖、神祇與選項畫面
+       （也可使用初始快捷鍵）
+    4）{col1}]] .. G_Globals.specialStringForDrawingJoystickInput["RMB"] .. [[{white} = 開啟頂部選單／關閉視窗
+    5）{col1}]] .. G_Globals.keyHelp:upper() .. [[{white} 顯示此畫面
     {col2}-----------------------------------------------------{white}
     ]]
 
   G_Globals.helpTextJoystick = [[
     {col2}-----------------------------------------------------{white}
-    Tips:
-    1) Fill the {col1}Amberbane Ward{white} to dispel {col1}Amber Fog{white}
-    2) Bump the walls beside open doors to close them
-    3) Access {col1}C{white}haracter, {col1}I{white}nventory, {col1}N{white}otes, {col1}M{white}ap, {col1}G{white}ods and
-       {col1} O{white}ptions screens via the {col1}Top Menu{white} (or initial key shortcuts)
-    4) {col1}]] .. G_Globals.specialStringForDrawingJoystickInput["Start"] .. [[{white} = Open {col1}Top Menu{white}
-    5) Use {col1}]] .. G_Globals.specialStringForDrawingJoystickInput["Stick2"] .. [[{white} for targeting and looking around
-    6) {col1}]] .. G_Globals.specialStringForDrawingJoystickInput["ButtonLT"] .. [[+]].. G_JoystickToGlyph("ButtonRT") .. [[{white} to show this screen
+    提示：
+    1）在琥珀結界中灌入燃料，以驅散琥珀迷霧
+    2）對著開啟門旁的牆壁撞擊，可關閉門扉
+    3）可透過頂部選單開啟角色、背包、筆記、大地圖、神祇與選項畫面
+       （也可使用初始快捷鍵）
+    4）{col1}]] .. G_Globals.specialStringForDrawingJoystickInput["Start"] .. [[{white} = 開啟頂部選單
+    5）使用{col1}]] .. G_Globals.specialStringForDrawingJoystickInput["Stick2"] .. [[{white}進行瞄準與環視
+    6）{col1}]] .. G_Globals.specialStringForDrawingJoystickInput["ButtonLT"] .. [[+]].. G_JoystickToGlyph("ButtonRT") .. [[{white} 顯示此畫面
     {col2}-----------------------------------------------------{white}
     ]]
 
     G_Globals.helpTextSwitch = [[
       {col2}-----------------------------------------------------{white}
-      Tips:
-      1) Fill the {col1}Amberbane Ward{white} to dispel {col1}Amber Fog{white}
-      2) Bump the walls beside open doors to close them
-      3) Access Character, Inventory, Notes, Map, Gods and
-          Options screens via the {col1}Top Menu{white}
-      4) {col1}]] .. G_Globals.specialStringForDrawingJoystickInput["Start"] .. [[{white} = Open {col1}Top Menu{white}
-      5) Use {col1}]] .. G_Globals.specialStringForDrawingJoystickInput["Stick2"] .. [[{white} for targeting and looking around
-      6) {col1}]] .. G_Globals.specialStringForDrawingJoystickInput["ButtonLT"] .. [[+]].. G_JoystickToGlyph("ButtonRT") .. [[{white} to show this screen
+      提示：
+      1）在琥珀結界中灌入燃料，以驅散琥珀迷霧
+      2）對著開啟門旁的牆壁撞擊，可關閉門扉
+      3）可透過頂部選單開啟角色、背包、筆記、大地圖、神祇與選項畫面
+      4）{col1}]] .. G_Globals.specialStringForDrawingJoystickInput["Start"] .. [[{white} = 開啟頂部選單
+      5）使用{col1}]] .. G_Globals.specialStringForDrawingJoystickInput["Stick2"] .. [[{white}進行瞄準與環視
+      6）{col1}]] .. G_Globals.specialStringForDrawingJoystickInput["ButtonLT"] .. [[+]].. G_JoystickToGlyph("ButtonRT") .. [[{white} 顯示此畫面
       {col2}-----------------------------------------------------{white}
       ]]
 end
@@ -1659,8 +1658,8 @@ local function gameDraw()
   G_Console.draw()
 
   love.graphics.setColor(1,1,1,1)
-  if G_Keyboard.playInputs   then love.graphics.printf("PLAYING BACK LOG: " .. G_Keyboard.frame, 0, G_Globals.screenHeight - 20, G_Globals.screenWidth, "right") end
-  if G_Keyboard.recordInputs then love.graphics.printf("RECORDING INPUTS: " .. G_Keyboard.frame, 0, G_Globals.screenHeight - 20, G_Globals.screenWidth, "right") end
+  if G_Keyboard.playInputs   then love.graphics.printf("正在播放按鍵紀錄：" .. G_Keyboard.frame, 0, G_Globals.screenHeight - 20, G_Globals.screenWidth, "right") end
+  if G_Keyboard.recordInputs then love.graphics.printf("正在記錄操作輸入：" .. G_Keyboard.frame, 0, G_Globals.screenHeight - 20, G_Globals.screenWidth, "right") end
 
   if G_DebugKeypressDisplay then
     love.graphics.print(G_Keyboard.getAllPressedKeysAsString(), G_WorldDisplayX,  G_Globals.screenHeight - 20)
@@ -2131,7 +2130,7 @@ function G_drawLoadingText()
     love.graphics.setColor(0,0,0,0.3)
     love.graphics.rectangle("fill", 0, -20 + G_Globals.screenHeight / 2, G_Globals.screenWidth, 44)
     love.graphics.setColor(1,1,1,1)
-    love.graphics.printf("Loading..." , 0, -10 + G_Globals.screenHeight / 2, G_Globals.screenWidth, "center")
+    love.graphics.printf("載入中..." , 0, -10 + G_Globals.screenHeight / 2, G_Globals.screenWidth, "center")
   end
 end
 

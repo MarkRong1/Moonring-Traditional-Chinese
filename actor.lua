@@ -738,11 +738,11 @@ end
 function CActor:nonFollowerOptionsFunction(i, label)
   if i == 1 then
     if self.actorType == "mercenary" then
-      self.actorManager.game:animalCrossingSpeech("Let's do this!", self.gender == "male", self.ID)
-      self:say("Let's do this!")
+      self.actorManager.game:animalCrossingSpeech("開始行動！", self.gender == "male", self.ID)
+      self:say("開始行動！")
     else
-      self.actorManager.game:animalCrossingSpeech("Lead the way!", self.gender == "male", self.ID)
-      self:say("Lead the way!")
+      self.actorManager.game:animalCrossingSpeech("帶路吧！", self.gender == "male", self.ID)
+      self:say("帶路吧！")
     end
     self:follow() return
   end
@@ -754,11 +754,11 @@ end
 function CActor:followerOptionsFunction(i, label)
   if i == 1 then
     if self.actorType == "mercenary" then
-      self.actorManager.game:animalCrossingSpeech("Good luck!", self.gender == "male", self.ID)
-      self:say("Good luck.")
+      self.actorManager.game:animalCrossingSpeech("祝你好運！", self.gender == "male", self.ID)
+      self:say("祝你好運。")
     else
-      self.actorManager.game:animalCrossingSpeech("Oh. Okay. I'll stay here.", self.gender == "male", self.ID)
-      self:say("Oh. Okay. I'll stay here.")
+      self.actorManager.game:animalCrossingSpeech("哦，好吧。我會留在這裡。", self.gender == "male", self.ID)
+      self:say("哦，好吧。我會留在這裡。")
     end
     self:unFollow() return
   end
@@ -770,7 +770,7 @@ end
 ---------------------------------------------------------------------------------------------
 function CActor:mercenaryOptionsFunction(i, label)
   if i == 1 then
-    self:say("Goodbye, then.")
+    self:say("那就再見了。")
     self:unFollow() return
   end
 
@@ -793,7 +793,7 @@ function CActor:performActionBasedOnLabel(label)
 
     inventory_panel:reduceInventoryItemWithID(scraps.ID, amount)
     self.actorManager:performActionWithActor("healSelf", self)
-    self.game:openAlertBox("You now have {col1}" .. scraps.count .. "x ".. scraps.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. scraps.count .. "×" .. scraps.name .. "{white}", nil, nil, 500)
     return
   end
 
@@ -801,7 +801,7 @@ function CActor:performActionBasedOnLabel(label)
     local potion_heal = inventory_panel:getObjectFromObjectType("potion_heal_major")
     inventory_panel:reduceInventoryItemWithID(potion_heal.ID)
     self.actorManager:performActionWithActor("majorHealSelf", self)
-    self.game:openAlertBox("You now have {col1}" .. potion_heal.count .. "x ".. potion_heal.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. potion_heal.count .. "×" .. potion_heal.name .. "{white}", nil, nil, 500)
     return
   end
 
@@ -809,63 +809,63 @@ function CActor:performActionBasedOnLabel(label)
     local potion_heal = inventory_panel:getObjectFromObjectType("potion_heal")
     inventory_panel:reduceInventoryItemWithID(potion_heal.ID)
     self.actorManager:performActionWithActor("healSelf", self)
-    self.game:openAlertBox("You now have {col1}" .. potion_heal.count .. "x ".. potion_heal.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. potion_heal.count .. "×" .. potion_heal.name .. "{white}", nil, nil, 500)
   end
 
   if label == G_Globals.giveBandageString then
     local bandage = inventory_panel:getObjectFromObjectType("bandage")
     inventory_panel:reduceInventoryItemWithID(bandage.ID)
     self.actorManager:performActionWithActor("cureAilment", self, "isBleeding")
-    self.game:openAlertBox("You now have {col1}" .. bandage.count .. "x ".. bandage.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. bandage.count .. "×" .. bandage.name .. "{white}", nil, nil, 500)
   end
 
   if label == G_Globals.douseWithWaterString then
     local water = inventory_panel:getObjectFromObjectType("potion_water")
     inventory_panel:reduceInventoryItemWithID(water.ID)
     self.actorManager:performActionWithActor("cureAilment", self, "isAflame")
-    self.game:openAlertBox("You now have {col1}" .. water.count .. "x ".. water.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. water.count .. "×" .. water.name .. "{white}", nil, nil, 500)
   end
 
   if label == G_Globals.cureBlindnessWithPotionString then
     local potion = inventory_panel:getObjectFromObjectType("potion_cure_blindness")
     inventory_panel:reduceInventoryItemWithID(potion.ID)
     self.actorManager:performActionWithActor("cureAilment", self, "isBlind")
-    self.game:openAlertBox("You now have {col1}" .. potion.count .. "x ".. potion.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. potion.count .. "×" .. potion.name .. "{white}", nil, nil, 500)
   end
 
   if label == G_Globals.cureMadnessWithPotionString then
     local potion = inventory_panel:getObjectFromObjectType("potion_cure_madness")
     inventory_panel:reduceInventoryItemWithID(potion.ID)
     self.actorManager:performActionWithActor("cureAilment", self, "isMad")
-    self.game:openAlertBox("You now have {col1}" .. potion.count .. "x ".. potion.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. potion.count .. "×" .. potion.name .. "{white}", nil, nil, 500)
   end
 
   if label == G_Globals.cureStunWithPotionString then
     local potion = inventory_panel:getObjectFromObjectType("potion_cure_stun")
     inventory_panel:reduceInventoryItemWithID(potion.ID)
     self.actorManager:performActionWithActor("cureAilment", self, "isStunned")
-    self.game:openAlertBox("You now have {col1}" .. potion.count .. "x ".. potion.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. potion.count .. "×" .. potion.name .. "{white}", nil, nil, 500)
   end
 
   if label == G_Globals.cureTorporWithPotionString then
     local potion = inventory_panel:getObjectFromObjectType("potion_cure_torpor")
     inventory_panel:reduceInventoryItemWithID(potion.ID)
     self.actorManager:performActionWithActor("cureAilment", self, "isTorpid")
-    self.game:openAlertBox("You now have {col1}" .. potion.count .. "x ".. potion.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. potion.count .. "×" .. potion.name .. "{white}", nil, nil, 500)
   end
 
   if label == G_Globals.cureRotWithPotionString then
     local potion = inventory_panel:getObjectFromObjectType("potion_cure_rot")
     inventory_panel:reduceInventoryItemWithID(potion.ID)
     self.actorManager:performActionWithActor("cureAilment", self, "isRotting")
-    self.game:openAlertBox("You now have {col1}" .. potion.count .. "x ".. potion.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. potion.count .. "×" .. potion.name .. "{white}", nil, nil, 500)
   end
 
   if label == G_Globals.cureAllWithPotionString then
     local potion = inventory_panel:getObjectFromObjectType("potion_cureall")
     inventory_panel:reduceInventoryItemWithID(potion.ID)
     self.actorManager:performActionWithActor("cureSelf", self)
-    self.game:openAlertBox("You now have {col1}" .. potion.count .. "x ".. potion.name .. "{white}", nil, nil, 500)
+    self.game:openAlertBox("你現在擁有 {col1}" .. potion.count .. "×" .. potion.name .. "{white}", nil, nil, 500)
   end
 end
 ---------------------------------------------------------------------------------------------
@@ -882,18 +882,18 @@ function CActor:hireMercenary()
     game:setMercenaryNameWithUID(self.uniqueName, self:getCapitalisedDisplayName())
 
     if old_val == nil then
-      game:addText("You hire {col1}" .. self:getCapitalisedDisplayName() .. "{white} as a bodyguard.")
-      self:say("Lead on!")
+      game:addText("你雇用了{col1}" .. self:getCapitalisedDisplayName() .. "{white}擔任保鏢。")
+      self:say("帶路吧！")
       G_playSFXRSound("buy_skill")
     else
-      game:addText("You pay {col1}" .. self:getCapitalisedDisplayName() .. "{white} for more of their time.")
-      self:say("Let us continue!")
+      game:addText("你支付了報酬，延續雇用{col1}" .. self:getCapitalisedDisplayName() .. "{white}的時間。")
+      self:say("繼續前進吧！")
       if not G_PlayerDeaf then
         G_playSound("coins", 1, 0.6)
       end
     end
   else
-    game:openAlertBox("You do not have any Guineas with which to pay the mercenary.")
+    game:openAlertBox("你沒有幾尼可以支付傭兵。")
   end
 end
 
@@ -901,10 +901,10 @@ end
 function CActor:unFollow()
   if self.isFollowingPlayer then
     if self.actorType == "mercenary" then
-      self.game:addText(self:getCapitalisedDisplayName() .. " stops following you.")
+      self.game:addText(self:getCapitalisedDisplayName() .. "停止跟隨你。")
       self.game:clearMercenaryNameWithUID(self.uniqueName)
     else
-      self.game:addText(self:getCapitalisedDisplayName() .. " stops following you.")
+      self.game:addText(self:getCapitalisedDisplayName() .. "停止跟隨你。")
     end
     G_playSFXRSound("spell_fails")
     self.faction = self.actorData.faction -- Revert to your base faction
@@ -916,10 +916,10 @@ end
 function CActor:follow()
   if not self.isFollowingPlayer then
     if self.actorType == "mercenary" then
-      self.game:addText(self:getCapitalisedDisplayName() .. " follows you.")
+      self.game:addText(self:getCapitalisedDisplayName() .. "開始跟隨你。")
       self.game:setMercenaryNameWithUID(self.uniqueName)
     else
-      self.game:addText(self:getCapitalisedDisplayName() .. " follows you.")
+      self.game:addText(self:getCapitalisedDisplayName() .. "開始跟隨你。")
     end
 
     self:setFollowPlayer(true)
@@ -1446,7 +1446,7 @@ function CActor:giveLivestockFleeResponse()
   if self.actorData.fleeStrings and #self.actorData.fleeStrings > 0 then
     self:say(tools.getRandomMemberUsingNormalRandom(self.actorData.fleeStrings), nil, colourList[RED])
   else
-    self.actorManager.game:addText("(No response)")
+    self.actorManager.game:addText("（沒有回應）")
   end
 end
 
@@ -1476,7 +1476,7 @@ function CActor:addThreat(threat, is_violent)
     if is_violent then
       if self.isFollowingPlayer then
         self:unFollow()
-        self.game:addRisingTextToActorWithID(self.ID, "[Angered!]", colourList[RED], 16, nil, nil, nil, nil)
+        self.game:addRisingTextToActorWithID(self.ID, "【憤怒！】", colourList[RED], 16, nil, nil, nil, nil)
       end
 
       if self:isCharmedBy(threat) then
@@ -1485,7 +1485,7 @@ function CActor:addThreat(threat, is_violent)
     end
 
     if self:getDisplayName() ~= self.uniqueName then
-      self:addText("{col1}" .. self:getCapitalisedDisplayName() .. " now sees you as a threat.")
+      self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}現在將你視為威脅。")
     end
   end
 end
@@ -1572,7 +1572,7 @@ function CActor:say(text, alternate_verb, col, offset)
     text = "..."
   end
 
-  local verb = alternate_verb or "says"
+  local verb = alternate_verb or "說"
   local t = text
   if type(t) == "table" then
     G_PreRandomFunctionName = "say: choose thing to say for ID: " .. self.ID
@@ -1920,14 +1920,14 @@ function CActor:updateOverworldAttack(tick)
     local hit = (hit1 + hit2) / 2
     local percentage = hit / self.maxHealth
     self:reduceHealthAndDieIfAppropriate(hit)
-    self.game:addRisingTextToActorWithID(self.ID, "Help!", colourList[RED], nil, nil, nil, "trader_attacked")
+    self.game:addRisingTextToActorWithID(self.ID, "救命！", colourList[RED], nil, nil, nil, "trader_attacked")
 
     self.groupAttackingTime = self.groupAttackingTime - tick
     if self.groupAttackingTime < 0 then
       self.groupAttackingTime = 0
       if self:getIsVisibleToPlayer() then
-        self.game:addRisingTextToActorWithID(self.ID, "Defeated enemies!", colourList[WHITE])--, 20)
-        self.game:addText("The " .. self:getDisplayName() .. " defeats the " .. self.actorManager:getMonsterGroupWithName(self.groupAttackingMe).name)
+        self.game:addRisingTextToActorWithID(self.ID, "擊敗敵人！", colourList[WHITE])--, 20)
+        self.game:addText(self:getDisplayName() .. "擊敗了" .. self.actorManager:getMonsterGroupWithName(self.groupAttackingMe).name)
       end
       self.groupAttackingMe = nil
     end
@@ -2015,7 +2015,7 @@ end
 function CActor:reduceHealthAndDieIfAppropriate(r, causal_actor, ignore_poise, do_not_kill, no_energy_gain)
   local limit = self.maxHealth * G_Globals.lowHealthAlarmFraction
   if self.isPlayer and self.health >= limit and self.health - r < limit then
-    self.game:addRisingTextToActorWithID(self.ID, "HEALTH LOW!", colourList[WHITE])--, 20)
+    self.game:addRisingTextToActorWithID(self.ID, "生命值低！", colourList[WHITE])--, 20)
     G_playSFXRSound("health_low")
   end
 
@@ -2383,7 +2383,7 @@ function CActor:alterHealthAndDieIfAppropriate(r, causal_actor, cap, bypass_pois
       end
 
       if self.villageName and self.villageSim and not self.villageSim:isLivestock(self.villageName, self.uniqueName) and not self:getIsVisibleToPlayer() then
-        self.game:addText("You hear a {col1}deathly scream{white}!")
+        self.game:addText("你聽見一聲{col1}死氣尖叫{white}！")
       end
 
       if self.faction == "enemy" and self.actorData.isUndead then
@@ -2590,7 +2590,7 @@ function CActor:alterHealthAndDieIfAppropriate(r, causal_actor, cap, bypass_pois
               if object_data.category == "key" or object_data.objectType == "chest_key" or object_data.objectType == "god_finder" then
                 self.actorManager.player:addObjectToInventory(o, 1, true)
 
-                late_messages[#late_messages + 1] = "You found {col1}1x " .. self.actorManager.game:getModifiedObjectName(object_data) .. "{white}!"
+                late_messages[#late_messages + 1] = "你找到：{col1}1×" .. self.actorManager.game:getModifiedObjectName(object_data) .. "{white}！"
                 G_playSFXRSound("pickup")
 
                 self.actorManager.game:openAlertBox(late_messages[#late_messages], nil, nil, 400)
@@ -3257,7 +3257,7 @@ function CActor:updateInBounds()
   if self.actorManager.player.isSailing and not self.game:isWorldOutside() then
     if self.faction == "enemy" and self:getDistanceToActor(self.actorManager.player) > 8 and not self:getIsVisibleToPlayer() and self.actorData.isFlying then
       G_playSFXRSound("flee");
-      self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white} flees.")
+      self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}逃跑了。")
       self.inBounds = false
     end
   end
@@ -3266,10 +3266,10 @@ function CActor:updateInBounds()
   local is_exit_point = (self.actorManager.game.currentWorldData.isTower and root == "stairsDown") or root == "stairsUp"
 
   if self.carryingObject == nil and self:isFleeing() and is_exit_point then
-    if self:getIsVisibleToPlayer() then G_playSFXRSound("flee"); self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white} flees.") end
+    if self:getIsVisibleToPlayer() then G_playSFXRSound("flee");     self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}逃跑了。") end
     self.inBounds = false
   elseif self.isPlayer == false and self.actorType ~= "ship_player" and self:isXYInFleeZone(self.position.x, self.position.y) then
-    if self:getIsVisibleToPlayer() then G_playSFXRSound("flee"); self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white} flees.") end
+    if self:getIsVisibleToPlayer() then G_playSFXRSound("flee"); self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}逃跑了。") end
     self.inBounds = false
   elseif self.map:isPositionInMapXYZeroIndexed(self.positionInChunk.x, self.positionInChunk.y) == false then
     self.inBounds = false
@@ -3322,9 +3322,9 @@ function CActor:updateCooldowns(tick)
         G_playSound("cooldown_over")
 
         if k == "telescope" then
-          self.actorManager.game:addRisingTextToActorWithID(self.ID, "Scope available!", {0,1,0,1})
+          self.actorManager.game:addRisingTextToActorWithID(self.ID, "瞄具已就緒！", {0,1,0,1})
         elseif k == "playerCannon" then
-          self.actorManager.game:addRisingTextToActorWithID(self.ID, "Cannon reloaded!", {0,1,0,1})
+          self.actorManager.game:addRisingTextToActorWithID(self.ID, "火砲已裝填！", {0,1,0,1})
         end
       end
       self.cooldowns[k] = nil
@@ -3511,7 +3511,7 @@ function CActor:updateStatusEffects(tick)
   -- Turn off powers reliant on specific status changes
   if not self.isBlind and self:isPowerActive("blindFaith") then
     if self.isPlayer then
-      self:addText("{col1}Blind Faith{white} is no longer in effect.")
+      self:addText("{col1}盲信{white}已失效。")
     end
     self.powers["blindFaith"] = 0
     self:updatePowers(0)
@@ -3556,7 +3556,7 @@ function CActor:updateStatusEffects(tick)
     if self.sleepTime > 0 then
       self.sleepTime = 0
       if self:getIsVisibleToPlayer() and not self.isPlayer and not self.isCorpse and self.isAway ~= true then
-        self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white} is awoken by flames.")
+        self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}被火焰驚醒了。")
       end
     end
 
@@ -3785,7 +3785,7 @@ function CActor:hitWithSpecialAttackType(use_fx, amount, attacker_id, fine)
       self:poisonMe(self.health * G_Globals.thrownPoisonPotionHealthReductionFraction)
     else
       self.actorManager.game:addRisingTextToActorWithID(self.ID, "免疫！", colourList[WHITE], nil, nil, nil, "potionPoison")
-      self.actorManager.game:addText(self:getCapitalisedDisplayName() .. "對{col1}中毒{white}{col1}免疫{white}！")
+      self.actorManager.game:addText(self:getCapitalisedDisplayName() .. "對{col1}劇毒{white}{col1}免疫{white}！")
     end
     is_nasty = true
   elseif use_fx == "spikes" then
@@ -3942,9 +3942,9 @@ function CActor:alterStatusEffectFractionAndReturnIfAffected(effect, fraction, a
           fraction = 1
 
           if self.isPlayer then
-            self.actorManager.game:addText("你身上的{col2}油脂{white}{col2}著火了{white}！")
+            self.actorManager.game:addText("你身上的{col2}油膩{white}{col2}著火了{white}！")
           elseif self:getIsVisibleToPlayer() then
-            self.actorManager.game:addText("覆蓋在" .. self:getCapitalisedDisplayName() .. "身上的{col1}油脂{white}{col1}著火了{white}！")
+            self.actorManager.game:addText("覆蓋在" .. self:getCapitalisedDisplayName() .. "身上的{col1}油膩{white}{col1}著火了{white}！")
           end
         end
       elseif self["isWet"] and not self["isAflame"] then
@@ -5210,22 +5210,22 @@ function CActor:stealWithTheftType(theft_type) -- Theft type is a CellData thing
       object_name = data.name
       self.game:addRisingTextToActorWithID(self.actorManager.player.ID, object_name, colourList[WHITE])
     else
-      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Nothing you want", colourList[WHITE])
+      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "沒有值得拿的東西", colourList[WHITE])
     end
 
     if target and dist < 5 then
       local is_violent = false
       self.actorManager.actionClass.addComplexReactionsToAction(self.actorManager.player, target, G_Globals.stealingFine, is_violent, nil)
       if prize == "nothing" then
-        self:addText("You are seen attempting to steal, but there's nothing worth taking!")
+        self:addText("你偷竊的行為被發現了，但沒找到值得拿走的東西！")
       else
-        self:addText("You are seen stealing steal a " .. object_name .. "!")
+        self:addText("你偷竊" .. object_name .. "的行為被發現了！")
       end
     else
       if prize == "nothing" then
-        self:addText("You are disappointed to find nothing of value!")
+        self:addText("你失望地發現沒有任何值錢的東西！")
       else
-        self:addText("You steal a " .. object_name .. " without being noticed!")
+        self:addText("你趁沒人注意偷走了" .. object_name .. "！")
       end
     end
   end
@@ -5257,8 +5257,8 @@ function CActor:attemptToUnlockDoorAtMapXY(x, y)
       if trigger.data == 0 then -- This is a non-unlockable door
         if not emergency_unlock then
           if not skeleton_key then
-            self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Locked!", colourList[WHITE])
-            self:addText("The door seems magically sealed!")
+            self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已鎖定！", colourList[WHITE])
+            self:addText("這扇門似乎被施了魔法封印！")
             G_playSFXRSound("error")
             return "bump"
           end
@@ -5272,14 +5272,14 @@ function CActor:attemptToUnlockDoorAtMapXY(x, y)
     end
 
     if emergency_unlock then
-      self:addText("You unbolt the door from behind.")
-      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Unlocked!", colourList[WHITE])
+      self:addText("你從內側解開了門閂。")
+      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已解鎖！", colourList[WHITE])
       G_playSFXRSound("unlock")
     else
       if skeleton_key then
-        self:addText("The {col1}Master Key{white} unlocks the door!")
+        self:addText("{col1}萬能鑰匙{white}解鎖了這扇門！")
         player_has_key = true
-        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Unlocked!", colourList[WHITE])
+        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已解鎖！", colourList[WHITE])
         if trigger then game.triggerData:deleteTriggerOnLevelWithID(game.currentWorldName, trigger.ID) end
         G_playSFXRSound("unlock")
       elseif key_name then
@@ -5289,11 +5289,11 @@ function CActor:attemptToUnlockDoorAtMapXY(x, y)
           player_has_key = true
           if data.destroyOnUse then
             self.game.inventoryPanel:removeInventoryItemWithID(key.ID)
-            self:addText("You unlock the door and the {col1}" .. key.name .. "{white} crumbles to dust!")
+            self:addText("你解鎖了門，而{col1}" .. key.name .. "{white}化為塵埃！")
           else
-            self:addText("You unlock the door!")
+            self:addText("你解鎖了門！")
           end
-          self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Unlocked!", colourList[WHITE])
+          self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已解鎖！", colourList[WHITE])
           if trigger then game.triggerData:deleteTriggerOnLevelWithID(game.currentWorldName, trigger.ID) end
           G_playSFXRSound("unlock")
         end
@@ -5306,14 +5306,14 @@ function CActor:attemptToUnlockDoorAtMapXY(x, y)
       return "bump"
     else
       if tonumber(key_name) then
-        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Barred", colourList[WHITE])
-        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "(Find the correct pressure-plate)", colourList[WHITE])
+        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "門閂擋住了", colourList[WHITE])
+        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "（尋找正確的壓力板）", colourList[WHITE])
       elseif key_name ~= "" then
         local name = game:getObjectDataWithObjectType(key_name).name
-        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Need " .. name, colourList[WHITE])
-        self.game:addText("This lock needs the {col1}" .. name .. "{white}!")
+        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "需要" .. name, colourList[WHITE])
+        self.game:addText("這把鎖需要{col1}" .. name .. "{white}！")
       else
-        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Locked!", colourList[WHITE])
+        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已鎖定！", colourList[WHITE])
       end
       G_playSFXRSound("error")
       return "bump"
@@ -5362,32 +5362,32 @@ function CActor:attemptToUnlockChestAtMapXY(x, y)
     if trigger then
       if trigger.data == 0 then -- This is a non-unlockable chest
         if not skeleton_key then
-          self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Warded!", colourList[WHITE])
-          self:addText("The chest is {col1}magically locked{white}!")
+          self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "結界封鎖！", colourList[WHITE])
+          self:addText("這個箱子受到{col1}魔法封鎖{white}！")
           G_playSFXRSound("error")
           return "bump"
         end
       end
     -- Open a DUNGEON chest, specifically
     elseif self.game.currentWorldData.dungeonType and self.game.currentWorldData.dungeonType ~= "fixed" and skeleton_key then
-      self:addText("The {col1}Master Key{white} unlocks the chest!")
+      self:addText("{col1}萬能鑰匙{white}解鎖了箱子！")
       G_playSFXRSound("unlock")
-      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Unlocked!", colourList[WHITE])
+      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已解鎖！", colourList[WHITE])
       self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(x, y, CCellData.cellChange[cell_data.name])
 
       return "bump"
     elseif self.game.currentWorldData.dungeonType and self.game.currentWorldData.dungeonType ~= "fixed" and chest_key then
       self.game.inventoryPanel:reduceInventoryItemWithID(chest_key.ID, 1)
-      self:addText("The {col1}Chest Key{white} unlocks the chest and crumbles to dust!")
+      self:addText("{col1}箱子鑰匙{white}解鎖了箱子，隨即化為塵埃！")
 
       G_playSFXRSound("unlock")
-      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Unlocked!", colourList[WHITE])
+      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已解鎖！", colourList[WHITE])
       self.map:setCellAndNavigationAtMapPositionXYZeroIndexedIfPossible(x, y, CCellData.cellChange[cell_data.name])
 
       return "bump"
     else
-      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Locked! Needs chest key!", colourList[WHITE])
-      self:addText("This chest requires a {col1}Chest Key{white}!")
+      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已鎖定！需要箱子鑰匙！", colourList[WHITE])
+      self:addText("這個箱子需要{col1}箱子鑰匙{white}！")
       G_playSFXRSound("error")
       return "bump"
     end
@@ -5396,13 +5396,13 @@ function CActor:attemptToUnlockChestAtMapXY(x, y)
 
     local unlocked = false
     if skeleton_key then
-      self:addText("The {col1}Master Key{white} unlocks the chest!")
+      self:addText("{col1}萬能鑰匙{white}解鎖了箱子！")
       unlocked = true
     else
       local key = self:findInventoryObjectWithName(key_name)
       if key then
         self.game.inventoryPanel:reduceInventoryItemWithID(key.ID, 1)
-        self:addText("The key unlocks the chest and crumbles to dust!")
+        self:addText("鑰匙解鎖了箱子，隨即化為塵埃！")
         unlocked = true
       end
     end
@@ -5410,7 +5410,7 @@ function CActor:attemptToUnlockChestAtMapXY(x, y)
     if unlocked then
       player_has_key = true
       G_playSFXRSound("unlock")
-      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Unlocked!", colourList[WHITE])
+      self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已解鎖！", colourList[WHITE])
       self.game.triggerData:deleteTriggerOnLevelWithID(self.game.currentWorldName, trigger.ID)
     end
 
@@ -5422,12 +5422,12 @@ function CActor:attemptToUnlockChestAtMapXY(x, y)
         local object = game:getObjectDataWithObjectType(key_name)
         if object then
           local name = object.name
-          self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Need " .. name, colourList[WHITE])
+          self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "需要" .. name, colourList[WHITE])
         else
-          self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Locked!", colourList[WHITE])
+          self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已鎖定！", colourList[WHITE])
         end
       else
-        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Locked!", colourList[WHITE])
+        self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "已鎖定！", colourList[WHITE])
       end
       G_playSFXRSound("error")
       return "bump"
@@ -5441,11 +5441,11 @@ function CActor:douseFlamesIfNecessary()
   if self.isAflame then
     self.isAflame = false
     self.flame = 0
-    if self.isPlayer then self:addText("You douse the flames.") end
+    if self.isPlayer then self:addText("你撲滅了火焰。") end
     return true
   elseif self.flame > 0 then
     self.flame = 0
-    if self.isPlayer then self:addText("You cool yourself with the liquid.") end
+    if self.isPlayer then self:addText("你用液體為自己降溫。") end
     return true
   end
   return false
@@ -5457,7 +5457,7 @@ function CActor:washOffOilIfNecessary()
   if self.isOily or self.oily > 0 then
     self.isOily = false
     self.oily = 0
-    if self.isPlayer then self:addText("You wash the oil off yourself.") end
+    if self.isPlayer then self:addText("你洗掉了身上的油膩。") end
     return true
   end
   return false
@@ -6786,8 +6786,8 @@ function CActor:addObjectToInventory(name, count, fanfare)
           if amount_needed and resource_data then
             local current_count = inventory_panel:getObjectCountFromObjectType(resource_data.objectType)
             if current_count < amount_needed and current_count + count >= amount_needed then
-              self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "Enough " .. resource_data.name .. " to " .. v.useVar3 .. "!", colourList[WHITE])
-              self.game:addText("You have {col1}" .. resource_data.name .. "{white} x" .. current_count + count .. ", enough to {col1}" .. v.useVar3 .. "{white}!")
+              self.game:addRisingTextToActorWithID(self.actorManager.player.ID, "材料足夠：" .. resource_data.name .. "可" .. v.useVar3 .. "！", colourList[WHITE])
+              self.game:addText("你擁有{col1}" .. resource_data.name .. "{white}×" .. current_count + count .. "，足以{col1}" .. v.useVar3 .. "{white}！")
               break
             end
           end
@@ -7474,14 +7474,14 @@ function CActor:deteriorateItem(data)
 
     data.durability = math.max(data.durability - rot, 0)
     if data.durability <= 0 then
-      self.game:addText("The " .. name .. " breaks.")
-      self.game:addRisingTextToActorWithID(self.ID, "Broken!", colourList[WHITE])
+      self.game:addText(name .. "損毀了。")
+      self.game:addRisingTextToActorWithID(self.ID, "已損毀！", colourList[WHITE])
       G_playSFXRSound("item_break")
     else
       if rot ~= data.rotPerUse then
-        self.game:addText("Your devotion means the " .. name .. " deteriorates less than usual.")
+        self.game:addText("你的虔誠度使" .. name .. "劣化得比平常慢。")
       else
-        self.game:addText("The " .. name .. " deteriorates.")
+        self.game:addText(name .. "開始劣化。")
       end
     end
   end
@@ -7513,7 +7513,7 @@ function CActor:performPendingActionAtTargetLocation(pending)
     end
   elseif self.isPlayer then
     if not self.game.cursorOverValidLocation then
-      self.game:addRisingTextToActorWithID(self.ID, "Invalid target!", colourList[WHITE])
+      self.game:addRisingTextToActorWithID(self.ID, "目標無效！", colourList[WHITE])
       G_playSFXRSound("error")
       self.cursorOverValidLocation = false
       return
@@ -7607,7 +7607,7 @@ function CActor:performPendingActionInTargetDirection(pending)
 
   if spaces_traversed == 0 then -- Only got one space
     if self.isPlayer then
-      CActions.game:addRisingTextToActorWithID(self.ID, "Blocked!", {1,1,1,1})
+      CActions.game:addRisingTextToActorWithID(self.ID, "被阻擋！", {1,1,1,1})
       G_playSFXRSound("error")
     end
     return nil
@@ -7639,7 +7639,7 @@ function CActor:forceAwake(mute)
 
   if self.sleepTime > 0 then
     if not mute and self:getIsVisibleToPlayer() and self.health > 0 then
-      self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white} wakes.")
+      self:addText("{col1}" .. self:getCapitalisedDisplayName() .. "{white}醒來了。")
       self:showAlert()
     end
     self.sleepTime = 0 -- Wake him up!
@@ -7670,7 +7670,7 @@ function CActor:performActionWithNameAndTargets(id, targets, pos, object)
 
   if self.isPlayer then
     if data.name then
-      self:addText("You use: {col1}" .. data.name .. "{white}!")
+      self:addText("你使用了：{col1}" .. data.name .. "{white}！")
     end
   end
 
@@ -8187,7 +8187,7 @@ function CActor:hitBySpikes(attacker_id)
     CActions.generalDamage(self, causal_actor, math.ceil(loss * mult), crit_chance, 0, 0, 0, 0, 0, 0, 0, 0, ang, "Spikes", do_not_regain_energy)
     CActions.game:startWhiteFlash()
     G_playSFXRSound("immune", CActions.actorManager:getVolumeOfSoundFromActor(self))
-    CActions.game:addRisingTextToActorWithID(self.ID, "Retribution!", colourList[WHITE])
+    CActions.game:addRisingTextToActorWithID(self.ID, "懲戒！", colourList[WHITE])
   end
 
   self.game:addRisingTextToActorWithID(self.ID, "-" .. loss, colourList[RED])
@@ -8443,7 +8443,7 @@ function CActor:performPostponedAction()
     if self.game:isPlayerNearTileWithRootName("altar") then
       self.game:levelUpStart()
     else
-      self.game.alertBox:setActive("The altar is dark, awaiting the offering of a Fetish.")
+      self.game.alertBox:setActive("祭壇一片黑暗，等待供奉護符。")
     end
   end
 
@@ -8521,8 +8521,8 @@ function CActor:poisonMe(amount)
 
   self.game.particleManager:addParticleEffect("poison", self.position, 0, nil)
   if self.isPlayer then
-    self.game:addRisingTextToActorWithID(self.ID, "Poisoned!", colourList[RED])
-    self:addText("You are {col1}poisoned{white}!")
+    self.game:addRisingTextToActorWithID(self.ID, "劇毒！", colourList[RED])
+    self:addText("你陷入了{col1}劇毒{white}！")
     self.game:startWhiteFlash()
     G_startScreenShakeTimeAndPower(0.5, 5)
   end
@@ -8570,11 +8570,11 @@ function CActor:reportCrimeToGuardAndClearGrievance(guard)
   G_PreRandomFunctionName = "reportCrimeToGuard: adding to Shout Timer for ID: " .. self.ID
   self.shoutTimer = tools.random(G_Globals.ticksBetweenShouts) + G_Globals.ticksBetweenShouts
 
-  self:say("Help!")
+  self:say("救命！")
   G_playSFXRSound("help", self.actorManager:getVolumeOfSoundFromActor(self))
 
 --  guard.actorManager.game:addRisingTextToActorWithID(self.ID, "Help me!", colourList[WHITE]) -- Pad out the timing so the guard comment is slightly after the report
-  guard:say("Villain!")
+  guard:say("惡徒！")
   guard:addFine(self.grievance)
 
   self.grievance = 0
@@ -8625,7 +8625,7 @@ function CActor:payFine()
     self.actorManager:resetAllNonPlayerHealth()
     self.actorManager:resetAllLastDetectedTargetPositions()
     self.game:setSafetyMode(true)
-    self:say("Don't do it again!")
+    self:say("別再這麼做了！")
 
     for _, v in ipairs(self.actorManager.actorArray) do -- Check for errors when paying a fine
       if v.threatDictionary[0] then
@@ -8639,12 +8639,12 @@ end
 function CActor:rescue()
   self.isPrisoner = false
   self.wasPrisoner = true
-  self:say("Thank you!")
+  self:say("謝謝你！")
   self:setFollowPlayer(true)
   self.actorManager:performActionWithActor("wait", self)
 
   if self.actorType == "mercenary" then
-    self.game:openAlertBox("The prisoner collects their weapons from a secret cache and begins to follow you.", nil, nil, 400)
+    self.game:openAlertBox("囚犯從秘密藏匣取回武器，開始跟隨你。", nil, nil, 400)
   end
 end
 
@@ -8675,10 +8675,10 @@ function CActor:payGrievance()
 
     self.game:alterMoney(-self.grievance)
     self.game:addRisingTextToActorWithID(self.ID, -self.grievance .. "G", colourList[RED])--, 20)
-    self.game:addText("You pay the aggrieved villager " .. self.grievance .. "G.")
+    self.game:addText("你支付了憤怒村民 " .. self.grievance .. " 幾尼。")
 
     self:clearGrievanceAndRestoreHealth()
-    self:say("Okay. Don't do it again.")
+    self:say("好，別再這麼做了。")
 
     -- If there are no more grievances then clear everyone's threat and grievance
     local total_grievances = self.actorManager:getTotalGrievances()
@@ -8695,10 +8695,10 @@ function CActor:payMercenaryToCalmDown()
   self.game:setSafetyMode(true)
   self.game:alterMoney(-amount)
   self.game:addRisingTextToActorWithID(self.ID, -amount .. "G", colourList[RED])--, 20)
-  self.game:addText("You pay the aggrieved mercenary " .. amount .. "G.")
+  self.game:addText("你支付了憤怒傭兵 " .. amount .. " 幾尼。")
 
   self:clearGrievanceOnly()
-  self:say("I suppose that's fair")
+  self:say("這樣也算公平")
 
   -- If there are no more grievances then clear everyone's threat and grievance
   local total_grievances = self.actorManager:getTotalGrievances()
@@ -8713,10 +8713,10 @@ function CActor:payFollowerToCalmDown()
   self.game:setSafetyMode(true)
   self.game:alterMoney(-amount)
   self.game:addRisingTextToActorWithID(self.ID, -amount .. "G", colourList[RED])--, 20)
-  self.game:addText("You pay the aggrieved villager " .. amount .. "G.")
+  self.game:addText("你支付了憤怒村民 " .. amount .. " 幾尼。")
 
   self:clearGrievanceOnly()
-  self:say("I suppose that's fair")
+  self:say("這樣也算公平")
 
   -- If there are no more grievances then clear everyone's threat and grievance
   local total_grievances = self.actorManager:getTotalGrievances()

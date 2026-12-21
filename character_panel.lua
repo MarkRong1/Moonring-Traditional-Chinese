@@ -36,7 +36,7 @@ function CCharacterPanel:processKeyPresses()
       self.game:setIsSkillTreeOpen(true)
     elseif not self.game.alertBox.isOpen then
       G_playSFXRSound("error")
-      self.game:openAlertBox("The {col1}Gods{white} screen is not available at this time.")
+      self.game:openAlertBox("{col1}神祇{white}介面目前無法使用。")
     end
     return true
   elseif G_Input.isPressed(IM_INPUT.inventory) then
@@ -264,7 +264,7 @@ function CCharacterPanel:drawCharacterArea(x, y)
     love.graphics.setColor(G_PrimaryColour)--colourList[WHITE])
   end
 
-  local bonus_str = "(+" .. bonus .. "% Free Hand Bonus!)"
+  local bonus_str = "(+" .. bonus .. "% 副手空閒加成！)"
   local extra = ""
   if hilighted_item and (hilighted_item.category == "shield" or hilighted_item.category == "melee") then
     if  (hilighted_item.category ~= "shield" and not player:hasShield())
@@ -282,21 +282,21 @@ function CCharacterPanel:drawCharacterArea(x, y)
   f_rot, f_madness, f_stun, f_torpor, f_blindness, f_bleeding, f_flame, f_poison = player:getFinalMeleeStatusEffectStats()
   p_rot, p_madness, p_stun, p_torpor, p_blindness, p_bleeding, p_flame, p_poison = player:getFinalMeleeStatusEffectStats(hilighted_item, game.skillTree.isOpen)
   
-  self:printStatAsPercentage("腐爛:",          f_rot,        p_rot,        x,  y, w3)
-  self:printStatAsPercentage("狂亂:",      f_madness,    p_madness,    x2,  y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("昏迷:",         f_stun,       p_stun,       x,  y, w3);
-  self:printStatAsPercentage("癱瘓:",       f_torpor,     p_torpor,     x2,  y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("失明:",    f_blindness,  p_blindness,  x,  y, w3);
+  self:printStatAsPercentage("腐敗:",          f_rot,        p_rot,        x,  y, w3)
+  self:printStatAsPercentage("瘋狂:",      f_madness,    p_madness,    x2,  y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("暈眩:",         f_stun,       p_stun,       x,  y, w3);
+  self:printStatAsPercentage("遲緩:",       f_torpor,     p_torpor,     x2,  y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("致盲:",    f_blindness,  p_blindness,  x,  y, w3);
   self:printStatAsPercentage("流血:",        f_bleeding,   p_bleeding,   x2,  y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("火焰:",        f_flame,      p_flame,      x,  y, w3);
-  self:printStatAsPercentage("毒素:",       f_poison,     p_poison,     x2,  y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("燃燒:",        f_flame,      p_flame,      x,  y, w3);
+  self:printStatAsPercentage("劇毒:",       f_poison,     p_poison,     x2,  y, w4); y = y + G_FontStep
   y = y + mini_step
 
   ---------------------------------------------------------------------------------------------------------------------------------------
   -- Display ranged stats of current and prospective other weapons
   ---------------------------------------------------------------------------------------------------------------------------------------
   love.graphics.setColor(colourList[WHITE])
-  love.graphics.printf("遠距", x, y+3, G_CharacterDisplayWidth, "center"); y = y + G_FontStep
+  love.graphics.printf("遠程", x, y+3, G_CharacterDisplayWidth, "center"); y = y + G_FontStep
   love.graphics.setColor(G_SecondaryColour)--colourList[WHITE])
   love.graphics.line(x-3, y + 1,          x + w + 6, y + 1)
   love.graphics.line(x-3, y - G_FontStep, x + w + 6, y - G_FontStep)
@@ -327,14 +327,14 @@ function CCharacterPanel:drawCharacterArea(x, y)
   f_rot, f_madness, f_stun, f_torpor, f_blindness, f_bleeding, f_flame, f_poison = player:getFinalRangedStatusEffectStats()
   p_rot, p_madness, p_stun, p_torpor, p_blindness, p_bleeding, p_flame, p_poison = player:getFinalRangedStatusEffectStats(hilighted_item, game.skillTree.isOpen)
 
-  self:printStatAsPercentage("腐爛:",          f_rot,        p_rot,        x,  y, w3)
-  self:printStatAsPercentage("狂亂:",      f_madness,    p_madness,    x2, y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("昏迷:",         f_stun,       p_stun,       x,  y, w3);
-  self:printStatAsPercentage("癱瘓:",       f_torpor,     p_torpor,     x2, y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("失明:",    f_blindness,  p_blindness,  x,  y, w3);
+  self:printStatAsPercentage("腐敗:",          f_rot,        p_rot,        x,  y, w3)
+  self:printStatAsPercentage("瘋狂:",      f_madness,    p_madness,    x2, y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("暈眩:",         f_stun,       p_stun,       x,  y, w3);
+  self:printStatAsPercentage("遲緩:",       f_torpor,     p_torpor,     x2, y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("致盲:",    f_blindness,  p_blindness,  x,  y, w3);
   self:printStatAsPercentage("流血:",        f_bleeding,   p_bleeding,   x2, y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("火焰:",        f_flame,      p_flame,      x,  y, w3);
-  self:printStatAsPercentage("毒素:",        f_poison,     p_poison,    x2, y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("燃燒:",        f_flame,      p_flame,      x,  y, w3);
+  self:printStatAsPercentage("劇毒:",        f_poison,     p_poison,    x2, y, w4); y = y + G_FontStep
 
   y = y + mini_step
 
@@ -383,14 +383,14 @@ function CCharacterPanel:drawCharacterArea(x, y)
   p_flame     = p_flame / 100
   p_poison    = p_poison / 100
 
-  self:printStatAsPercentage("腐爛:",          f_rot,        p_rot,        x,  y, w3)
-  self:printStatAsPercentage("狂亂:",      f_madness,    p_madness,    x2,  y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("昏迷:",         f_stun,       p_stun,       x,  y, w3)
-  self:printStatAsPercentage("癱瘓:",       f_torpor,     p_torpor,     x2,  y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("失明:",    f_blindness,  p_blindness,  x,  y, w3)
+  self:printStatAsPercentage("腐敗:",          f_rot,        p_rot,        x,  y, w3)
+  self:printStatAsPercentage("瘋狂:",      f_madness,    p_madness,    x2,  y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("暈眩:",         f_stun,       p_stun,       x,  y, w3)
+  self:printStatAsPercentage("遲緩:",       f_torpor,     p_torpor,     x2,  y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("致盲:",    f_blindness,  p_blindness,  x,  y, w3)
   self:printStatAsPercentage("流血:",        f_bleeding,   p_bleeding,   x2,  y, w4); y = y + G_FontStep
-  self:printStatAsPercentage("火焰:",        f_flame,      p_flame,      x,  y, w3)
-  self:printStatAsPercentage("毒素:",       f_poison,     p_poison,   x2,  y, w4); y = y + G_FontStep
+  self:printStatAsPercentage("燃燒:",        f_flame,      p_flame,      x,  y, w3)
+  self:printStatAsPercentage("劇毒:",       f_poison,     p_poison,   x2,  y, w4); y = y + G_FontStep
 
   y = y + mini_step
   ---------------------------------------------------------------------------------------------------------------------------------------
@@ -438,7 +438,7 @@ function CCharacterPanel:drawCharacterArea(x, y)
   end
 
   if player.isVulnerable and G_FixedFrame % 40 < 20 then
-    tools.printTwoThings("閃避:", "黏性!", x, y, w3, G_PrimaryColour, {1,1,1,1})
+    tools.printTwoThings("閃避:", "黏滯！", x, y, w3, G_PrimaryColour, {1,1,1,1})
   else
     self:printDodgeAsPercentage( "閃避:",      current_dodge, potential_dodge,        x,  y, w3, hilighted_item)
   end

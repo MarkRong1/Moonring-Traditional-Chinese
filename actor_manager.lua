@@ -360,10 +360,10 @@ end
 
 ------------------------------------------------------------------------------------
 function CActorManager:getOverflowCreaturesAsString()
-  local str = "None"
+  local str = "無"
 
   if self.overflowCreatures and #self.overflowCreatures > 0 then
-    str = "Overflow Creatures:"
+    str = "溢出生物："
     for _, v in ipairs(self.overflowCreatures) do
       str = str .. "\n " .. v.actorType .. " XY: " .. v.x .. "," .. v.y
     end
@@ -385,7 +385,7 @@ function CActorManager:getNearestVillagerObserverToActor(actor, is_violent)
         if v:canSeeActor(actor) then
           local d = v:getOrthogonalDistanceToActor(actor)
           if d < best_dist and d < v:getSightDistance() then
-            self.game:addText("You were seen by: " .. v:getCapitalisedDisplayName() .. "!")
+            self.game:addText("你被以下角色看見：" .. v:getCapitalisedDisplayName() .. "！")
             observer = v
           end
         end
@@ -1015,7 +1015,7 @@ function CActorManager:fixedUpdate(tick)
               if wakes then
                 v.sleepTime = 0
                 if v:getIsVisibleToPlayer() and v.health > 0 then
-                  self.game:addText("{col1}" .. v:getCapitalisedDisplayName() .. "{white} wakes.")
+                  self.game:addText("{col1}" .. v:getCapitalisedDisplayName() .. "{white}醒來了。")
                   v:showAlert()
                 end
               elseif disturbed then
@@ -1036,7 +1036,7 @@ function CActorManager:fixedUpdate(tick)
                 v.puppetTime = 0
                 v.charmedByID = nil
                 if v:getIsVisibleToPlayer() then
-                  self.game:addText("{col1}"..v:getCapitalisedDisplayName() .. "{white} is no longer {col1}Puppeted{white}!")
+                  self.game:addText("{col1}"..v:getCapitalisedDisplayName() .. "{white}不再處於{col1}傀儡{white}狀態！")
                 end
 
                 local volume = self:getVolumeOfSoundFromActor(v)
@@ -1052,7 +1052,7 @@ function CActorManager:fixedUpdate(tick)
               if v.negateTime <= 0 then
                 v.negateTime = 0
                 if v:getIsVisibleToPlayer() then
-                  self.game:addText("{col1}"..v:getCapitalisedDisplayName() .. "{white} is no longer {col1}Negated{white}!")
+                  self.game:addText("{col1}"..v:getCapitalisedDisplayName() .. "{white}不再處於{col1}無效{white}狀態！")
                 end
 
                 local volume = self:getVolumeOfSoundFromActor(v)
@@ -1072,7 +1072,7 @@ function CActorManager:fixedUpdate(tick)
                 v.charmedByID = nil
 
                 if v:getIsVisibleToPlayer() then
-                  self.game:addText("{col1}"..v:getCapitalisedDisplayName() .. "{white} is no longer {col1}Sabotaged{white}!")
+                  self.game:addText("{col1}"..v:getCapitalisedDisplayName() .. "{white}不再處於{col1}破壞{white}狀態！")
                 end
 
                 local volume = self:getVolumeOfSoundFromActor(v)
@@ -1242,7 +1242,7 @@ function CActorManager:fixedUpdate(tick)
     local v = burn_bodies_list[i]
     self.game.particleManager:addParticleEffect("black_smoke",  CVector(v.position.x, v.position.y + 0.35), 0)
     if v:getIsVisibleToPlayer() then
-      self.game:addText("The {col1}" .. v:getCapitalisedDisplayName() .. "{white} corpse burns away.")
+      self.game:addText("{col1}" .. v:getCapitalisedDisplayName() .. "{white}的屍體被烈火燒盡了。")
     end
 
     local volume = self:getVolumeOfSoundFromActor(v)
@@ -1263,7 +1263,7 @@ function CActorManager:fixedUpdate(tick)
     G_playSFXRSound("water_droplet", volume)
 
     if v:getIsVisibleToPlayer() then
-      self.game:addText("The {col1}" .. v:getCapitalisedDisplayName() .. "{white} corpse sinks in the water.")
+      self.game:addText("{col1}" .. v:getCapitalisedDisplayName() .. "{white}的屍體沉入水中。")
     end
     v:kill()
 
@@ -2861,7 +2861,7 @@ function CActorManager:enrageAllEnemies()
     if actor.faction == "enemy" then
       actor:startEnrage(G_Globals.bellEnrageTime)
 
-      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "Enraged!", colourList[RED])
+      actor.actorManager.game:addRisingTextToActorWithID(actor.ID, "被激怒！", colourList[RED])
       CActions.game.particleManager:addParticleEffect("enraged", actor.position, 0, actor)
     end
   end
@@ -2975,7 +2975,7 @@ function CActorManager:performActionWithActor(action_name, actor, data, x_move, 
 
     if game.addExtraTimeAfterClosingInventory then
       pack_shuffle_time = 24
-      game:addText("You adjust your pack on your shoulders.")
+      game:addText("你調整了肩上的背包。")
       game.addExtraTimeAfterClosingInventory = false
     end
   end
@@ -3042,18 +3042,18 @@ function CActorManager:performActionWithActor(action_name, actor, data, x_move, 
   if (time_cost > 0 or energy_cost > 0 or cooldown > 0) and actor and act_data and not actor.isPlayer and not actor:isStatic() and act_data.name and actor:getIsVisibleToPlayer() then
     local an = act_data.name
     if an then
-      if an == "Hit" then
+      if an == "擊中" then
         goto skip
       end
 
       if actor.target == nil or action.targetingType == nil then
-        game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white} uses {col2}" .. an .. "{white}.")
+        game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white}使用了{col2}" .. an .. "{white}。")
       elseif actor.target == self then
-        game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white} uses {col2}" .. an .. "{white} on itself.")
+        game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white}對自己使用了{col2}" .. an .. "{white}。")
       elseif not actor.target.isPlayer then
-        game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white} uses {col2}" .. an .. "{white} on " .. "{col2}" .. actor.target:getCapitalisedDisplayName() .. "{white}.")
+        game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white}對{col2}" .. actor.target:getCapitalisedDisplayName() .. "{white}使用了{col2}" .. an .. "{white}。")
       else
-        game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white} uses {col2}" .. an .. "{white} on " .. "{col2}" .. "you" .. "{white}.")
+        game:addText("{col1}" .. actor:getCapitalisedDisplayName() .. "{white}對你使用了{col2}" .. an .. "{white}。")
       end
     end
   end
@@ -4134,8 +4134,8 @@ function CActorManager:healNearbyAngelSummons(amount)
   for _, angel in ipairs(angels) do
     if angel:canSeeActor(self.player) then
       angel:alterHealthAndDieIfAppropriate(amount)
-      self.game:addRisingTextToActorWithID(angel.ID, "Heal!", colourList[GREEN])
-      self.game:addText("Your angel gains life!")
+      self.game:addRisingTextToActorWithID(angel.ID, "治療！", colourList[GREEN])
+      self.game:addText("你的天使恢復了生命！")
     end
   end
 end
